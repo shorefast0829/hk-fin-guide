@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#070b19" />
+  <title>港卡 & 港美券商精选 · 专属开户返利指南</title>
+  <link rel="stylesheet" href="./src/styles/liquid-glass.css" />
+</head>
+<body>
+  <!-- SVG 光学液态玻璃折射滤镜 -->
+  <svg class="sr-svg-filters" aria-hidden="true">
+    <defs>
+      <filter id="liquid-refraction" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="noise" seed="7" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 全局动态流体极光底幕 -->
+  <div class="liquid-canvas" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="aurora-orb orb-4"></div>
+    <div class="canvas-noise"></div>
+  </div>
+
+  <!-- 桌面端视口辅助切换器（仅大屏显示，手机端自动隐藏） -->
+  <div id="desktop-toolbar" class="desktop-toolbar"></div>
+
+  <!-- 移动端应用主壳体 -->
+  <div id="phone-stage" class="phone-stage">
+    <div id="app" class="app-shell">
+      <!-- 动态挂载区 -->
+    </div>
+  </div>
+
+  <!-- 全局液态吐司通知 & 模态框挂载点 -->
+  <div id="toast-root" class="toast-root"></div>
+  <div id="modal-root"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
