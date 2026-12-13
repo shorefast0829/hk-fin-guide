@@ -1,17 +1,28 @@
-import { Icons } from "./icons.js?v=3.0";
-import { SITE_OWNER } from "../data/promos.config.js?v=3.0";
-import { triggerGliderSquish } from "./liquidMorph.js?v=3.0";
+import { Icons } from "./icons.js?v=4.0";
+import { SITE_OWNER } from "../data/promos.config.js?v=4.0";
+import { syncDockGlider } from "./liquidMorph.js?v=4.0";
 
 export const DOCK_TABS = [
   { id: "banks", hash: "#/banks", label: "香港银行", title: "香港银行", icon: Icons.bank },
   { id: "brokers", hash: "#/brokers", label: "香港券商", title: "香港券商", icon: Icons.broker },
   { id: "promos", hash: "#/promos", label: "优惠", title: "优惠", icon: Icons.gift, badgeKey: true },
-  { id: "remit", hash: "#/remit", label: "港币回国", title: "港币回国", icon: Icons.exchange }
+  { id: "remit", hash: "#/remit", label: "出入金", title: "出入金", icon: Icons.exchange }
 ];
 
 /**
- * 弹出顶部白玉液态玻璃吐司通知
+ * 统一渲染真实官方高清品牌 Logo（离线打包时亦自动转为内联 Base64）
  */
+export function renderRealLogo(entityId, altText = "", fallbackGradient = "", size = 42) {
+  const radius = Math.round(size * 0.27);
+  return `<img
+    class="real-entity-logo"
+    src="./public/logos/${entityId}.png"
+    alt="${altText}"
+    style="width:${size}px;height:${size}px;border-radius:${radius}px;"
+    loading="lazy"
+  />`;
+}
+
 export function showToast(message) {
   const root = document.getElementById("toast-root");
   if (!root) return;
@@ -27,9 +38,6 @@ export function showToast(message) {
   }, 2400);
 }
 
-/**
- * 复制文本至剪贴板
- */
 export async function copyText(text, successMsg = "已成功复制到剪贴板") {
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -50,9 +58,6 @@ export async function copyText(text, successMsg = "已成功复制到剪贴板")
   }
 }
 
-/**
- * 打开「联系站长咨询/登记返利」弹窗
- */
 export function openContactModal(platformLabel = "") {
   const root = document.getElementById("modal-root");
   if (!root) return;
@@ -114,9 +119,6 @@ export function openContactModal(platformLabel = "") {
   });
 }
 
-/**
- * 渲染 ZA 风格极简顶部导航栏（左圆形 SF 头像 + 大号粗体当前板块名 + 右轻灵功能图标）
- */
 export function renderHeader(theme, pageTitle = "香港银行") {
   return `
     <header class="lg-header" id="persistent-header">
@@ -148,15 +150,10 @@ export function updateHeaderTitle(title) {
   if (el) el.textContent = title;
 }
 
-/**
- * 渲染底部悬浮白玉液态玻璃胶囊导航栏（内置透明水滴滑块 + 薄荷翡翠绿选中态）
- */
 export function renderFloatingDock(activeTab, promoCount) {
-  const activeIdx = Math.max(0, DOCK_TABS.findIndex((t) => t.id === activeTab));
-
   return `
     <nav class="lg-dock-wrap" aria-label="主导航" id="persistent-dock">
-      <div class="lg-dock" style="--dock-index:${activeIdx};">
+      <div class="lg-dock">
         <div class="dock-liquid-glider" id="dock-liquid-glider"></div>
         ${DOCK_TABS.map(
           (t) => `
@@ -172,30 +169,20 @@ export function renderFloatingDock(activeTab, promoCount) {
   `;
 }
 
-export function updateDockSelection(activeTab) {
+export function updateDockSelection(activeTab, animate = true) {
   const dock = document.querySelector("#persistent-dock .lg-dock");
-  const glider = document.getElementById("dock-liquid-glider");
   if (!dock) return;
 
   const tabObj = DOCK_TABS.find((t) => t.id === activeTab);
   if (tabObj) updateHeaderTitle(tabObj.title);
 
-  const nextIdx = Math.max(0, DOCK_TABS.findIndex((t) => t.id === activeTab));
-  const prevIdx = Number(dock.style.getPropertyValue("--dock-index") || 0);
-
-  dock.style.setProperty("--dock-index", String(nextIdx));
   dock.querySelectorAll(".dock-tab").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-dock-id") === activeTab);
   });
 
-  if (prevIdx !== nextIdx && glider) {
-    triggerGliderSquish(glider);
-  }
+  syncDockGlider(animate);
 }
 
-/**
- * 详情页底部联动的专属福利卡片
- */
 export function renderDetailPromoBanner(promo) {
   if (!promo) {
     return `

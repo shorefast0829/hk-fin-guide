@@ -1,6 +1,7 @@
-import { Icons } from "../components/icons.js?v=3.0";
-import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=3.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=3.0";
+import { Icons } from "../components/icons.js?v=4.0";
+import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=4.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=4.0";
+import { renderRealLogo } from "../components/ui.js?v=4.0";
 
 export function renderBrokerCardsHtml(brokerCategory, brokerSearch) {
   const keyword = (brokerSearch || "").trim().toLowerCase();
@@ -25,7 +26,6 @@ export function renderBrokersView(state) {
 
   return `
     <main class="page-container">
-      <!-- 复刻参考视频 00:06 存款/投资页左上大数字 + 4列薄荷绿快捷图标风格 -->
       <section class="lg-surface" style="padding:18px 16px;">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;">
           <span style="font-size:12px;color:var(--text-muted);">香港证监会 SFC 持牌券商严选</span>
@@ -65,7 +65,6 @@ export function renderBrokersView(state) {
         />
       </div>
 
-      <!-- 视频 00:07 同款极简无框横向分类条 -->
       <div class="filter-pills" id="broker-filter-bar" role="tablist">
         ${BROKER_CATEGORIES.map(
           (cat) => `
@@ -94,9 +93,7 @@ function renderBrokerCard(br) {
     <article class="lg-surface lg-interactive entity-card" data-nav="#/broker/${br.id}">
       <div class="entity-card-top">
         <div class="entity-identity">
-          <div class="entity-logo" style="background:${br.logoGradient};">
-            ${br.logoText}
-          </div>
+          ${renderRealLogo(br.id, br.name, br.logoGradient, 44)}
           <div class="entity-title-box">
             <h3>${br.name}</h3>
             <p class="entity-subtitle">${br.licenseBadge}</p>

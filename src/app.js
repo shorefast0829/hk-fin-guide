@@ -1,8 +1,9 @@
-import { Icons } from "./components/icons.js?v=3.0";
-import { PROMO_LIST } from "./data/promos.config.js?v=3.0";
-import { getBankById } from "./data/banks.data.js?v=3.0";
-import { getBrokerById } from "./data/brokers.data.js?v=3.0";
+import { Icons } from "./components/icons.js?v=4.0";
+import { PROMO_LIST } from "./data/promos.config.js?v=4.0";
+import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=4.0";
+import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=4.0";
 import {
+  DOCK_TABS,
   renderHeader,
   updateHeaderTitle,
   renderFloatingDock,
@@ -10,18 +11,20 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=3.0";
-import { syncFilterLiquidGlider, triggerGliderSquish } from "./components/liquidMorph.js?v=3.0";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=3.0";
-import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=3.0";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=3.0";
-import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=3.0";
-import { renderPromosView, renderPromoCoupon } from "./views/PromosView.js?v=3.0";
-import { renderRemitView, renderRemitCalcDynamicZone } from "./views/RemitView.js?v=3.0";
+} from "./components/ui.js?v=4.0";
+import {
+  syncFilterLiquidGlider,
+  syncSegmentedGlider,
+  syncDockGlider,
+  applyDirectionalSlide
+} from "./components/liquidMorph.js?v=4.0";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=4.0";
+import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=4.0";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=4.0";
+import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=4.0";
+import { renderPromosView, renderPromoCoupon } from "./views/PromosView.js?v=4.0";
+import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=4.0";
 
-/**
- * 全局应用响应式状态
- */
 const state = {
   theme: localStorage.getItem("hk_fin_theme_za") || "light",
   wideMode: false,
@@ -31,26 +34,25 @@ const state = {
   brokerSearch: "",
   promoFilter: "all",
 
-  // 银行详情页内嵌计算器状态
+  // 银行详情页：线上申请 <-> 线下申请 滑动面板状态
+  bankApplyTab: "online",
   bankCalcBalance: 10000,
   bankCalcSpend: 5000,
 
-  // 券商详情页内嵌计算器状态
+  // 券商详情页：港股 <-> 美股 滑动面板状态
   brokerCalcMarket: "hk",
   brokerCalcHkAmt: 30000,
   brokerCalcUsShares: 100,
   brokerCalcUsPrice: 180,
 
-  // 跨境支付通与港币回国实时汇率亏损计算状态
-  remitCalcMode: "precise",
+  // 出入金板块：出金 (跨境支付通) <-> 入金 (五大通道) 滑动面板状态
+  ioTab: "outward",
+  selectedCnBank: "cn_boc",
   remitHkdAmount: 10000,
-  fxMidRate: 0.9235,
-  fxBankRate: 0.9181,
-  fxExtraFee: 0,
+  fxMidRate: 0.8551,
   fxRateSource: "实时中间价",
 
-  // 各银行/各券商专属材料勾选持久化列表
-  checkedIds: JSON.parse(localStorage.getItem("hk_fin_checklist_v2") || "[]")
+  checkedIds: JSON.parse(localStorage.getItem("hk_fin_checklist_v3") || "[]")
 };
 
 document.documentElement.setAttribute("data-theme", state.theme);
@@ -81,45 +83,45 @@ function playShorefastSplash() {
 }
 
 /**
- * 自动从公开实时外汇接口拉取最新 HKD/CNY 市场中间汇率
+ * 双源高可用实时外汇同步引擎（主源 open.er-api.com + 备源 frankfurter.app）
  */
 async function fetchLiveHkdCnyRate(manualNotify = false) {
   const labelEl = document.getElementById("fx-source-label");
   if (labelEl) labelEl.textContent = "同步中...";
+
+  let mid = null;
   try {
     const res = await fetch("https://open.er-api.com/v6/latest/HKD");
-    if (!res.ok) throw new Error("FX HTTP Error");
-    const data = await res.json();
-    if (data && data.rates && typeof data.rates.CNY === "number") {
-      const mid = Number(data.rates.CNY.toFixed(4));
-      state.fxMidRate = mid;
-      // 银行跨境支付通即期牌价通常比国际中间价低约 52~58 个基点 (约 0.58%)
-      state.fxBankRate = Number((mid * 0.9942).toFixed(4));
-      state.fxRateSource = "已同步实时汇率";
-
-      // 若当前正在港币回国页，局部无闪烁刷新输入框与结果板
-      const midInput = document.getElementById("fx-mid-input");
-      const bankInput = document.getElementById("fx-bank-input");
-      const heroMid = document.getElementById("hero-mid-rate-val");
-      const zone = document.getElementById("fx-calc-dynamic-zone");
-      if (midInput) midInput.value = state.fxMidRate.toFixed(4);
-      if (bankInput) bankInput.value = state.fxBankRate.toFixed(4);
-      if (heroMid) heroMid.textContent = state.fxMidRate.toFixed(4);
-      if (labelEl) labelEl.textContent = state.fxRateSource;
-      if (zone) zone.innerHTML = renderRemitCalcDynamicZone(state);
-      if (manualNotify) showToast(`已同步最新国际中间价：1 HKD = ${state.fxMidRate.toFixed(4)} CNY`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.rates?.CNY) mid = Number(data.rates.CNY.toFixed(4));
     }
-  } catch {
+  } catch {}
+
+  if (!mid) {
+    try {
+      const res2 = await fetch("https://api.frankfurter.app/latest?from=HKD&to=CNY");
+      if (res2.ok) {
+        const data2 = await res2.json();
+        if (data2?.rates?.CNY) mid = Number(data2.rates.CNY.toFixed(4));
+      }
+    } catch {}
+  }
+
+  if (mid) {
+    state.fxMidRate = mid;
+    state.fxRateSource = "实时";
+    if (labelEl) labelEl.textContent = `实时 ${mid.toFixed(4)}`;
+    const board = document.getElementById("outward-live-board");
+    if (board) board.outerHTML = renderOutwardCalcBoard(state);
+    if (manualNotify) showToast(`已同步最新汇率基准：1 HKD = ¥${mid.toFixed(4)}`);
+  } else {
     state.fxRateSource = "参考基准汇率";
-    if (labelEl) labelEl.textContent = state.fxRateSource;
-    if (manualNotify) showToast("当前使用离线基准汇率，你也可直接在输入框手动填入牌价");
+    if (labelEl) labelEl.textContent = `${state.fxRateSource} (${state.fxMidRate.toFixed(4)})`;
+    if (manualNotify) showToast("当前使用离线基准汇率");
   }
 }
 
-/**
- * 解析当前 URL Hash 路由
- * 支持：#/banks | #/bank/:id | #/brokers | #/broker/:id | #/promos | #/remit
- */
 function parseRoute() {
   const raw = window.location.hash || "#/banks";
   const clean = raw.replace(/^#\/?/, "");
@@ -143,9 +145,6 @@ function parseRoute() {
   return { view: "banks", dockTab: "banks" };
 }
 
-/**
- * 桌面端视口切换按钮
- */
 function renderDesktopToolbar() {
   const bar = document.getElementById("desktop-toolbar");
   if (!bar) return;
@@ -158,14 +157,13 @@ function renderDesktopToolbar() {
     state.wideMode = !state.wideMode;
     document.getElementById("phone-stage")?.classList.toggle("wide-mode", state.wideMode);
     renderDesktopToolbar();
-    requestAnimationFrame(() => initCurrentFilterGliders(false));
+    requestAnimationFrame(() => syncAllGliders(false));
   });
 }
 
-/**
- * 120Hz 持久化外壳初始化（Header 与 FloatingDock 永不销毁重建，保证底部液态水滴丝滑游走）
- */
 let shellMounted = false;
+let lastDockIdx = 0;
+
 function ensurePersistentShell(activeDockTab) {
   const app = document.getElementById("app");
   if (!app) return null;
@@ -177,26 +175,39 @@ function ensurePersistentShell(activeDockTab) {
       ${renderFloatingDock(activeDockTab, PROMO_LIST.length)}
     `;
     shellMounted = true;
+    requestAnimationFrame(() => syncDockGlider(false));
   } else {
-    updateDockSelection(activeDockTab);
+    updateDockSelection(activeDockTab, true);
   }
   return document.getElementById("view-stage");
 }
 
-function initCurrentFilterGliders(animate = false) {
+function syncAllGliders(animate = false) {
+  syncDockGlider(animate);
   ["bank-filter-bar", "broker-filter-bar", "promo-filter-bar"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) syncFilterLiquidGlider(el, animate);
   });
+  ["bank-apply-seg", "broker-calc-seg", "io-main-seg"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) syncSegmentedGlider(el, animate);
+  });
 }
 
-/**
- * 渲染当前路由视图内容至 #view-stage
- */
 function renderRouteView() {
   const route = parseRoute();
+  const nextDockIdx = Math.max(0, DOCK_TABS.findIndex((t) => t.id === route.dockTab));
+  const slideDir = route.view.endsWith("Detail") ? 1 : nextDockIdx >= lastDockIdx ? 1 : -1;
+  lastDockIdx = nextDockIdx;
+
   const stage = ensurePersistentShell(route.dockTab);
   if (!stage) return;
+
+  // 进入新的银行详情页时默认先展现「线上申请」
+  if (route.view === "bankDetail" && state._lastBankId !== route.id) {
+    state.bankApplyTab = "online";
+    state._lastBankId = route.id;
+  }
 
   let html = "";
   switch (route.view) {
@@ -221,7 +232,7 @@ function renderRouteView() {
       html = renderPromosView(state);
       break;
     case "remit":
-      updateHeaderTitle("港币回国");
+      updateHeaderTitle("出入金");
       html = renderRemitView(state);
       break;
     case "banks":
@@ -232,16 +243,21 @@ function renderRouteView() {
   }
 
   stage.innerHTML = html;
-  requestAnimationFrame(() => initCurrentFilterGliders(false));
+  const pageContainer = stage.querySelector(".page-container");
+  applyDirectionalSlide(pageContainer, slideDir);
+  requestAnimationFrame(() => syncAllGliders(false));
 }
 
+window.addEventListener("resize", () => {
+  requestAnimationFrame(() => syncAllGliders(false));
+});
+
 /**
- * 全局输入事件委托（100% 局部 DOM 更新：打字搜索、算费率、算汇率均 0 闪烁、0 丢焦点！）
+ * 全局输入事件委托（100% 局部 DOM 无感刷新）
  */
 document.addEventListener("input", (e) => {
   const t = e.target;
 
-  // 1. 银行列表实时无闪烁搜索
   if (t.id === "bank-search-input") {
     state.bankSearch = t.value;
     const box = document.getElementById("bank-cards-container");
@@ -249,7 +265,6 @@ document.addEventListener("input", (e) => {
     return;
   }
 
-  // 2. 券商列表实时无闪烁搜索
   if (t.id === "broker-search-input") {
     state.brokerSearch = t.value;
     const box = document.getElementById("broker-cards-container");
@@ -257,7 +272,6 @@ document.addEventListener("input", (e) => {
     return;
   }
 
-  // 3. 银行详情页内嵌费率实时计算
   if (t.id === "bank-bal-input" || t.id === "bank-spend-input") {
     const bankId = t.getAttribute("data-bank-id");
     if (t.id === "bank-bal-input") state.bankCalcBalance = t.value;
@@ -272,7 +286,6 @@ document.addEventListener("input", (e) => {
     return;
   }
 
-  // 4. 券商详情页内嵌费率实时计算
   if (
     t.id === "broker-hk-amt-input" ||
     t.id === "broker-us-shares-input" ||
@@ -283,32 +296,19 @@ document.addEventListener("input", (e) => {
     if (t.id === "broker-hk-amt-input") state.brokerCalcHkAmt = t.value;
     if (t.id === "broker-us-shares-input") state.brokerCalcUsShares = t.value;
     if (t.id === "broker-us-price-input") state.brokerCalcUsPrice = t.value;
-    const box = document.getElementById("broker-calc-result-box");
-    if (box && br) {
-      box.outerHTML = renderBrokerFeeResultBox(
-        br,
-        state.brokerCalcMarket,
-        state.brokerCalcHkAmt,
-        state.brokerCalcUsShares,
-        state.brokerCalcUsPrice
-      );
+    if (br) {
+      const hkBox = document.getElementById("broker-calc-result-hk");
+      const usBox = document.getElementById("broker-calc-result-us");
+      if (hkBox) hkBox.outerHTML = renderBrokerFeeResultBox(br, "hk", state.brokerCalcHkAmt, state.brokerCalcUsShares, state.brokerCalcUsPrice);
+      if (usBox) usBox.outerHTML = renderBrokerFeeResultBox(br, "us", state.brokerCalcHkAmt, state.brokerCalcUsShares, state.brokerCalcUsPrice);
     }
     return;
   }
 
-  // 5. 跨境支付通与港币回国实时汇率亏损计算
-  if (
-    t.id === "remit-hkd-input" ||
-    t.id === "fx-mid-input" ||
-    t.id === "fx-bank-input" ||
-    t.id === "fx-fee-input"
-  ) {
-    if (t.id === "remit-hkd-input") state.remitHkdAmount = t.value;
-    if (t.id === "fx-mid-input") state.fxMidRate = t.value;
-    if (t.id === "fx-bank-input") state.fxBankRate = t.value;
-    if (t.id === "fx-fee-input") state.fxExtraFee = t.value;
-    const zone = document.getElementById("fx-calc-dynamic-zone");
-    if (zone) zone.innerHTML = renderRemitCalcDynamicZone(state);
+  if (t.id === "remit-hkd-input") {
+    state.remitHkdAmount = t.value;
+    const board = document.getElementById("outward-live-board");
+    if (board) board.outerHTML = renderOutwardCalcBoard(state);
     document.querySelectorAll("[data-set-remit-amt]").forEach((btn) => {
       btn.classList.toggle("active", Number(btn.getAttribute("data-set-remit-amt")) === Number(state.remitHkdAmount));
     });
@@ -316,10 +316,9 @@ document.addEventListener("input", (e) => {
 });
 
 /**
- * 全局点击事件委托（透明液态玻璃水滴滑动 + 局部列表瞬间响应）
+ * 全局点击事件委托（所有按钮切换均驱动真实像素滑块 + 横向轨道平推滑动！）
  */
 document.addEventListener("click", (e) => {
-  // 0. 点击开屏遮罩即刻进入主页，点击左上角 SF Logo 可随时重播 Hi, shorefast 流线启动动画
   const splashOverlay = e.target.closest("#shorefast-splash");
   if (splashOverlay) {
     if (splashTimer) clearTimeout(splashTimer);
@@ -331,7 +330,6 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  // 1. 云白薄荷(默认白用黑) / 暗夜薄荷(黑用白) 双主题切换
   const themeBtn = e.target.closest("#theme-toggle-btn");
   if (themeBtn) {
     state.theme = state.theme === "dark" ? "light" : "dark";
@@ -342,13 +340,11 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  // 2. 手动刷新实时外汇汇率
   if (e.target.closest("#refresh-fx-rate-btn")) {
     fetchLiveHkdCnyRate(true);
     return;
   }
 
-  // 3. 联系站长弹窗
   if (e.target.closest("#header-contact-btn")) {
     openContactModal("");
     return;
@@ -360,7 +356,6 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  // 4. 一键复制邀请码或链接
   const copyBtn = e.target.closest("[data-copy-code]");
   if (copyBtn) {
     e.stopPropagation();
@@ -370,7 +365,6 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  // 5. 单页分享
   const shareBtn = e.target.closest("[data-share-title]");
   if (shareBtn) {
     const title = shareBtn.getAttribute("data-share-title");
@@ -378,16 +372,87 @@ document.addEventListener("click", (e) => {
     if (navigator.share) {
       navigator.share({ title, url }).catch(() => {});
     } else {
-      copyText(`${title} 👉 ${url}`, "本页攻略链接已复制，可直接发给微信好友！");
+      copyText(`${title} 👉 ${url}`, "本页攻略链接已复制！");
     }
     return;
   }
 
-  // 6. 银行分类胶囊点击 -> 液态水滴丝滑滑动 + 局部更新卡片列表
+  // 1. 银行详情页：线上申请 <-> 线下网点申请 真·双轨横向平推滑动！
+  const bankApplyBtn = e.target.closest("[data-bank-apply-tab]");
+  if (bankApplyBtn) {
+    const nextTab = bankApplyBtn.getAttribute("data-bank-apply-tab");
+    if (state.bankApplyTab !== nextTab) {
+      state.bankApplyTab = nextTab;
+      const seg = document.getElementById("bank-apply-seg");
+      seg?.querySelectorAll(".lg-seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-bank-apply-tab") === nextTab);
+      });
+      syncSegmentedGlider(seg, true);
+      const track = document.getElementById("bank-apply-track");
+      if (track) {
+        track.style.transform = `translate3d(${nextTab === "offline" ? "-50%" : "0%"}, 0, 0)`;
+      }
+    }
+    return;
+  }
+
+  // 2. 出入金板块：出金 (跨境支付通) <-> 入金 (五大通道) 真·双轨横向平推滑动！
+  const ioTabBtn = e.target.closest("[data-io-tab]");
+  if (ioTabBtn) {
+    const nextTab = ioTabBtn.getAttribute("data-io-tab");
+    if (state.ioTab !== nextTab) {
+      state.ioTab = nextTab;
+      const seg = document.getElementById("io-main-seg");
+      seg?.querySelectorAll(".lg-seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-io-tab") === nextTab);
+      });
+      syncSegmentedGlider(seg, true);
+      const track = document.getElementById("io-main-track");
+      if (track) {
+        track.style.transform = `translate3d(${nextTab === "inward" ? "-50%" : "0%"}, 0, 0)`;
+      }
+    }
+    return;
+  }
+
+  // 3. 出入金板块：点击内地六大行切换当前跨境支付通试算银行
+  const cnBankRow = e.target.closest("[data-select-cn-bank]");
+  if (cnBankRow) {
+    const bid = cnBankRow.getAttribute("data-select-cn-bank");
+    if (state.selectedCnBank !== bid) {
+      state.selectedCnBank = bid;
+      const board = document.getElementById("outward-live-board");
+      if (board) board.outerHTML = renderOutwardCalcBoard(state);
+    }
+    return;
+  }
+
+  // 4. 券商详情页：测算买港股 <-> 测算买美股 真·双轨横向平推滑动！
+  const brokerSegBtn = e.target.closest("[data-broker-calc-market]");
+  if (brokerSegBtn) {
+    const nextMkt = brokerSegBtn.getAttribute("data-broker-calc-market");
+    if (state.brokerCalcMarket !== nextMkt) {
+      state.brokerCalcMarket = nextMkt;
+      const seg = document.getElementById("broker-calc-seg");
+      seg?.querySelectorAll(".lg-seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-broker-calc-market") === nextMkt);
+      });
+      syncSegmentedGlider(seg, true);
+      const track = document.getElementById("broker-calc-track");
+      if (track) {
+        track.style.transform = `translate3d(${nextMkt === "us" ? "-50%" : "0%"}, 0, 0)`;
+      }
+    }
+    return;
+  }
+
+  // 5. 银行列表分类筛选：胶囊平滑滑移 + 列表左右方向感知滑入
   const bankCatBtn = e.target.closest("[data-bank-cat]");
   if (bankCatBtn) {
     const nextCat = bankCatBtn.getAttribute("data-bank-cat");
     if (state.bankCategory !== nextCat) {
+      const prevIdx = BANK_CATEGORIES.findIndex((c) => c.id === state.bankCategory);
+      const nextIdx = BANK_CATEGORIES.findIndex((c) => c.id === nextCat);
       state.bankCategory = nextCat;
       const bar = document.getElementById("bank-filter-bar");
       bar?.querySelectorAll(".filter-chip").forEach((c) => {
@@ -395,16 +460,21 @@ document.addEventListener("click", (e) => {
       });
       syncFilterLiquidGlider(bar, true);
       const box = document.getElementById("bank-cards-container");
-      if (box) box.innerHTML = renderBankCardsHtml(state.bankCategory, state.bankSearch);
+      if (box) {
+        box.innerHTML = renderBankCardsHtml(state.bankCategory, state.bankSearch);
+        applyDirectionalSlide(box, nextIdx >= prevIdx ? 1 : -1);
+      }
     }
     return;
   }
 
-  // 7. 券商分类胶囊点击 -> 液态水滴丝滑滑动 + 局部更新卡片列表
+  // 6. 券商列表分类筛选：胶囊平滑滑移 + 列表左右方向感知滑入
   const brokerCatBtn = e.target.closest("[data-broker-cat]");
   if (brokerCatBtn) {
     const nextCat = brokerCatBtn.getAttribute("data-broker-cat");
     if (state.brokerCategory !== nextCat) {
+      const prevIdx = BROKER_CATEGORIES.findIndex((c) => c.id === state.brokerCategory);
+      const nextIdx = BROKER_CATEGORIES.findIndex((c) => c.id === nextCat);
       state.brokerCategory = nextCat;
       const bar = document.getElementById("broker-filter-bar");
       bar?.querySelectorAll(".filter-chip").forEach((c) => {
@@ -412,16 +482,22 @@ document.addEventListener("click", (e) => {
       });
       syncFilterLiquidGlider(bar, true);
       const box = document.getElementById("broker-cards-container");
-      if (box) box.innerHTML = renderBrokerCardsHtml(state.brokerCategory, state.brokerSearch);
+      if (box) {
+        box.innerHTML = renderBrokerCardsHtml(state.brokerCategory, state.brokerSearch);
+        applyDirectionalSlide(box, nextIdx >= prevIdx ? 1 : -1);
+      }
     }
     return;
   }
 
-  // 8. 优惠返利分类胶囊点击 -> 液态水滴丝滑滑动 + 局部更新列表
+  // 7. 优惠页分类筛选：胶囊平滑滑移 + 列表左右滑入
   const promoFilterBtn = e.target.closest("[data-promo-filter]");
   if (promoFilterBtn) {
+    const order = ["all", "zabank", "usmart", "paobank"];
     const nextFilter = promoFilterBtn.getAttribute("data-promo-filter");
     if (state.promoFilter !== nextFilter) {
+      const prevIdx = order.indexOf(state.promoFilter);
+      const nextIdx = order.indexOf(nextFilter);
       state.promoFilter = nextFilter;
       const bar = document.getElementById("promo-filter-bar");
       bar?.querySelectorAll(".filter-chip").forEach((c) => {
@@ -430,84 +506,15 @@ document.addEventListener("click", (e) => {
       syncFilterLiquidGlider(bar, true);
       const box = document.getElementById("promo-cards-container");
       if (box) {
-        const list = PROMO_LIST.filter((item) => {
-          if (nextFilter === "all") return true;
-          return item.targetId === nextFilter;
-        });
+        const list = PROMO_LIST.filter((item) => (nextFilter === "all" ? true : item.targetId === nextFilter));
         box.innerHTML = list.map((p) => renderPromoCoupon(p)).join("");
+        applyDirectionalSlide(box, nextIdx >= prevIdx ? 1 : -1);
       }
     }
     return;
   }
 
-  // 9. 券商详情页内嵌计算器：港股/美股 液态滑动分段开关
-  const brokerSegBtn = e.target.closest("[data-broker-calc-market]");
-  if (brokerSegBtn) {
-    const nextMkt = brokerSegBtn.getAttribute("data-broker-calc-market");
-    const brokerId = brokerSegBtn.getAttribute("data-broker-id");
-    const br = getBrokerById(brokerId);
-    if (br && state.brokerCalcMarket !== nextMkt) {
-      state.brokerCalcMarket = nextMkt;
-      const segWrap = brokerSegBtn.closest(".lg-segmented");
-      const glider = document.getElementById("broker-seg-glider");
-      segWrap?.style.setProperty("--seg-index", nextMkt === "hk" ? "0" : "1");
-      segWrap?.querySelectorAll(".lg-seg-btn").forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-broker-calc-market") === nextMkt);
-      });
-      triggerGliderSquish(glider);
-
-      const inputsWrap = document.getElementById("broker-calc-inputs-wrap");
-      if (inputsWrap) {
-        inputsWrap.innerHTML =
-          nextMkt === "hk"
-            ? `
-            <div class="calc-input-group">
-              <label for="broker-hk-amt-input">单笔港股成交金额 (港元 HK$)</label>
-              <input type="number" id="broker-hk-amt-input" data-broker-id="${br.id}" min="1000" step="5000" value="${state.brokerCalcHkAmt}" />
-            </div>
-            <div class="quick-amounts">
-              ${[10000, 30000, 100000, 300000]
-                .map(
-                  (v) =>
-                    `<button class="quick-amt-pill ${Number(state.brokerCalcHkAmt) === v ? "active" : ""}" data-set-broker-hk="${v}" data-broker-id="${br.id}">HK$${v / 10000}万</button>`
-                )
-                .join("")}
-            </div>`
-            : `
-            <div class="calc-row">
-              <div class="calc-input-group">
-                <label for="broker-us-shares-input">美股买卖股数 (股)</label>
-                <input type="number" id="broker-us-shares-input" data-broker-id="${br.id}" min="1" step="10" value="${state.brokerCalcUsShares}" />
-              </div>
-              <div class="calc-input-group">
-                <label for="broker-us-price-input">每股单价 (美元 US$)</label>
-                <input type="number" id="broker-us-price-input" data-broker-id="${br.id}" min="1" step="10" value="${state.brokerCalcUsPrice}" />
-              </div>
-            </div>
-            <div class="quick-amounts">
-              ${[10, 50, 100, 500]
-                .map(
-                  (v) =>
-                    `<button class="quick-amt-pill ${Number(state.brokerCalcUsShares) === v ? "active" : ""}" data-set-broker-us="${v}" data-broker-id="${br.id}">${v} 股</button>`
-                )
-                .join("")}
-            </div>`;
-      }
-      const box = document.getElementById("broker-calc-result-box");
-      if (box) {
-        box.outerHTML = renderBrokerFeeResultBox(
-          br,
-          state.brokerCalcMarket,
-          state.brokerCalcHkAmt,
-          state.brokerCalcUsShares,
-          state.brokerCalcUsPrice
-        );
-      }
-    }
-    return;
-  }
-
-  // 10. 详情页与汇率页快捷金额胶囊点击
+  // 8. 快捷金额胶囊点击
   const quickBankBal = e.target.closest("[data-set-bank-bal]");
   if (quickBankBal) {
     const val = Number(quickBankBal.getAttribute("data-set-bank-bal"));
@@ -534,7 +541,7 @@ document.addEventListener("click", (e) => {
     document.querySelectorAll("[data-set-broker-hk]").forEach((b) => {
       b.classList.toggle("active", Number(b.getAttribute("data-set-broker-hk")) === val);
     });
-    const box = document.getElementById("broker-calc-result-box");
+    const box = document.getElementById("broker-calc-result-hk");
     if (box && br) box.outerHTML = renderBrokerFeeResultBox(br, "hk", val, state.brokerCalcUsShares, state.brokerCalcUsPrice);
     return;
   }
@@ -550,7 +557,7 @@ document.addEventListener("click", (e) => {
     document.querySelectorAll("[data-set-broker-us]").forEach((b) => {
       b.classList.toggle("active", Number(b.getAttribute("data-set-broker-us")) === val);
     });
-    const box = document.getElementById("broker-calc-result-box");
+    const box = document.getElementById("broker-calc-result-us");
     if (box && br) box.outerHTML = renderBrokerFeeResultBox(br, "us", state.brokerCalcHkAmt, val, state.brokerCalcUsPrice);
     return;
   }
@@ -564,37 +571,12 @@ document.addEventListener("click", (e) => {
     document.querySelectorAll("[data-set-remit-amt]").forEach((b) => {
       b.classList.toggle("active", Number(b.getAttribute("data-set-remit-amt")) === val);
     });
-    const zone = document.getElementById("fx-calc-dynamic-zone");
-    if (zone) zone.innerHTML = renderRemitCalcDynamicZone(state);
+    const board = document.getElementById("outward-live-board");
+    if (board) board.outerHTML = renderOutwardCalcBoard(state);
     return;
   }
 
-  // 11. 跨境支付通页：精算模式 / 6大方式同屏PK 液态滑动分段开关
-  const remitModeBtn = e.target.closest("[data-remit-mode]");
-  if (remitModeBtn) {
-    const nextMode = remitModeBtn.getAttribute("data-remit-mode");
-    if (state.remitCalcMode !== nextMode) {
-      state.remitCalcMode = nextMode;
-      const segWrap = remitModeBtn.closest(".lg-segmented");
-      const glider = document.getElementById("remit-seg-glider");
-      segWrap?.style.setProperty("--seg-index", nextMode === "precise" ? "0" : "1");
-      segWrap?.querySelectorAll(".lg-seg-btn").forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-remit-mode") === nextMode);
-      });
-      triggerGliderSquish(glider);
-
-      const pInputs = document.getElementById("remit-precise-inputs");
-      const fRow = document.getElementById("remit-fee-row");
-      if (pInputs) pInputs.style.display = nextMode === "precise" ? "flex" : "none";
-      if (fRow) fRow.style.display = nextMode === "precise" ? "block" : "none";
-
-      const zone = document.getElementById("fx-calc-dynamic-zone");
-      if (zone) zone.innerHTML = renderRemitCalcDynamicZone(state);
-    }
-    return;
-  }
-
-  // 12. 详情页内专属准备材料勾选 -> 局部零重绘切换状态与进度条
+  // 9. 必备材料勾选 -> 精准更新当前通道面板进度条
   const checkItem = e.target.closest("[data-toggle-check]");
   if (checkItem) {
     const cid = checkItem.getAttribute("data-toggle-check");
@@ -604,32 +586,35 @@ document.addEventListener("click", (e) => {
     } else {
       state.checkedIds = state.checkedIds.filter((x) => x !== cid);
     }
-    localStorage.setItem("hk_fin_checklist_v2", JSON.stringify(state.checkedIds));
+    localStorage.setItem("hk_fin_checklist_v3", JSON.stringify(state.checkedIds));
 
     checkItem.classList.toggle("checked", isNowChecked);
     const titleStrong = checkItem.querySelector(".adv-text strong");
     if (titleStrong) {
       titleStrong.style.textDecoration = isNowChecked ? "line-through" : "none";
-      titleStrong.style.opacity = isNowChecked ? "0.75" : "1";
+      titleStrong.style.opacity = isNowChecked ? "0.72" : "1";
     }
 
     const listWrap = checkItem.parentElement;
     if (listWrap) {
       const total = Number(listWrap.getAttribute("data-chk-total") || 1);
+      const paneKey = listWrap.getAttribute("data-chk-pane");
       const done = listWrap.querySelectorAll(".checklist-item.checked").length;
       const pct = Math.round((done / total) * 100);
-      const badge = document.getElementById("detail-chk-badge");
-      const bar = document.getElementById("detail-chk-bar");
-      if (badge) {
-        badge.textContent = `已备齐 ${done}/${total} (${pct}%)`;
-        badge.className = `tag-badge ${done === total ? "badge-emerald" : "badge-cyan"}`;
+      if (paneKey) {
+        const badge = document.querySelector(`[data-pane-badge="${paneKey}"]`);
+        const bar = document.querySelector(`[data-pane-bar="${paneKey}"]`);
+        if (badge) {
+          badge.textContent = `已备齐 ${done}/${total} (${pct}%)`;
+          badge.className = `tag-badge ${done === total ? "badge-emerald" : "badge-indigo"}`;
+        }
+        if (bar) bar.style.width = `${pct}%`;
       }
-      if (bar) bar.style.width = `${pct}%`;
     }
     return;
   }
 
-  // 13. 页面路由切换
+  // 10. 路由跳转
   const navEl = e.target.closest("[data-nav]");
   if (navEl) {
     const targetHash = navEl.getAttribute("data-nav");

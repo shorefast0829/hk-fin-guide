@@ -1,5 +1,6 @@
-import { Icons } from "../components/icons.js?v=3.0";
-import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js?v=3.0";
+import { Icons } from "../components/icons.js?v=4.0";
+import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js?v=4.0";
+import { renderRealLogo } from "../components/ui.js?v=4.0";
 
 const PROMO_FILTERS = [
   { id: "all", label: `全部 (${PROMO_LIST.length})` },
@@ -12,7 +13,7 @@ const POSTER_THEMES = {
   zabank: {
     cls: "za-poster-mint",
     kicker: "香港第一持牌数字银行 · 仅凭邀请码绑定",
-    bigHtml: `永久 <span class="za-poster-highlight">HK$0</span> 管理费<br/>送自选靓号 Visa 扣账卡`
+    bigHtml: `永久 <span class="za-poster-highlight">HK$0</span> 管理费<br/>自定义靓号 Visa 扣账卡`
   },
   usmart: {
     cls: "za-poster-blue",
@@ -21,8 +22,8 @@ const POSTER_THEMES = {
   },
   paobank: {
     cls: "za-poster-amber",
-    kicker: "中国平安集团旗下香港数字银行 · 邀请码迎新",
-    bigHtml: `高息港美定存 <span class="za-poster-highlight">HK$100</span> 起<br/>永久 0 账户管理费`
+    kicker: "中国平安集团旗下数字银行 · 新客礼约1500+港币",
+    bigHtml: `存2万拿 <span class="za-poster-highlight">HK$200</span> + 20%定存券<br/>每日转账额度高达 20 万`
   }
 };
 
@@ -36,7 +37,6 @@ export function renderPromosView(state) {
 
   return `
     <main class="page-container">
-      <!-- 复刻参考视频 00:02 顶部圆形精选入口排 -->
       <section class="lg-surface" style="padding:14px 14px 12px;">
         <div class="steps-guide">
           ${SITE_OWNER.antiLossRules
@@ -53,7 +53,6 @@ export function renderPromosView(state) {
         </div>
       </section>
 
-      <!-- 视频 00:02 同款极简无框分类栏：全部 | ZA Bank | 盈立证券 | PAObank -->
       <div class="filter-pills" id="promo-filter-bar" role="tablist">
         ${PROMO_FILTERS.map(
           (f) => `
@@ -67,7 +66,6 @@ export function renderPromosView(state) {
         ).join("")}
       </div>
 
-      <!-- 视频 00:03 ~ 00:05 同款柔和彩色渐变海报主题大卡列表 -->
       <div class="cards-grid" id="promo-cards-container">
         ${list.map((promo) => renderPromoCoupon(promo)).join("")}
       </div>
@@ -82,16 +80,13 @@ export function renderPromoCoupon(promo) {
 
   return `
     <article class="za-promo-banner-card">
-      <!-- 顶部彩色渐变海报头（1:1 复刻视频 00:03 优惠横幅视觉） -->
       <div class="za-promo-poster ${poster.cls}" data-nav="${detailHash}" style="cursor:pointer;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <div class="entity-logo" style="width:30px;height:30px;font-size:11px;background:${promo.logoGradient};">
-              ${promo.logoText}
-            </div>
-            <strong style="font-size:14px;">${promo.platformName}</strong>
+          <div style="display:flex;align-items:center;gap:9px;">
+            ${renderRealLogo(promo.targetId, promo.platformName, promo.logoGradient, 34)}
+            <strong style="font-size:14.5px;">${promo.platformName}</strong>
           </div>
-          <span class="tag-badge" style="background:rgba(255,255,255,0.75);color:#111827;">
+          <span class="tag-badge" style="background:rgba(255,255,255,0.82);color:#111827;">
             ${isLinkOnly ? "🔗 专属链接注册" : "🔑 仅填邀请码"}
           </span>
         </div>
@@ -99,7 +94,6 @@ export function renderPromoCoupon(promo) {
         <div style="font-size:11.5px;opacity:0.78;">${poster.kicker}</div>
       </div>
 
-      <!-- 纯白清爽操作与规则底区 -->
       <div class="za-promo-body">
         <div class="reward-formula">
           <div class="reward-box">
@@ -188,7 +182,7 @@ export function renderPromoCoupon(promo) {
               ${Icons.message} 咨询/登记
             </button>
             <button class="lg-btn lg-btn-primary" data-nav="${detailHash}">
-              查看开户材料与评测 ${Icons.chevronRight}
+              查看开户攻略与PDF ${Icons.chevronRight}
             </button>
           </div>
         `

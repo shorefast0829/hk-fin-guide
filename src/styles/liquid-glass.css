@@ -528,27 +528,19 @@ body {
   position: absolute;
   top: 5px;
   bottom: 5px;
-  left: 5px;
-  width: calc((100% - 10px) / 4);
+  left: 0;
+  width: 80px;
   border-radius: 999px;
   background: var(--liquid-pill-fill);
   border: 1px solid var(--liquid-pill-border);
   box-shadow: var(--liquid-pill-shadow);
-  transform: translate3d(calc(var(--dock-index, 0) * 100%), 0, 0);
-  transition: transform 0.44s cubic-bezier(0.32, 1.22, 0.36, 1);
+  transform: translate3d(5px, 0, 0);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, width;
   z-index: 0;
   pointer-events: none;
-}
-
-.dock-liquid-glider.squishing {
-  animation: liquidMorph 0.44s cubic-bezier(0.32, 1.22, 0.36, 1);
-}
-
-@keyframes liquidMorph {
-  0% { scale: 1 1; }
-  38% { scale: 1.08 0.91; }
-  75% { scale: 0.98 1.02; }
-  100% { scale: 1 1; }
 }
 
 .dock-tab {
@@ -676,19 +668,18 @@ body {
   position: absolute;
   top: 4px;
   bottom: 4px;
-  left: 4px;
-  width: calc((100% - 8px) / var(--seg-count, 2));
+  left: 0;
+  width: calc(50% - 4px);
   border-radius: 999px;
   background: var(--bg-card);
-  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
-  transform: translate3d(calc(var(--seg-index, 0) * 100%), 0, 0);
-  transition: transform 0.4s cubic-bezier(0.32, 1.22, 0.36, 1);
+  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.09);
+  transform: translate3d(4px, 0, 0);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, width;
   z-index: 0;
   pointer-events: none;
-}
-
-.lg-seg-glider.squishing {
-  animation: liquidMorph 0.4s cubic-bezier(0.32, 1.22, 0.36, 1);
 }
 
 .lg-seg-btn {
@@ -1764,6 +1755,152 @@ body {
     fill: var(--text-primary);
     transform: translate3d(0, 0, 0) skewX(0deg);
   }
+}
+
+/* 真实官方高清品牌 Logo 容器 */
+.real-entity-logo {
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  box-shadow: 0 3px 10px rgba(17, 24, 39, 0.08);
+  display: block;
+}
+
+/* ==========================================================================
+   真·横向双轨平推滑动视口 & 主页面方向感知滑屏动画 (True Horizontal Sliding)
+   ========================================================================== */
+.sliding-track-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.sliding-track-2col {
+  display: flex;
+  width: 200%;
+  align-items: flex-start;
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.sliding-col {
+  width: 50%;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+/* 页面与筛选列表左右方向感知平滑滑入 */
+#view-stage {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.slide-in-from-right {
+  animation: slideFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-in-from-left {
+  animation: slideFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideFromRight {
+  from {
+    opacity: 0.25;
+    transform: translate3d(38px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0.25;
+    transform: translate3d(-38px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* PDF 实拍流程图打开入口专属高质感卡片 */
+.pdf-entry-card {
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--za-green-soft) 0%, var(--bg-card-subtle) 100%);
+  border: 1.5px solid var(--za-green-border);
+}
+
+.pdf-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--za-green);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 196, 125, 0.28);
+}
+
+.pdf-icon-badge svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* 开户分步时间轴卡片 */
+.step-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  background: var(--bg-card-subtle);
+}
+
+.timeline-num {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--za-green);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.timeline-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.timeline-body strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.timeline-body p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.56;
+  color: var(--text-secondary);
 }
 
 .sf-splash-sub {

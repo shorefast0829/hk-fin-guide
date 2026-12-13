@@ -1,320 +1,361 @@
-import { Icons } from "../components/icons.js?v=3.0";
+import { Icons } from "../components/icons.js?v=4.0";
 
 /**
- * 港币回大陆银行变成人民币（RMB）的 6 种主流合规方式与优缺点全数据库
- * 融合小红书一线实操经验、香港金管局跨境支付通规则与防冻卡铁律
+ * 中国内地六大首批试点银行「跨境支付通」实时点差系数、办理要求与限额矩阵
+ * 针对中国内地居民（凭内地二代身份证 + 一类储蓄卡即可在手机银行线上秒办）
  */
-export const REMIT_METHODS = [
+export const CN_PAYMENT_CONNECT_BANKS = [
   {
-    id: "payment-connect",
-    badge: "⚡ 2025-2026官方新基建 · 秒到账",
-    badgeStyle: "badge-cyan",
-    name: "方式一：跨境支付通 (香港 FPS 转数快 ↔ 内地 IBPS 直连)",
-    logoText: "支付通",
-    logoGradient: "linear-gradient(135deg, #06b6d4, #2563eb)",
-    identityReq: "北向汇出目前要求持有【香港身份证】（优才/高才/港漂/永居）",
-    quotaInfo: "每日上限 HK$10,000 · 每年上限 HK$200,000/行（独立额度，不占内地5万美元结汇额度！）",
-    arrivalSpeed: "7×24 小时数秒内实时到账内地银行卡",
-    spreadPctEst: 0.0058, // 港币直扣即期牌价典型点差约 0.58%
-    cnhPreSwapSpread: 0.0028, // 提前择优换好 CNH 原币汇出约 0.28%
-    fixedFeeHkd: 0,
-    howToOperate: "登录中银香港、汇丰、恒生、建行亚洲、工银亚洲、永隆、Mox、大象或蚂蚁银行 App → 进入「转数快 FPS / 跨境支付通」开启北向限额 → 输入内地收款人手机号或内地银行卡号 → 港币直兑人民币或直接扣人民币户口秒汇。",
-    pros: [
-      "推广期全港约 20 家参与银行普遍 HK$0 免手续费、免电报费、免中转行费",
-      "7×24 全天候几秒钟直接入账内地银行卡人民币，无需内地银行人工审核入账",
-      "独立每年 20 万港币额度，完全不占用内地每年 5 万美元便利化结汇额度"
-    ],
-    cons: [
-      "身份限制关键避坑：北向（香港→内地）目前仅限香港身份证持有人发起，纯内地身份证开的港卡暂受限（请用方式二或方式三）",
-      "单日最高仅 HK$10,000，大额几十万资金回流需要分多天或改走同名电汇",
-      "若选港币实时自动兑人民币，银行即期牌价会有约 0.5%~0.8% 点差（建议先在港卡趁汇率高点换好离岸人民币 CNH 再原币转出，损耗立减一半！）"
-    ]
+    id: "cn_boc",
+    name: "中国银行",
+    appPath: "中国银行 App → 搜「跨境支付通」",
+    spreadBps: 26, // 相比国际中间价典型单边点差约 26 基点 (0.26%)，外汇老牌最稳
+    feePolicy: "推广期 ¥0 免手续费 · 免电报费",
+    singleLimit: "单笔最高 ¥10,000 (等值)",
+    dailyLimit: "单日最高 ¥50,000 (视一类卡等级)",
+    annualQuota: "占用个人年度 5 万美元便利化额度",
+    serviceHours: "每日 07:00 – 23:00",
+    reqNote: "需内地身份证开立的中行 Ⅰ 类户；作为香港离岸清算主行，对接中银香港/众安/恒生十几秒极速入账"
   },
   {
-    id: "boc-wire",
-    badge: "🏦 大额资金回国首选 · 内地身份主力",
+    id: "cn_cmb",
+    name: "招商银行",
+    appPath: "招商银行 App → 搜「跨境支付通」",
+    spreadBps: 24, // 招行外汇点差常年极优（金葵花还有额外点差折扣）
+    feePolicy: "推广期 ¥0 免手续费",
+    singleLimit: "单笔最高 ¥10,000 (等值)",
+    dailyLimit: "单日最高 ¥30,000 ~ ¥50,000",
+    annualQuota: "占用个人年度 5 万美元便利化额度",
+    serviceHours: "每日 07:00 – 23:00",
+    reqNote: "招行一卡通 Ⅰ 类户；App 交互体验最丝滑，支持“锁定收款港币金额”模式，牌价点差在股份行中最优"
+  },
+  {
+    id: "cn_icbc",
+    name: "中国工商银行",
+    appPath: "中国工商银行 App → 搜「跨境支付通」",
+    spreadBps: 28,
+    feePolicy: "推广期 ¥0 免手续费 · 免中转费",
+    singleLimit: "单笔最高 ¥10,000 (等值)",
+    dailyLimit: "单日最高 ¥50,000",
+    annualQuota: "占用个人年度 5 万美元便利化额度",
+    serviceHours: "每日 07:00 – 23:00",
+    reqNote: "工行本人实名 Ⅰ 类储蓄卡；无需提交纸质证明，系统直连香港转数快 FPS 网络秒到账"
+  },
+  {
+    id: "cn_abc",
+    name: "中国农业银行",
+    appPath: "中国农业银行 App → 搜「跨境支付通」",
+    spreadBps: 29,
+    feePolicy: "推广期 ¥0 免手续费",
+    singleLimit: "单笔最高 ¥10,000 (等值)",
+    dailyLimit: "单日最高 ¥30,000 ~ ¥50,000",
+    annualQuota: "占用个人年度 5 万美元便利化额度",
+    serviceHours: "每日 07:00 – 23:00",
+    reqNote: "实拍攻略同款演示行！农行 Ⅰ 类卡搜跨境支付通 → 选账户汇款 → 选港币“锁定收款金额”，十几秒港币入账"
+  },
+  {
+    id: "cn_ccb",
+    name: "中国建设银行",
+    appPath: "中国建设银行 App → 搜「跨境支付通」",
+    spreadBps: 28,
+    feePolicy: "推广期 ¥0 免手续费",
+    singleLimit: "单笔最高 ¥10,000 (等值)",
+    dailyLimit: "单日最高 ¥50,000",
+    annualQuota: "占用个人年度 5 万美元便利化额度",
+    serviceHours: "每日 07:00 – 23:00",
+    reqNote: "建行 Ⅰ 类储蓄卡，支持直接输入香港收款账户号或已登记转数快 FPS 的 +86 手机号"
+  },
+  {
+    id: "cn_bocom",
+    name: "交通银行",
+    appPath: "交通银行 App → 搜「跨境支付通」",
+    spreadBps: 30,
+    feePolicy: "推广期 ¥0 免手续费",
+    singleLimit: "单笔最高 ¥10,000 (等值)",
+    dailyLimit: "单日最高 ¥30,000 ~ ¥50,000",
+    annualQuota: "占用个人年度 5 万美元便利化额度",
+    serviceHours: "每日 07:00 – 23:00",
+    reqNote: "交行 Ⅰ 类卡直连香港 FPS，经常项下个人旅游/日常小额汇款免任何纸质背景材料"
+  }
+];
+
+/**
+ * 常用港卡接收「跨境支付通」银行编号与账号避坑速查表（源自6份实拍攻略）
+ */
+export const HK_FPS_RECEIVER_TIPS = [
+  { code: "387", bank: "众安银行 (ZA Bank)", tip: "务必复制众安「转入 → 跨境支付通」页显示的【收款账户号码】，⚠️千万别填 ZA Card 卡号！" },
+  { code: "012", bank: "中银香港 (BOCHK)", tip: "填 App“账户”页显示的【港元储蓄账号（删掉中间横杠）】，⚠️不要填实体提款卡面上的卡号！" },
+  { code: "024", bank: "恒生银行 (Hang Seng)", tip: "填左侧菜单“账户概览”综合户口下【888 结尾】的账号，收款人姓名大写拼音（姓与名留一个空格）" },
+  { code: "395", bank: "大象银行 (EleBank)", tip: "先在大象 App 登记转数快手机号并设为预设收款行；搜银行编号【395】直达" },
+  { code: "004", bank: "汇丰香港 (HSBC)", tip: "填 HSBC One 综合理财账号（删横杠/空格），姓名大写拼音与港卡留存完全一致" },
+  { code: "392", bank: "平安数字银行 (PAObank)", tip: "下户后先登记转数快 FPS，复制个人港币储蓄账号收款，单日转出限额可调至 20 万港币" }
+];
+
+/**
+ * 针对中国内地居民的【入金 / 双向大额跨境通道】全拆解（中银、建亚、工亚、Wise、SWIFT、大象回款）
+ */
+export const MAINLAND_CHANNELS = [
+  {
+    id: "ch-boc",
+    logoId: "bochk",
+    badge: "👑 内地居民第一王牌 · 双向 0 手续费",
     badgeStyle: "badge-emerald",
-    name: "方式二：中资行同名跨境快汇 + 内地结汇 (中银快汇 / 工银速汇)",
-    logoText: "同名汇",
-    logoGradient: "linear-gradient(135deg, #dc2626, #991b1b)",
-    identityReq: "纯内地身份证 / 香港身份证均完美支持（本人同名一类户互转）",
-    quotaInfo: "受内地个人每年等值 5 万美元便利化结汇额度约束",
-    arrivalSpeed: "工作日通常 1~24 小时（传统跨行电汇 1~3 工作日）",
-    spreadPctEst: 0.0038,
-    fixedFeeHkd: 0,
-    howToOperate: "在中银香港 App 发起「中银快汇」（或工银亚洲「工银速汇」）汇港币至本人内地中国银行/工商银行一类储蓄卡 → 港币现汇入账后，在内地手机银行「结售汇」按现汇买入价一键换成人民币。",
+    name: "中银快汇 (内地中国银行 ↔ 中银香港 同名零费用互转)",
+    feeSummary: "手续费 ¥0 · 电讯费 ¥0 · 中转行费 HK$0（双向全免！）",
+    speedAndTime: "最快数十分钟~当日到账（注意服务时间：周一至周五 09:00–16:30，转人民币截至 15:30，周末顺延）",
+    quotaNote: "受内地个人每年 5 万美元便利化购结汇额度约束，单笔可汇数万至数十万港币（远超跨境支付通单笔1万限制）",
+    guideSteps: [
+      "【内地 → 香港】内地中银 App（先购汇“港币现汇”）→ 转账 → 跨境汇款 → 点右上角“切换入口”选【境外中行】 → 填大写拼音姓名与中银香港港元储蓄账号（删横杠）→ 地址按身份证转大写拼音 → 附言填 savings，用途选私人旅行（页面“中转费试算60”不用管，最终手续费与电讯费均显示 0）！",
+      "【香港 → 内地】中银香港 App 首页 → 汇款至新收款人 → 选【中银快汇】→ 中国内地 → 币种均选港元 → 复制内地中银一类卡号与大写拼音地址 → 费用承担方选“汇款人承担” → 港币零损耗到账内地中银后再结汇人民币！"
+    ],
     pros: [
-      "纯内地身份证开港卡的大额阳光正道！一次汇几万至三十多万港币畅通无阻",
-      "中银香港→内地中行、工银亚洲→内地工行同名互转常年豁免汇出电报费与中转费",
-      "内地大行「现汇买入价」公开透明，点差通常仅 0.3%~0.45%，大额损耗低"
+      "纯内地身份证唯一能做到「内地 ↔ 香港」双向大额同名 0 手续费、0 中转费的银行通道",
+      "原币港币现汇直达，不强制在汇款瞬间被吃高点差，可自己择汇率高点在手机银行结售汇"
     ],
     cons: [
-      "占用内地每人每年 5 万美元（约 38 万港币）年度便利化结汇额度",
-      "避坑提示：若资金包含大额港美股投资盈利，部分内地地方支行入账时可能致电询问资金来源（建议优先汇入北上广深或沿海一二线城市中行卡，储蓄/旅游结余小额最顺畅；跨行如汇丰电汇回内地工行则会收 HK$115+中转费）"
+      "必须同时持有内地中国银行一类卡 + 中银香港账户（而中银香港最难抢号开户）",
+      "仅限工作日白天交易时段（9:00–16:30）处理，节假日顺延"
     ]
   },
   {
-    id: "debit-wechat-alipay",
-    badge: "👑 小红书零损耗之王 · 不占5万额度",
-    badgeStyle: "badge-amber",
-    name: "方式三：港卡万事达/Visa 扣账卡绑内地微信/支付宝直接消费",
-    logoText: "蓝狮子",
-    logoGradient: "linear-gradient(135deg, #2563eb, #7c3aed)",
-    identityReq: "纯内地身份证 / 香港身份证均可（推荐汇丰蓝狮子卡、众安 ZA Visa、中银万事达）",
-    quotaInfo: "不占每年 5 万美元结汇额度！单笔 ≤¥200 免收 3% 国际卡服务费",
-    arrivalSpeed: "日常买菜、外卖、打车、网购实时扣港币秒付",
-    spreadPctEst: -0.0022, // 蓝狮子万事达点差约0.18%，但返现0.4%，净倒赚0.22%！
-    fixedFeeHkd: 0,
-    howToOperate: "申请汇丰蓝狮子 Mastercard 扣账卡（或众安 ZA Card / 信银 inMotion 万事达卡）→ 直接在内地微信钱包 / 支付宝添加该银行卡 → 内地任何支持扫码的商户消费 ≤200 元人民币自动按卡组织超优汇率扣港币。",
-    pros: [
-      "走万事达/Visa 国际组织清算汇率，极其接近市场中间价（比银行柜台牌价更优）！",
-      "汇丰蓝狮子卡免外币转换费（0% FTF）且享 0.4% 无上限现金回赠，扣除约 0.18% 极微汇差后不仅 0 亏损，反而倒赚约 0.22%！",
-      "完全不占每年 5 万美元外汇额度，无需结汇审批，0 冻卡焦虑"
-    ],
-    cons: [
-      "只能用于日常消费花掉，不能直接转成内地银行卡里的活期人民币存款或还房贷",
-      "微信/支付宝单笔消费一旦超过 ¥200 人民币，平台会加收 3% 国际卡手续费（大额买单可让店员拆成多笔 200 元以内扫码）；注意众安 ZA Visa 有约 1.95% 外币交易费，故消费首选 0 货转的汇丰蓝狮子或中银/信银万事达卡"
-    ]
-  },
-  {
-    id: "atm-cash",
-    badge: "🏧 应急拿人民币现钞 · 不占5万额度",
+    id: "ch-ccba",
+    logoId: "ccba",
+    badge: "🏦 建行陆港直联 · 免中转行暗扣",
     badgeStyle: "badge-indigo",
-    name: "方式四：港卡银联提款卡 / 万事达卡在内地 ATM 直接取人民币现钞",
-    logoText: "ATM",
-    logoGradient: "linear-gradient(135deg, #4f46e5, #6366f1)",
-    identityReq: "持有香港银行实体提款卡/扣账卡的所有用户",
-    quotaInfo: "不占 5 万美元结汇额度！受境外卡境内 ATM 取现每卡每年等值 10 万人民币、每日约 1~2 万港币上限约束",
-    arrivalSpeed: "内地任意带银联 / Mastercard 标识 ATM 当场吐钞，再存回内地卡",
-    spreadPctEst: 0.0042,
-    fixedFeeHkd: 25,
-    howToOperate: "带汇丰红/蓝狮子、中银香港银联卡、建行亚洲银联卡或众安实体 Visa 卡 → 插卡进内地四大行 ATM 机（需注意香港提款卡密码多为 6 位）→ 直接提取人民币现钞 → 顺手存进旁边你的内地银行卡。",
+    name: "建银亚洲通道 (内地建设银行 ↔ 建行亚洲 同名直联汇款)",
+    feeSummary: "豁免中转行费，仅收透明固定汇款费（约 ¥40~80 或 HK$80/笔，视卡等级减免）",
+    speedAndTime: "工作日通常 2~24 小时直达入账",
+    quotaNote: "占用年度 5 万美元外汇便利化额度；注意建亚若为手机线上开户，港方初始转出日限额仅 1 万港币（线下开户无此限制）",
+    guideSteps: [
+      "【操作路径】在内地建设银行 App 先购汇“港币现汇” → 搜索“跨境汇款 / 建行直联汇款” → 收款行选中国建设银行(亚洲) → 填入本人大写拼音姓名及建亚港元账号，由于走建行集团内部清算网，无第三方中转行抽水。"
+    ],
     pros: [
-      "完全不占每年 5 万美元结汇额度，绕开跨境电汇入账盘问，直接拿到干净人民币现钞",
-      "银联官方实时汇率相当公道（点差约 0.35%~0.45%）"
+      "省去传统跨行电汇昂贵的中间行扣费（传统跨行常被暗扣 HK$100~200）",
+      "内地建行网点普及率极高，审核对同名旅游/储蓄用途相对温和"
     ],
     cons: [
-      "多数香港银行每笔跨境 ATM 取现收取 HK$15~HK$50 固定手续费，而内地 ATM 单笔吐钞上限通常为 ¥2,500~¥3,000（约需取现 3~4 次才能取完 1 万港币，累积手续费损耗约 0.8%~1.5%）",
-      "人肉跑 ATM 取现再存钞耗时费力"
+      "不像中银快汇完全 0 费用，普通卡仍有几十元单笔基础手续费",
+      "建行亚洲线上开户初始转出限额仅 1 万港币/天，大额玩家须去香港建亚柜台补签名提额"
     ]
   },
   {
-    id: "licensed-remit",
-    badge: "📱 持牌汇款工具 · 到账支付宝/银联卡",
-    badgeStyle: "badge-cyan",
-    name: "方式五：香港海关持牌第三方跨境汇款 (如熊猫速汇 PandaRemit 等)",
-    logoText: "速汇",
-    logoGradient: "linear-gradient(135deg, #10b981, #0ea5e9)",
-    identityReq: "持内地身份证 + 同名香港银行卡（持有香港海关 MSO 金钱服务经营者牌照）",
-    quotaInfo: "单笔通常上限约 HK$20,000~50,000，占用个人跨境申报/结汇合规通道",
-    arrivalSpeed: "最快几分钟至数小时入账内地银联卡或支付宝实名收款户",
-    spreadPctEst: 0.0025,
-    fixedFeeHkd: 30,
-    howToOperate: "在持牌跨境汇款 App 完成实名认证 → 填写本人内地银联卡/支付宝闪速收款 → 用香港银行 FPS 转数快付款至平台香港托管户 → 自动折算人民币汇入内地。",
-    pros: [
-      "纯内地身份证可用！无需跑银行、汇率往往比传统银行柜台牌价更接近中间价",
-      "每笔固定收费约 HK$30（经常发免手续费券），汇 1~3 万港币综合损耗很低"
-    ],
-    cons: [
-      "务必只认准持有香港海关正规 MSO 牌照的大型平台，严禁使用任何无牌野鸡换汇群/个人对敲（个人对敲一旦沾染电诈黑钱 100% 导致内地银行卡司法冻结！）",
-      "首次使用需上传资金合法来源说明（如工资单或存款结单）"
-    ]
-  },
-  {
-    id: "physical-carry",
-    badge: "🧳 赴港顺路人肉带钞 · 零线上痕迹",
+    id: "ch-icbca",
+    logoId: "icbca",
+    badge: "⚡ 宇宙行内部清算 · 免电报费",
     badgeStyle: "badge-rose",
-    name: "方式六：亲赴香港取现钞过关带回（注意海关免申报法定红线）",
-    logoText: "现钞",
-    logoGradient: "linear-gradient(135deg, #f43f5e, #e11d48)",
-    identityReq: "亲自往返香港与内地的旅客",
-    quotaInfo: "出入境海关免申报红线：随身携带外币现钞不得超过等值 US$5,000（约 HK$39,000）或人民币 20,000 元",
-    arrivalSpeed: "过关随身携带，回内地银行柜台按「现钞买入价」结汇",
-    spreadPctEst: 0.011, // 现钞买入价比现汇买入价差约 0.8%~1.2%！
-    fixedFeeHkd: 0,
-    howToOperate: "在香港 ATM 免费提取港币现钞（或在港找换店换人民币现钞）→ 在海关法定限额内带回内地存入银行。",
+    name: "工银速汇 (内地工商银行 ↔ 工银亚洲 极速同名调拨)",
+    feeSummary: "免收电报费（常规电汇电报费 ¥80~150 全免），仅按工行优惠标准收极低手续费（星级客户常全免）",
+    speedAndTime: "工作日最快 15 分钟 ~ 数小时内极速入账",
+    quotaNote: "每年 5 万美元便利化额度内线上直办",
+    guideSteps: [
+      "【操作路径】登录内地中国工商银行 App → 结售汇买入“港币现汇” → 进入境外汇款选择【工银速汇】 → 收款机构选工银亚洲（ICBC Asia）→ 输入本人拼音姓名、身份证拼音地址与工银亚洲综合账号即可极速发出。"
+    ],
     pros: [
-      "香港本地 ATM 取港币现钞完全 0 手续费，适合顺路去香港旅游购物时小额带回"
+      "依托工商银行全球内部速汇网络，免除高昂电报费且到账速度堪比本地转账",
+      "工银亚洲与香港几乎所有老牌及互联网券商均支持免费银证转账与 eDDA"
     ],
     cons: [
-      "汇率最亏！内地银行对纸币收「现钞买入价」（比电汇的「现汇买入价」额外多亏约 0.7%~1.1%），找换店点差也参差不齐",
-      "严格受海关等值 5,000 美元现钞携带上限限制，超额未申报会被海关查扣处罚，且带大量现金有遗失风险"
+      "必须持有工银亚洲账户（建议保持 1 万港币日均结余免低额管理费）"
+    ]
+  },
+  {
+    id: "ch-wise",
+    logoId: "wise",
+    badge: "🌍 真实市场中间价 · 众安内置同源网络",
+    badgeStyle: "badge-emerald",
+    name: "Wise 跨境汇款 (及众安银行内置 Wise 国际汇款通道)",
+    feeSummary: "0 汇率隐形加点（100% 按国际实时中间价换算），仅收约 0.4%~0.75% 透明服务费",
+    speedAndTime: "港币 FPS 联动最快几分钟到账；回款至内地支付宝/银联卡最快数分钟~数小时",
+    quotaNote: "内地居民须使用【中国护照】（或海外证件）实名注册 Wise；众安银行 App 内亦直接集成了 Wise 海外汇款功能",
+    guideSteps: [
+      "【内地居民用法一：港卡 → 海外券商/多国账户或回国】用中国护照注册 Wise，通过香港银行卡 FPS 转数快免费充入港币至 Wise，按零点差真实中间价秒转美元直达盈透(IBKR)或汇回内地绑定支付宝/银联卡。",
+      "【内地居民用法二：众安银行直调】无需单独注册，直接在 ZA Bank App「海外汇款」功能底层即调用 Wise 高速网络汇往全球。"
+    ],
+    pros: [
+      "汇率绝对透明公平（直接给路透实时中间价，不吃传统银行买卖牌价点差）",
+      "打通港卡 FPS 与全球美元/欧元/英镑及内地支付宝收款，调拨多币种极其灵活"
+    ],
+    cons: [
+      "【内地居民限制】无法直接用内地人民币储蓄卡给 Wise 充值（内地人只能用 Wise 把境外/港卡资金汇回内地或转去其他国家；只有持海外税单工作签的外籍/海外华人才支持人民币汇出）",
+      "按比例收服务费，汇 1~2 万小额极香，若汇二三十万港币大额则手续费高于中银快汇（0元）"
+    ]
+  },
+  {
+    id: "ch-swift",
+    logoId: "hsbc",
+    badge: "🌐 全银行通用大额通道 · 单笔可汇几万美金",
+    badgeStyle: "badge-indigo",
+    name: "SWIFT 传统国际电汇 (任意内地银行 ↔ 汇丰/恒生/渣打等任意港卡)",
+    feeSummary: "汇出行手续费(约0.1%，最低¥20~50) + 电报费(¥80~150) + 中转行扣费(约HK$60~150/笔)",
+    speedAndTime: "通常 1 ~ 3 个工作日到账",
+    quotaNote: "5 万美元年度便利化购汇额度内，单笔可一次性汇出等值 3~5 万美元（适合大额一步到位，摊薄固定电报费）",
+    guideSteps: [
+      "【省钱铁律：先购现汇再电汇】在内地任意大行 App 先做「结售汇 → 购汇」买入【港币现汇】（千万别买成现钞！）→ 进入跨境电汇填写港卡 SWIFT Code（如汇丰 HSBCHKHHHKH、渣打 SCBLHKHH、恒生 HASEHKHH、众安 AABLHKHH）及本人拼音姓名、港卡账号与拼音住址 → 汇出。"
+    ],
+    pros: [
+      "完全不挑银行！哪怕你只有内地招行/农行 + 香港汇丰/恒生/众安，没有开中银香港，也能一次合规汇出十几万港币大额资金",
+      "汇款金额越大，固定电报费（约100多元）占比越低（汇 10 万港币综合费率仅约 0.15%）"
+    ],
+    cons: [
+      "绝对不适合小额汇款！（如果只汇 2,000 港币走 SWIFT，光手续费+电报费+中转费就要扣掉近 200 元，小额请无脑用左侧【跨境支付通】0手续费秒到！）",
+      "到账慢（1–3工作日），且若姓名拼音或账号填错退汇会被白扣一笔中转行手续费"
+    ]
+  },
+  {
+    id: "ch-ele-back",
+    logoId: "elebank",
+    badge: "🐘 实拍攻略黑马 · 30港币直汇微信/支付宝",
+    badgeStyle: "badge-amber",
+    name: "补充捷径：大象银行「内地汇款」直达微信钱包 / 支付宝",
+    feeSummary: "固定仅收 30 港币/笔（其中【微信钱包通道首次汇款免手续费】！）",
+    speedAndTime: "微信钱包约 2 小时到账；支付宝约 1 个工作日到账",
+    quotaNote: "每月最多 15 次 · 单笔上限 5 万人民币 · 年度限额高达 80 万人民币！",
+    guideSteps: [
+      "【微信通道】大象银行首页 → 转出 → 内地汇款 → 选微信钱包 → 姓名填大写拼音（姓 空格 名）、填微信绑定手机号、关系选本人、用途选“上交款”、附言填 savings → 首次免 30 港币手续费！",
+      "【支付宝通道】注意姓名规则特殊：每个汉字之间都要加空格（如“王 一 一”），无首次免手续费，扣 30 港币。"
+    ],
+    pros: [
+      "没有中银香港账户的内地居民把港卡资金合规低价转回内地人民币的绝佳平替！",
+      "单笔能汇 5 万人民币、年额度 80 万，手续费锁死 30 港币远低于传统 SWIFT 电汇"
+    ],
+    cons: [
+      "需持有大象银行账户（而大象自 2026 年 10 月起新开户要求 ≥10 万港币境外资产证明，已开老户则可爽用）"
     ]
   }
 ];
 
 /**
- * 计算跨境支付通精确亏损指标
+ * 计算内地各大行跨境支付通实时牌价与兑换成本
+ * midHkdToCny: 1 HKD 等于多少 CNY（国际实时中间价，例如 0.8551）
  */
-export function computePaymentConnectLoss(hkdAmount, midRate, bankDealRate, extraFeeHkd = 0) {
-  const amt = Math.max(0, Number(hkdAmount) || 0);
-  const mid = Math.max(0.1, Number(midRate) || 0.9235);
-  const deal = Math.max(0.1, Number(bankDealRate) || mid * 0.9942);
-  const feeHkd = Math.max(0, Number(extraFeeHkd) || 0);
+export function computeCnBanksLiveQuotes(midHkdToCny, targetHkdAmount, selectedBankId) {
+  const mid = Math.max(0.1, Number(midHkdToCny) || 0.8551);
+  const hkdAmt = Math.max(100, Number(targetHkdAmount) || 10000);
 
-  const idealRmb = amt * mid;
-  const netHkd = Math.max(0, amt - feeHkd);
-  const actualRmb = netHkd * deal;
-  const spreadLossRmb = amt * Math.max(0, mid - deal);
-  const feeLossRmb = feeHkd * deal;
-  const totalLossRmb = idealRmb - actualRmb;
-  const lossPct = idealRmb > 0 ? (totalLossRmb / idealRmb) * 100 : 0;
-  const pipsDiff = Math.round((mid - deal) * 10000);
+  const bankQuotes = CN_PAYMENT_CONNECT_BANKS.map((bk) => {
+    // 银行现汇卖出价（内地居民买港币汇香港）：比国际中间价高出 spreadBps 个基点
+    const sellRate = mid * (1 + bk.spreadBps / 10000);
+    const costCny = hkdAmt * sellRate;
+    const idealCny = hkdAmt * mid;
+    const spreadCostCny = costCny - idealCny;
+    return {
+      ...bk,
+      sellRate,
+      sellRate100: sellRate * 100, // 国内银行习惯展示每 100 港币兑多少人民币（如 85.75）
+      costCny,
+      idealCny,
+      spreadCostCny,
+      overSingle: costCny > 10000
+    };
+  });
 
-  // 如果提前择优换好 CNH 原币再走跨境支付通，大约可省掉一半点差
-  const cnhOptimizedSaving = Math.max(0, spreadLossRmb * 0.52);
-
-  return {
-    amt,
-    mid,
-    deal,
-    feeHkd,
-    idealRmb,
-    actualRmb,
-    spreadLossRmb,
-    feeLossRmb,
-    totalLossRmb,
-    lossPct,
-    pipsDiff,
-    cnhOptimizedSaving,
-    overDailyQuota: amt > 10000,
-    overAnnualQuota: amt > 200000
-  };
+  const activeBank = bankQuotes.find((b) => b.id === selectedBankId) || bankQuotes[0];
+  return { mid, hkdAmt, bankQuotes, activeBank };
 }
 
 /**
- * 局部渲染汇率计算动态结果区（供输入时 120Hz 无闪烁直刷）
+ * 局部刷新：跨境支付通实时牌价计算器与六大行实时报价列表
  */
-export function renderRemitCalcDynamicZone(state) {
+export function renderOutwardCalcBoard(state) {
   const {
-    remitCalcMode = "precise",
+    fxMidRate = 0.8551,
     remitHkdAmount = 10000,
-    fxMidRate = 0.9235,
-    fxBankRate = 0.9181,
-    fxExtraFee = 0
+    selectedCnBank = "cn_boc"
   } = state;
 
-  if (remitCalcMode === "compare") {
-    const amt = Math.max(0, Number(remitHkdAmount) || 0);
-    const mid = Math.max(0.1, Number(fxMidRate) || 0.9235);
-    const idealRmb = amt * mid;
+  const { mid, hkdAmt, bankQuotes, activeBank } = computeCnBanksLiveQuotes(
+    fxMidRate,
+    remitHkdAmount,
+    selectedCnBank
+  );
 
-    const rows = [
-      {
-        title: "汇丰蓝狮子绑微信/支付宝消费",
-        tag: "≤¥200免3% + 0.4%返现",
-        netRmb: amt * mid * (1 + 0.0022),
-        note: "万事达超优汇率叠0.4%回赠，不仅0亏损反而小赚"
-      },
-      {
-        title: "跨境支付通 (提前换好CNH原币秒转)",
-        tag: "0手续费 · 港人身份秒到",
-        netRmb: amt * mid * (1 - 0.0028),
-        note: "趁汇率高点先换离岸人民币再转，省去即时强兑点差"
-      },
-      {
-        title: "中银香港→内地中行同名快汇+结汇",
-        tag: "0汇出费 · 大额内地身份首选",
-        netRmb: amt * mid * (1 - 0.0038),
-        note: "按内地中行现汇买入价结汇，占5万美元年度额度"
-      },
-      {
-        title: "持牌速汇工具 (如熊猫速汇等)",
-        tag: "固定约HK$30手续费",
-        netRmb: Math.max(0, amt - 30) * mid * (1 - 0.0025),
-        note: "汇率接近中间价，金额越大摊薄HK$30手续费越划算"
-      },
-      {
-        title: "跨境支付通 (港币直扣实时自动兑RMB)",
-        tag: "0手续费 · 银行即期牌价",
-        netRmb: amt * mid * (1 - 0.0058),
-        note: "最省心数秒到账，吃银行即时牌价点差（每日限1万）"
-      },
-      {
-        title: "港卡银联内地 ATM 直接取人民币现钞",
-        tag: "分笔取现手续费+银联汇差",
-        netRmb: Math.max(0, amt - Math.ceil(amt / 3000) * 25) * mid * (1 - 0.0042),
-        note: "按每3000港币取一笔扣HK$25估算，不占5万结汇额度"
-      }
-    ].sort((a, b) => b.netRmb - a.netRmb);
-
-    return `
-      <div class="fx-result-board" id="fx-calc-result-board">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
-          <span style="color:var(--text-muted);">国际实时中间价理论值 (1 HKD = ${mid.toFixed(4)} CNY)</span>
-          <strong style="color:var(--accent-cyan);">¥ ${idealRmb.toFixed(2)}</strong>
+  return `
+    <div id="outward-live-board" style="display:flex;flex-direction:column;gap:12px;">
+      <!-- 当前选中内地大行的实时汇算仪表盘 -->
+      <div class="fx-result-board">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <img src="./public/logos/${activeBank.id}.png" alt="${activeBank.name}" style="width:24px;height:24px;border-radius:6px;" />
+            <strong style="font-size:13.5px;">${activeBank.name} · 跨境支付通试算</strong>
+          </div>
+          <span class="tag-badge badge-emerald">手续费 ¥0</span>
         </div>
 
+        ${
+          activeBank.overSingle
+            ? `<div style="padding:8px 11px;border-radius:12px;background:rgba(240,68,56,0.1);font-size:11.5px;color:var(--accent-rose);line-height:1.45;">
+                ⚠️ <strong>单笔超限提示：</strong>折合人民币约 <strong>¥${activeBank.costCny.toFixed(0)}</strong>，超过内地跨境支付通单笔上限 <strong>¥10,000</strong>（单日上限 ¥3万~5万）。请拆分为每笔 ≤1 万港币分笔汇出，或切至右侧【入金/大额通道】使用中银快汇/SWIFT！
+               </div>`
+            : ""
+        }
+
+        <div class="fx-loss-grid">
+          <div class="fx-stat-card">
+            <span>锁定到账港卡金额</span>
+            <strong style="color:var(--za-green-dark);">HK$ ${hkdAmt.toLocaleString()}</strong>
+          </div>
+          <div class="fx-stat-card">
+            <span>预计扣款人民币 (${activeBank.name})</span>
+            <strong style="color:var(--text-primary);">¥ ${activeBank.costCny.toFixed(2)}</strong>
+          </div>
+          <div class="fx-stat-card">
+            <span>该行实时参考牌价 (100港币)</span>
+            <strong style="font-size:14px;">¥ ${activeBank.sellRate100.toFixed(2)} <span style="font-size:11px;font-weight:500;color:var(--text-muted);">(${activeBank.sellRate.toFixed(4)})</span></strong>
+          </div>
+          <div class="fx-stat-card">
+            <span>对比国际中间价汇率损耗</span>
+            <strong style="color:var(--accent-amber);">约 ¥ ${activeBank.spreadCostCny.toFixed(2)} <span style="font-size:11px;">(0.${activeBank.spreadBps}%)</span></strong>
+          </div>
+        </div>
+
+        <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.48;">
+          📌 <strong>${activeBank.name}要求与限额：</strong>${activeBank.singleLimit}，${activeBank.dailyLimit}；服务时间 <strong>${activeBank.serviceHours}</strong>。${activeBank.reqNote}。
+        </div>
+      </div>
+
+      <!-- 中国六大试点银行跨境支付通实时汇率同屏对比（点击任意银行丝滑切换试算） -->
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <strong style="font-size:13.5px;">🇨🇳 中国六大银行「跨境支付通」实时牌价 & 限额对比</strong>
+          <span style="font-size:11px;color:var(--text-muted);">点击银行切换试算</span>
+        </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          ${rows
-            .map((r, i) => {
-              const diff = r.netRmb - idealRmb;
-              const isGain = diff >= 0;
+          ${bankQuotes
+            .map((bk) => {
+              const isSel = bk.id === activeBank.id;
               return `
-                <div class="advantage-item" style="align-items:center;justify-content:space-between;padding:10px 11px;">
-                  <div style="min-width:0;padding-right:8px;">
-                    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-                      <strong style="font-size:12.5px;">${i + 1}. ${r.title}</strong>
-                      <span class="tag-badge ${isGain ? "badge-emerald" : "badge-cyan"}" style="font-size:9.5px;padding:1px 6px;">${r.tag}</span>
+              <div
+                class="advantage-item lg-interactive"
+                data-select-cn-bank="${bk.id}"
+                style="align-items:center;justify-content:space-between;border:1.5px solid ${
+                  isSel ? "var(--za-green)" : "transparent"
+                };background:${isSel ? "var(--za-green-soft)" : "var(--bg-card-subtle)"};"
+              >
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                  <img src="./public/logos/${bk.id}.png" alt="${bk.name}" style="width:34px;height:34px;border-radius:9px;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,0.08);" />
+                  <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <strong style="font-size:13.5px;">${bk.name}</strong>
+                      <span class="tag-badge badge-emerald" style="padding:1px 6px;font-size:10px;">0手续费</span>
                     </div>
-                    <span style="font-size:10.5px;color:var(--text-muted);display:block;margin-top:2px;">${r.note}</span>
-                  </div>
-                  <div style="text-align:right;flex-shrink:0;">
-                    <strong style="font-size:13.5px;display:block;">¥${r.netRmb.toFixed(1)}</strong>
-                    <span style="font-size:10.5px;font-weight:700;color:${isGain ? "var(--accent-emerald)" : "var(--accent-rose)"};">
-                      ${isGain ? `倒赚 +¥${diff.toFixed(1)}` : `亏损 -¥${Math.abs(diff).toFixed(1)}`}
+                    <span style="font-size:11px;color:var(--text-muted);display:block;">
+                      ${bk.singleLimit} · ${bk.dailyLimit}
                     </span>
                   </div>
                 </div>
-              `;
+                <div style="text-align:right;flex-shrink:0;">
+                  <strong style="font-size:14px;display:block;color:${isSel ? "var(--za-green-dark)" : "var(--text-primary)"};">
+                    ${bk.sellRate.toFixed(4)}
+                  </strong>
+                  <span style="font-size:10.5px;color:var(--text-muted);">
+                    汇${hkdAmt >= 10000 ? `${hkdAmt / 10000}万` : hkdAmt}需 ¥${bk.costCny.toFixed(1)}
+                  </span>
+                </div>
+              </div>
+            `;
             })
             .join("")}
         </div>
-      </div>
-    `;
-  }
-
-  // 默认：跨境支付通实时牌价亏损精算模式
-  const r = computePaymentConnectLoss(remitHkdAmount, fxMidRate, fxBankRate, fxExtraFee);
-  const isGainOrZero = r.totalLossRmb <= 0;
-
-  return `
-    <div class="fx-result-board" id="fx-calc-result-board">
-      ${
-        r.overDailyQuota
-          ? `<div style="padding:8px 11px;border-radius:12px;background:rgba(251,113,133,0.14);border:1px solid rgba(251,113,133,0.38);font-size:11.5px;color:var(--accent-rose);line-height:1.45;">
-              ⚠️ <strong>超额提醒：</strong>你输入的 HK$${r.amt.toLocaleString()} 超过了跨境支付通每日上限 <strong>HK$10,000</strong>${
-              r.overAnnualQuota ? "（且超过单行年度上限 HK$200,000）" : ""
-            }，需分多日转出或直接改用下方「方式二：中银快汇/同名电汇」！
-             </div>`
-          : ""
-      }
-
-      <div class="fx-loss-grid">
-        <div class="fx-stat-card">
-          <span>中间价理论应得 RMB</span>
-          <strong style="color:var(--accent-cyan);">¥ ${r.idealRmb.toFixed(2)}</strong>
-        </div>
-        <div class="fx-stat-card">
-          <span>实际入账内地卡 RMB</span>
-          <strong style="color:var(--accent-emerald);">¥ ${r.actualRmb.toFixed(2)}</strong>
-        </div>
-        <div class="fx-stat-card">
-          <span>汇率点差隐形亏损 (${r.pipsDiff}点)</span>
-          <strong style="color:${r.spreadLossRmb > 0 ? "var(--accent-rose)" : "var(--accent-emerald)"};">
-            ${r.spreadLossRmb > 0 ? `- ¥ ${r.spreadLossRmb.toFixed(2)}` : "¥ 0.00"}
-          </strong>
-        </div>
-        <div class="fx-stat-card">
-          <span>综合总亏损率 (含手续费)</span>
-          <strong style="color:${isGainOrZero ? "var(--accent-emerald)" : "var(--accent-amber)"};">
-            ${isGainOrZero ? "0.00% 无损" : `${r.lossPct.toFixed(2)}% (-¥${r.totalLossRmb.toFixed(2)})`}
-          </strong>
-        </div>
-      </div>
-
-      <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.52;padding:9px 11px;border-radius:13px;background:var(--input-bg);border:1px solid var(--divider-color);">
-        💡 <strong>省钱实操诊断：</strong>当前银行牌价比实时中间价每 1 万港币少换约 <strong>¥${((r.mid - r.deal) * 10000).toFixed(1)}</strong> 元。若平时趁汇率高点先在港卡 App 内兑好离岸人民币（CNH），再用人民币户口发起跨境支付通原币秒转，预计本笔可少亏约 <strong style="color:var(--accent-emerald);">¥${r.cnhOptimizedSaving.toFixed(1)}</strong>！
       </div>
     </div>
   `;
@@ -322,191 +363,191 @@ export function renderRemitCalcDynamicZone(state) {
 
 export function renderRemitView(state) {
   const {
-    remitCalcMode = "precise",
+    ioTab = "outward", // "outward" (出金：最简单的跨境支付通) | "inward" (入金：SWIFT/Wise/中银/建亚/工亚)
     remitHkdAmount = 10000,
-    fxMidRate = 0.9235,
-    fxBankRate = 0.9181,
-    fxExtraFee = 0,
-    fxRateSource = "实时外汇基准"
+    fxMidRate = 0.8551,
+    fxRateSource = "已同步实时中间价"
   } = state;
+
+  const trackOffset = ioTab === "inward" ? "-50%" : "0%";
 
   return `
     <main class="page-container">
-      <!-- 顶部跨境汇率与港币回国总览 -->
-      <section class="lg-surface hero-banner">
-        <div class="hero-eyebrow">${Icons.exchange} 跨境支付通汇率损耗 · 港币变人民币全攻略</div>
-        <h2>港币回内地银行变 RMB 实操指南</h2>
-        <p>实时同步国际外汇中间价，精准测算<strong>「跨境支付通」转换汇率隐形点差亏损</strong>，并结合小红书真实实测全面对比 <strong>6 种港币回大陆变成人民币方式</strong>的身份门槛、额度与优缺点。</p>
-        <div class="hero-stats-row">
-          <div class="hero-stat-pill">
-            <strong id="hero-mid-rate-val">${Number(fxMidRate).toFixed(4)}</strong>
-            <span>HKD/CNY 中间价</span>
-          </div>
-          <div class="hero-stat-pill">
-            <strong>HK$1万/日</strong>
-            <span>跨境支付通日限额</span>
-          </div>
-          <div class="hero-stat-pill">
-            <strong>6 大通道</strong>
-            <span>优缺点防冻卡拆解</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 核心模块一：跨境支付通实时转换汇率亏损计算器 -->
-      <section class="lg-surface section-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;">
-          <h3 class="section-title" style="margin:0;">${Icons.coins} 跨境支付通实时汇率亏损计算</h3>
-          <button class="lg-btn" id="refresh-fx-rate-btn" style="padding:5px 11px;font-size:11.5px;">
-            ${Icons.refresh} <span id="fx-source-label">${fxRateSource}</span>
+      <!-- 顶部针对中国内地居民的出入金总览头卡 -->
+      <section class="lg-surface" style="padding:16px 16px 14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="hero-eyebrow" style="margin:0;">${Icons.exchange} 内地居民跨境资金进出指南</span>
+          <button class="lg-btn" id="refresh-fx-rate-btn" style="padding:4px 10px;font-size:11px;">
+            ${Icons.refresh} <span id="fx-source-label">基准 ${Number(fxMidRate).toFixed(4)}</span>
           </button>
         </div>
 
-        <!-- 透明液态玻璃水滴滑动分段切换器 -->
-        <div class="lg-segmented" style="--seg-count:2;--seg-index:${remitCalcMode === "precise" ? 0 : 1};margin-bottom:12px;">
-          <div class="lg-seg-glider" id="remit-seg-glider"></div>
+        <!-- 真·物理滑动分段开关：出金 (跨境支付通) <-> 入金 (中银/建亚/工亚/Wise/SWIFT) -->
+        <div class="lg-segmented" id="io-main-seg" style="margin-top:10px;">
+          <div class="lg-seg-glider" id="io-main-glider"></div>
           <button
-            class="lg-seg-btn ${remitCalcMode === "precise" ? "active" : ""}"
-            data-remit-mode="precise"
+            class="lg-seg-btn ${ioTab === "outward" ? "active" : ""}"
+            data-io-tab="outward"
           >
-            ⚡ 跨境支付通亏损精算
+            ⚡ 出金 (跨境支付通)
           </button>
           <button
-            class="lg-seg-btn ${remitCalcMode === "compare" ? "active" : ""}"
-            data-remit-mode="compare"
+            class="lg-seg-btn ${ioTab === "inward" ? "active" : ""}"
+            data-io-tab="inward"
           >
-            📊 6大方式损耗同屏PK
+            🏦 入金 / 双向五大通道
           </button>
         </div>
-
-        <div class="calc-controls" style="margin-bottom:12px;">
-          <div class="calc-input-group">
-            <label for="remit-hkd-input">
-              <span>准备转回内地 / 兑换的港币金额 (HK$)</span>
-              <span style="color:var(--accent-cyan);">支持随时修改</span>
-            </label>
-            <input
-              type="number"
-              id="remit-hkd-input"
-              min="100"
-              step="1000"
-              value="${remitHkdAmount}"
-            />
-          </div>
-
-          <div class="quick-amounts" id="remit-quick-amts">
-            ${[2000, 10000, 50000, 100000, 200000]
-              .map(
-                (v) => `
-              <button class="quick-amt-pill ${Number(remitHkdAmount) === v ? "active" : ""}" data-set-remit-amt="${v}">
-                ${v === 10000 ? "HK$1万(日上限)" : v === 200000 ? "HK$20万(年上限)" : `HK$${v >= 10000 ? `${v / 10000}万` : v}`}
-              </button>
-            `
-              )
-              .join("")}
-          </div>
-
-          <div class="calc-row" id="remit-precise-inputs" style="display:${remitCalcMode === "precise" ? "flex" : "none"};">
-            <div class="calc-input-group">
-              <label for="fx-mid-input">实时市场中间价</label>
-              <input
-                type="number"
-                id="fx-mid-input"
-                step="0.0005"
-                value="${Number(fxMidRate).toFixed(4)}"
-              />
-            </div>
-            <div class="calc-input-group">
-              <label for="fx-bank-input">银行支付通成交汇率</label>
-              <input
-                type="number"
-                id="fx-bank-input"
-                step="0.0005"
-                value="${Number(fxBankRate).toFixed(4)}"
-              />
-            </div>
-          </div>
-
-          <div id="remit-fee-row" style="display:${remitCalcMode === "precise" ? "block" : "none"};">
-            <div class="calc-input-group">
-              <label for="fx-fee-input">银行汇出手续费 (HK$，跨境支付通推广期通常为 0，传统电汇约 80~120)</label>
-              <input
-                type="number"
-                id="fx-fee-input"
-                min="0"
-                step="10"
-                value="${fxExtraFee}"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div id="fx-calc-dynamic-zone">
-          ${renderRemitCalcDynamicZone(state)}
-        </div>
       </section>
 
-      <!-- 核心模块二：港币回大陆银行变成人民币的 6 种方式与优缺点全解析 -->
-      <section class="lg-surface section-card" style="padding:14px 16px;">
-        <h3 class="section-title" style="margin:0 0 4px;">${Icons.shield} 港币回大陆变 RMB 六大方式 & 优缺点全对比</h3>
-        <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.5;">
-          ⚠️ <strong>防冻卡第一铁律：</strong>无论大额小额，只走下方银行官方通道、国际卡组织消费或香港海关持牌机构，<strong>严禁找任何微信群/闲鱼私人对敲换汇</strong>（私人对敲一旦收到涉诈赃款必触发内地银行卡惩戒断卡冻结！）。
-        </p>
-      </section>
+      <!-- 双栏横向真·平推滑动视口（点击上方按钮，下方整个板块像原生App一样左右平滑滑入！） -->
+      <div class="sliding-track-viewport">
+        <div
+          class="sliding-track-2col"
+          id="io-main-track"
+          style="transform:translate3d(${trackOffset}, 0, 0);"
+        >
+          <!-- ================================================================
+               左轨：出金 —— 最简单的「跨境支付通」（中国六大行实时汇率、要求、限额与填表避坑）
+               ================================================================ -->
+          <div class="sliding-col" style="display:flex;flex-direction:column;gap:12px;">
+            <section class="lg-surface section-card">
+              <h3 class="section-title">${Icons.zap} 跨境支付通：内地六大行实时汇率与限额试算</h3>
+              <p style="margin:-4px 0 12px;font-size:12px;color:var(--text-secondary);line-height:1.52;">
+                内地居民凭<strong>本人 Ⅰ 类储蓄卡</strong>在手机银行搜<strong>「跨境支付通」</strong>即可 0 手续费、免纸质证明、十几秒把资金汇达香港账户（服务时间 <strong>07:00–23:00</strong>）。
+              </p>
 
-      <div class="cards-grid">
-        ${REMIT_METHODS.map((m) => renderRemitMethodCard(m)).join("")}
+              <div class="calc-controls" style="margin-bottom:12px;">
+                <div class="calc-input-group">
+                  <label for="remit-hkd-input">
+                    <span>输入拟锁定到账的港币金额 (HK$)</span>
+                    <span style="color:var(--za-green-dark);">实时联动六大行报价</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="remit-hkd-input"
+                    min="100"
+                    step="1000"
+                    value="${remitHkdAmount}"
+                  />
+                </div>
+
+                <div class="quick-amounts">
+                  ${[1000, 5000, 10000, 20000, 50000]
+                    .map(
+                      (v) => `
+                    <button class="quick-amt-pill ${Number(remitHkdAmount) === v ? "active" : ""}" data-set-remit-amt="${v}">
+                      HK$${v >= 10000 ? `${v / 10000}万` : v}
+                    </button>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+
+              ${renderOutwardCalcBoard(state)}
+            </section>
+
+            <!-- 实拍攻略提炼：跨境支付通填表 4 步法 + 各港卡银行编号避坑表 -->
+            <section class="lg-surface section-card">
+              <h3 class="section-title">${Icons.shield} 内地居民「跨境支付通」实操填表与编号避坑</h3>
+              <div class="steps-guide" style="margin-bottom:12px;">
+                <div class="step-node">
+                  <div class="step-num">1</div>
+                  <strong>选账户汇款</strong>
+                  <span>搜跨境支付通→选账户方式，填大写拼音姓名(姓 空格 名)</span>
+                </div>
+                <div class="step-node">
+                  <div class="step-num">2</div>
+                  <strong>锁定收款港币</strong>
+                  <span>币种直选港币，模式选“锁定收款金额”凑整齐港币整数</span>
+                </div>
+                <div class="step-node">
+                  <div class="step-num">3</div>
+                  <strong>用途选旅游</strong>
+                  <span>资金用途选“私人旅行费用”，附言填 savings 十几秒到账</span>
+                </div>
+              </div>
+
+              <div class="spec-table">
+                ${HK_FPS_RECEIVER_TIPS.map(
+                  (row) => `
+                  <div class="spec-row">
+                    <span class="spec-key"><strong>[${row.code}]</strong> ${row.bank}</span>
+                    <span class="spec-val" style="text-align:left;font-weight:500;">${row.tip}</span>
+                  </div>
+                `
+                ).join("")}
+              </div>
+            </section>
+          </div>
+
+          <!-- ================================================================
+               右轨：入金 / 双向主力通道 —— 中银快汇、建银亚洲、工银亚洲、Wise、SWIFT、大象回款
+               ================================================================ -->
+          <div class="sliding-col" style="display:flex;flex-direction:column;gap:12px;">
+            <section class="lg-surface section-card" style="padding:14px 16px;">
+              <h3 class="section-title" style="margin:0 0 4px;">${Icons.bank} 内地居民跨境主力通道 (中银 / 建亚 / 工亚 / Wise / SWIFT)</h3>
+              <p style="margin:0;font-size:12px;color:var(--text-secondary);line-height:1.5;">
+                当单笔金额超过跨境支付通 1 万元上限，或需要将港卡港币<strong>零成本/低损耗调回内地银行卡及全球账户</strong>时，针对内地居民严选以下主流合规路径：
+              </p>
+            </section>
+
+            ${MAINLAND_CHANNELS.map((ch) => renderMainlandChannelCard(ch)).join("")}
+          </div>
+        </div>
       </div>
     </main>
   `;
 }
 
-function renderRemitMethodCard(m) {
+function renderMainlandChannelCard(ch) {
   return `
     <article class="lg-surface entity-card">
       <div class="entity-card-top">
         <div class="entity-identity">
-          <div class="entity-logo" style="background:${m.logoGradient};font-size:13px;">
-            ${m.logoText}
-          </div>
+          <img
+            src="./public/logos/${ch.logoId}.png"
+            alt="${ch.name}"
+            style="width:42px;height:42px;border-radius:11px;object-fit:cover;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,0.1);"
+          />
           <div class="entity-title-box">
-            <span class="tag-badge ${m.badgeStyle}" style="margin-bottom:4px;">${m.badge}</span>
-            <h3 style="font-size:15px;line-height:1.35;">${m.name}</h3>
+            <span class="tag-badge ${ch.badgeStyle}" style="margin-bottom:4px;">${ch.badge}</span>
+            <h3 style="font-size:15px;line-height:1.35;">${ch.name}</h3>
           </div>
         </div>
       </div>
 
       <div class="spec-table">
         <div class="spec-row">
-          <span class="spec-key">适用身份要求</span>
-          <span class="spec-val">${m.identityReq}</span>
+          <span class="spec-key">手续费与点差</span>
+          <span class="spec-val">${ch.feeSummary}</span>
         </div>
         <div class="spec-row">
-          <span class="spec-key">额度与5万结汇</span>
-          <span class="spec-val">${m.quotaInfo}</span>
+          <span class="spec-key">到账与服务时间</span>
+          <span class="spec-val">${ch.speedAndTime}</span>
         </div>
         <div class="spec-row">
-          <span class="spec-key">到账速度</span>
-          <span class="spec-val">${m.arrivalSpeed}</span>
-        </div>
-        <div class="spec-row">
-          <span class="spec-key">实操步骤</span>
-          <span class="spec-val" style="font-weight:500;text-align:left;">${m.howToOperate}</span>
+          <span class="spec-key">额度与身份说明</span>
+          <span class="spec-val">${ch.quotaNote}</span>
         </div>
       </div>
 
-      <!-- 鲜明双栏优缺点对比 -->
+      <div style="padding:11px 12px;border-radius:14px;background:var(--bg-card-subtle);font-size:12px;line-height:1.55;color:var(--text-secondary);">
+        ${ch.guideSteps.map((s) => `<p style="margin:0 0 6px;">${s}</p>`).join("")}
+      </div>
+
       <div class="pros-cons-grid">
         <div class="pros-box">
-          <strong>✅ 核心优点</strong>
+          <strong>✅ 优点</strong>
           <ul style="margin:0;padding-left:15px;">
-            ${m.pros.map((p) => `<li style="margin-bottom:4px;">${p}</li>`).join("")}
+            ${ch.pros.map((p) => `<li style="margin-bottom:4px;">${p}</li>`).join("")}
           </ul>
         </div>
         <div class="cons-box">
-          <strong>⚠️ 缺点与避坑</strong>
+          <strong>⚠️ 缺点与限制</strong>
           <ul style="margin:0;padding-left:15px;">
-            ${m.cons.map((c) => `<li style="margin-bottom:4px;">${c}</li>`).join("")}
+            ${ch.cons.map((c) => `<li style="margin-bottom:4px;">${c}</li>`).join("")}
           </ul>
         </div>
       </div>
