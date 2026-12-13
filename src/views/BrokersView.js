@@ -2,10 +2,8 @@ import { Icons } from "../components/icons.js";
 import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js";
 import { getPromoByTarget } from "../data/promos.config.js";
 
-export function renderBrokersView(state) {
-  const { brokerCategory = "all", brokerSearch = "" } = state;
-  const keyword = brokerSearch.trim().toLowerCase();
-
+export function renderBrokerCardsHtml(brokerCategory, brokerSearch) {
+  const keyword = (brokerSearch || "").trim().toLowerCase();
   const filtered = BROKERS_DATA.filter((br) => {
     const matchCat = brokerCategory === "all" || br.categories.includes(brokerCategory);
     if (!matchCat) return false;
@@ -14,42 +12,51 @@ export function renderBrokersView(state) {
     return hay.includes(keyword);
   });
 
+  if (filtered.length === 0) {
+    return `<div class="lg-surface section-card" style="text-align:center;color:var(--text-muted);">
+      未找到匹配的香港券商，请尝试切换分类标签或重新搜索。
+    </div>`;
+  }
+  return filtered.map((br) => renderBrokerCard(br)).join("");
+}
+
+export function renderBrokersView(state) {
+  const { brokerCategory = "all", brokerSearch = "" } = state;
+
   return `
     <main class="page-container">
-      <!-- 顶部券商总览英雄卡 -->
       <section class="lg-surface hero-banner">
-        <div class="hero-eyebrow">${Icons.broker} 香港证监会 SFC 持牌券商严选</div>
-        <h2>12 大香港券商佣金 & 平台费全拆解</h2>
-        <p>涵盖盈立、复星、长桥、富途、老虎、华盛、大象、平安、盈透等主流平台。拒绝隐形收费，点击任一券商查看港美股佣金、平台费、存量/赴港开户条件及专属返利。</p>
+        <div class="hero-eyebrow">${Icons.broker} 香港证监会 SFC 持牌券商 · 内置单笔费率试算</div>
+        <h2>12 大香港券商佣金 & 开户材料拆解</h2>
+        <p>涵盖盈立、复星、长桥、富途、老虎、华盛、大象、平安、盈透等主流平台。点进任一券商即可使用<strong>该平台专属港美股佣金+平台费计算器</strong>并核对<strong>存量/无存量开户材料</strong>。</p>
         <div class="hero-stats-row">
           <div class="hero-stat-pill">
             <strong>12 家</strong>
             <span>SFC 持牌正规军</span>
           </div>
           <div class="hero-stat-pill">
-            <strong>0 佣金</strong>
-            <span>多家港美终生免佣</span>
+            <strong>内嵌算费</strong>
+            <span>含印花税全包试算</span>
           </div>
           <div class="hero-stat-pill">
-            <strong>双倍礼</strong>
-            <span>官方奖+本站返现</span>
+            <strong>实操避坑</strong>
+            <span>区分存量门槛要求</span>
           </div>
         </div>
       </section>
 
-      <!-- 搜索框 -->
       <div class="search-glass">
         ${Icons.search}
         <input
           type="search"
           id="broker-search-input"
-          placeholder="搜索券商名称、终生免佣、0平台费、美债、加密货币..."
+          placeholder="搜索券商名称、终生免佣、无需存量、美债、加密货币..."
           value="${brokerSearch.replace(/"/g, "&quot;")}"
         />
       </div>
 
-      <!-- 分类横向胶囊 -->
-      <div class="filter-pills" role="tablist">
+      <!-- 液态玻璃水滴滑动分类胶囊栏 -->
+      <div class="filter-pills" id="broker-filter-bar" role="tablist">
         ${BROKER_CATEGORIES.map(
           (cat) => `
           <button
@@ -62,15 +69,8 @@ export function renderBrokersView(state) {
         ).join("")}
       </div>
 
-      <!-- 券商卡片列表 -->
-      <div class="cards-grid">
-        ${
-          filtered.length === 0
-            ? `<div class="lg-surface section-card" style="text-align:center;color:var(--text-muted);">
-                未找到匹配的香港券商，请尝试切换分类标签或重新搜索。
-               </div>`
-            : filtered.map((br) => renderBrokerCard(br)).join("")
-        }
+      <div class="cards-grid" id="broker-cards-container">
+        ${renderBrokerCardsHtml(brokerCategory, brokerSearch)}
       </div>
     </main>
   `;
@@ -98,7 +98,6 @@ function renderBrokerCard(br) {
         ${br.summary}
       </p>
 
-      <!-- 核心佣金与平台费四格直读 -->
       <div class="metrics-strip">
         <div class="metric-cell">
           <span>🇭🇰 港股佣金</span>
@@ -125,10 +124,10 @@ function renderBrokerCard(br) {
       <div class="card-footer-bar">
         ${
           promo
-            ? `<span class="promo-hint">${Icons.gift} 邀请码享官方礼 + ${promo.ownerRebate}</span>`
-            : `<span style="font-size:11.5px;color:var(--text-muted);">激活门槛：${br.minDepositShort}</span>`
+            ? `<span class="promo-hint">${Icons.gift} ${promo.shortPromoHint}（必须走专属链接）</span>`
+            : `<span style="font-size:11.5px;color:var(--text-muted);">含单笔交易费率计算器 & 材料清单</span>`
         }
-        <span class="detail-arrow">费率与开户详情 ${Icons.chevronRight}</span>
+        <span class="detail-arrow">算费率与看材料 ${Icons.chevronRight}</span>
       </div>
     </article>
   `;

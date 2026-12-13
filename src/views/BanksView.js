@@ -2,10 +2,8 @@ import { Icons } from "../components/icons.js";
 import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js";
 import { getPromoByTarget } from "../data/promos.config.js";
 
-export function renderBanksView(state) {
-  const { bankCategory = "all", bankSearch = "" } = state;
-  const keyword = bankSearch.trim().toLowerCase();
-
+export function renderBankCardsHtml(bankCategory, bankSearch) {
+  const keyword = (bankSearch || "").trim().toLowerCase();
   const filtered = BANKS_DATA.filter((bank) => {
     const matchCat = bankCategory === "all" || bank.categories.includes(bankCategory);
     if (!matchCat) return false;
@@ -14,13 +12,23 @@ export function renderBanksView(state) {
     return hay.includes(keyword);
   });
 
+  if (filtered.length === 0) {
+    return `<div class="lg-surface section-card" style="text-align:center;color:var(--text-muted);">
+      未找到匹配的香港银行，请尝试切换分类或清空搜索词。
+    </div>`;
+  }
+  return filtered.map((bank) => renderBankCard(bank)).join("");
+}
+
+export function renderBanksView(state) {
+  const { bankCategory = "all", bankSearch = "" } = state;
+
   return `
     <main class="page-container">
-      <!-- 顶部液态玻璃总览卡 -->
       <section class="lg-surface hero-banner">
-        <div class="hero-eyebrow">${Icons.bank} 香港银行开户全攻略 · 实时政策版</div>
+        <div class="hero-eyebrow">${Icons.bank} 香港银行开户实操 · 内置专属材料与费率计算</div>
         <h2>15 家最火港卡横向严选</h2>
-        <p>覆盖汇丰、中银、渣打、恒生等传统大行及众安、大象、Mox、平安等永久 0 管理费数字银行。点击任一银行查看独立开户条件、扣账卡及管理费豁免明细。</p>
+        <p>覆盖汇丰、中银、渣打、恒生等传统大行及众安、大象、Mox、平安等永久 0 管理费数字银行。点进任一银行即可勾选<strong>该行专属准备材料</strong>并试算<strong>持卡与刷卡/汇款费率</strong>。</p>
         <div class="hero-stats-row">
           <div class="hero-stat-pill">
             <strong>15 家</strong>
@@ -31,13 +39,12 @@ export function renderBanksView(state) {
             <span>0 管理费无压力</span>
           </div>
           <div class="hero-stat-pill">
-            <strong>9 家</strong>
-            <span>配万事达/Visa卡</span>
+            <strong>一卡一表</strong>
+            <span>专属材料+费率算</span>
           </div>
         </div>
       </section>
 
-      <!-- 搜索框 -->
       <div class="search-glass">
         ${Icons.search}
         <input
@@ -48,8 +55,8 @@ export function renderBanksView(state) {
         />
       </div>
 
-      <!-- 分类横向胶囊 -->
-      <div class="filter-pills" role="tablist">
+      <!-- 液态玻璃水滴滑动分类胶囊栏 -->
+      <div class="filter-pills" id="bank-filter-bar" role="tablist">
         ${BANK_CATEGORIES.map(
           (cat) => `
           <button
@@ -62,15 +69,8 @@ export function renderBanksView(state) {
         ).join("")}
       </div>
 
-      <!-- 银行卡片列表 -->
-      <div class="cards-grid">
-        ${
-          filtered.length === 0
-            ? `<div class="lg-surface section-card" style="text-align:center;color:var(--text-muted);">
-                未找到匹配的香港银行，请尝试切换分类或清空搜索词。
-               </div>`
-            : filtered.map((bank) => renderBankCard(bank)).join("")
-        }
+      <div class="cards-grid" id="bank-cards-container">
+        ${renderBankCardsHtml(bankCategory, bankSearch)}
       </div>
     </main>
   `;
@@ -122,10 +122,10 @@ function renderBankCard(bank) {
       <div class="card-footer-bar">
         ${
           promo
-            ? `<span class="promo-hint">${Icons.gift} 邀请码开户领奖 + ${promo.ownerRebate}</span>`
-            : `<span style="font-size:11.5px;color:var(--text-muted);">${bank.accountTier}</span>`
+            ? `<span class="promo-hint">${Icons.gift} ${promo.shortPromoHint}（已开通返利通道）</span>`
+            : `<span style="font-size:11.5px;color:var(--text-muted);">含专属准备材料 & 费率计算</span>`
         }
-        <span class="detail-arrow">申请条件与详情 ${Icons.chevronRight}</span>
+        <span class="detail-arrow">材料与费率详情 ${Icons.chevronRight}</span>
       </div>
     </article>
   `;

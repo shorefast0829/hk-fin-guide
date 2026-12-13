@@ -2,9 +2,59 @@ import { Icons } from "../components/icons.js";
 import { getBrokerById } from "../data/brokers.data.js";
 import { getBankById } from "../data/banks.data.js";
 import { getPromoByTarget } from "../data/promos.config.js";
+import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js";
 import { renderDetailPromoBanner } from "../components/ui.js";
 
-export function renderBrokerDetailView(brokerId) {
+export function renderBrokerFeeResultBox(broker, market, hkAmt, usShares, usPrice) {
+  const res = calculateBrokerEmbeddedFee(broker, market, hkAmt, usShares, usPrice);
+
+  return `
+    <div class="fx-result-board" id="broker-calc-result-box">
+      <div class="fx-loss-grid">
+        <div class="fx-stat-card">
+          <span>本平台佣金</span>
+          <strong style="color:${res.comm === 0 ? "var(--accent-emerald)" : "var(--text-primary)"};">
+            ${res.currency}${res.comm.toFixed(2)}
+          </strong>
+        </div>
+        <div class="fx-stat-card">
+          <span>本平台使用费</span>
+          <strong style="color:${res.plat === 0 ? "var(--accent-emerald)" : "var(--text-primary)"};">
+            ${res.currency}${res.plat.toFixed(2)}
+          </strong>
+        </div>
+        <div class="fx-stat-card">
+          <span>券商实收小计 (${res.ratePct}%)</span>
+          <strong style="color:var(--accent-cyan);">
+            ${res.currency}${res.brokerTake.toFixed(2)}
+          </strong>
+        </div>
+        <div class="fx-stat-card">
+          <span>交易所/印花税官方规费</span>
+          <strong style="color:var(--text-secondary);">
+            ${res.currency}${res.officialGovFee.toFixed(2)}
+          </strong>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;background:var(--input-bg);border:1px solid var(--divider-color);">
+        <div>
+          <span style="font-size:11px;color:var(--text-muted);display:block;">单笔交易全包总成本（含官方税费）</span>
+          <strong style="font-size:12px;color:var(--text-secondary);">订单总额 ${res.currency}${res.tradeVolume.toLocaleString()} · 综合占比 ${res.totalPct}%</strong>
+        </div>
+        <strong style="font-size:18px;font-weight:800;color:var(--accent-amber);">
+          ${res.currency}${res.grandTotal.toFixed(2)}
+        </strong>
+      </div>
+
+      <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.48;">
+        💡 <strong>计费说明：</strong>${res.note}
+      </div>
+    </div>
+  `;
+}
+
+export function renderBrokerDetailView(brokerId, state) {
   const br = getBrokerById(brokerId);
   if (!br) {
     return `
@@ -18,7 +68,18 @@ export function renderBrokerDetailView(brokerId) {
   }
 
   const promo = getPromoByTarget("broker", br.id);
+  const practical = BROKER_PRACTICAL_MAP[br.id] || { difficulty: "⭐⭐⭐ 标准审核", xhsTip: "", materials: [] };
   const linkedBanks = (br.eddaBanks || []).map((bid) => getBankById(bid)).filter(Boolean);
+
+  const market = state.brokerCalcMarket || "hk";
+  const hkAmt = state.brokerCalcHkAmt ?? 30000;
+  const usShares = state.brokerCalcUsShares ?? 100;
+  const usPrice = state.brokerCalcUsPrice ?? 180;
+
+  const checkedIds = state.checkedIds || [];
+  const matList = practical.materials || [];
+  const doneCount = matList.filter((m) => checkedIds.includes(m.id)).length;
+  const pct = matList.length > 0 ? Math.round((doneCount / matList.length) * 100) : 0;
 
   return `
     <main class="page-container">
@@ -27,8 +88,8 @@ export function renderBrokerDetailView(brokerId) {
         <button class="lg-btn" data-nav="#/brokers">
           ${Icons.arrowLeft} 香港券商列表
         </button>
-        <button class="lg-btn" data-share-title="${br.name}佣金平台费评测与专属返利邀请码">
-          ${Icons.share} 分享单页
+        <button class="lg-btn" data-share-title="${br.name}佣金平台费计算与开户材料清单">
+          ${Icons.share} 分享本页
         </button>
       </div>
 
@@ -42,7 +103,7 @@ export function renderBrokerDetailView(brokerId) {
             <div class="entity-title-box">
               <span class="tag-badge ${br.badgeStyle}" style="margin-bottom:4px;">${br.licenseBadge}</span>
               <h2 style="margin:0;font-size:19px;">${br.name}</h2>
-              <p class="entity-subtitle">综合评测得分：${br.recommendScore} · 激活门槛：${br.minDepositShort}</p>
+              <p class="entity-subtitle">开户难度：${practical.difficulty}</p>
             </div>
           </div>
         </div>
@@ -60,6 +121,138 @@ export function renderBrokerDetailView(brokerId) {
             </div>
           `
             )
+            .join("")}
+        </div>
+      </section>
+
+      <!-- 🧮 本券商内嵌专属：港股 / 美股实时费率试算器（带液态玻璃滑动切换器） -->
+      <section class="lg-surface section-card">
+        <h3 class="section-title">${Icons.coins} ${br.shortName}单笔交易费率实时计算</h3>
+
+        <!-- 液态水滴分段滑动开关 -->
+        <div class="lg-segmented" style="--seg-count:2;--seg-index:${market === "hk" ? 0 : 1};margin-bottom:12px;">
+          <div class="lg-seg-glider" id="broker-seg-glider"></div>
+          <button
+            class="lg-seg-btn ${market === "hk" ? "active" : ""}"
+            data-broker-calc-market="hk"
+            data-broker-id="${br.id}"
+          >
+            🇭🇰 测算买港股
+          </button>
+          <button
+            class="lg-seg-btn ${market === "us" ? "active" : ""}"
+            data-broker-calc-market="us"
+            data-broker-id="${br.id}"
+          >
+            🇺🇸 测算买美股
+          </button>
+        </div>
+
+        <div class="calc-controls" style="margin-bottom:12px;" id="broker-calc-inputs-wrap">
+          ${
+            market === "hk"
+              ? `
+            <div class="calc-input-group">
+              <label for="broker-hk-amt-input">单笔港股成交金额 (港元 HK$)</label>
+              <input
+                type="number"
+                id="broker-hk-amt-input"
+                data-broker-id="${br.id}"
+                min="1000"
+                step="5000"
+                value="${hkAmt}"
+              />
+            </div>
+            <div class="quick-amounts">
+              ${[10000, 30000, 100000, 300000]
+                .map(
+                  (v) => `
+                <button class="quick-amt-pill ${Number(hkAmt) === v ? "active" : ""}" data-set-broker-hk="${v}" data-broker-id="${br.id}">
+                  HK$${(v / 10000).toFixed(0)}万
+                </button>
+              `
+                )
+                .join("")}
+            </div>
+          `
+              : `
+            <div class="calc-row">
+              <div class="calc-input-group">
+                <label for="broker-us-shares-input">美股买卖股数 (股)</label>
+                <input
+                  type="number"
+                  id="broker-us-shares-input"
+                  data-broker-id="${br.id}"
+                  min="1"
+                  step="10"
+                  value="${usShares}"
+                />
+              </div>
+              <div class="calc-input-group">
+                <label for="broker-us-price-input">每股单价 (美元 US$)</label>
+                <input
+                  type="number"
+                  id="broker-us-price-input"
+                  data-broker-id="${br.id}"
+                  min="1"
+                  step="10"
+                  value="${usPrice}"
+                />
+              </div>
+            </div>
+            <div class="quick-amounts">
+              ${[10, 50, 100, 500]
+                .map(
+                  (v) => `
+                <button class="quick-amt-pill ${Number(usShares) === v ? "active" : ""}" data-set-broker-us="${v}" data-broker-id="${br.id}">
+                  ${v} 股
+                </button>
+              `
+                )
+                .join("")}
+            </div>
+          `
+          }
+        </div>
+
+        ${renderBrokerFeeResultBox(br, market, hkAmt, usShares, usPrice)}
+      </section>
+
+      <!-- ✅ 本券商专属开户准备材料清单（结合小红书存量/无存量实操经验） -->
+      <section class="lg-surface section-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h3 class="section-title" style="margin:0;">${Icons.shield} ${br.shortName}专属开户材料自查</h3>
+          <span id="detail-chk-badge" class="tag-badge ${doneCount === matList.length ? "badge-emerald" : "badge-cyan"}">
+            已备齐 ${doneCount}/${matList.length} (${pct}%)
+          </span>
+        </div>
+
+        ${
+          practical.xhsTip
+            ? `<div style="padding:10px 12px;border-radius:14px;background:rgba(251,191,36,0.11);border:1px solid rgba(251,191,36,0.32);font-size:12px;line-height:1.52;color:var(--text-primary);margin-bottom:11px;">
+                📕 <strong>${practical.xhsTip}</strong>
+               </div>`
+            : ""
+        }
+
+        <div style="height:6px;border-radius:999px;background:var(--divider-color);overflow:hidden;margin-bottom:11px;">
+          <div id="detail-chk-bar" style="width:${pct}%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-emerald));transition:width 0.3s ease;"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;" data-chk-total="${matList.length}">
+          ${matList
+            .map((item) => {
+              const isChecked = checkedIds.includes(item.id);
+              return `
+                <div class="checklist-item ${isChecked ? "checked" : ""}" data-toggle-check="${item.id}">
+                  <div class="check-circle">${Icons.check}</div>
+                  <div class="adv-text">
+                    <strong style="${isChecked ? "text-decoration:line-through;opacity:0.75;" : ""}">${item.title}</strong>
+                    <p>${item.desc}</p>
+                  </div>
+                </div>
+              `;
+            })
             .join("")}
         </div>
       </section>
@@ -86,14 +279,9 @@ export function renderBrokerDetailView(brokerId) {
 
       <!-- 港股 & 美股佣金、平台费与增值收费全拆解 -->
       <section class="lg-surface section-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <h3 class="section-title" style="margin:0;">${Icons.coins} 佣金、平台费与收费明细</h3>
-          <button class="tag-badge badge-cyan" style="cursor:pointer;" data-nav="#/tools">
-            去算单笔成本 ${Icons.chevronRight}
-          </button>
-        </div>
+        <h3 class="section-title">${Icons.fileText} 官方费率标准与开户合规说明</h3>
         <div class="spec-table">
-          ${br.feeDetails
+          ${[...br.feeDetails, ...br.openConditions]
             .map(
               (row) => `
             <div class="spec-row">
@@ -106,31 +294,14 @@ export function renderBrokerDetailView(brokerId) {
         </div>
       </section>
 
-      <!-- 开户条件与合规资料要求 -->
-      <section class="lg-surface section-card">
-        <h3 class="section-title">${Icons.shield} 开户条件与身份资料要求</h3>
-        <div class="spec-table">
-          ${br.openConditions
-            .map(
-              (row) => `
-            <div class="spec-row">
-              <span class="spec-key">${row.key}</span>
-              <span class="spec-val">${row.val}</span>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      </section>
-
-      <!-- 支持 eDDA 5分钟免费秒入金的香港银行（点击直跳对应港卡攻略） -->
+      <!-- 支持 eDDA 5分钟免费秒入金的香港银行 -->
       ${
         linkedBanks.length > 0
           ? `
         <section class="lg-surface section-card">
           <h3 class="section-title">${Icons.bank} 支持 eDDA 免费秒入金的配套港卡</h3>
           <p style="margin:0 0 10px;font-size:12px;color:var(--text-muted);">
-            持有以下任意香港银行账户，均可在 ${br.shortName} App 内直接发起 eDDA 授权，5 分钟免费极速入金（点击查看各港卡开户攻略）：
+            持有以下任意香港银行账户，均可在 ${br.shortName} App 内直接发起 eDDA 授权，5 分钟免费极速入金：
           </p>
           <div class="linked-entities">
             ${linkedBanks
@@ -150,7 +321,7 @@ export function renderBrokerDetailView(brokerId) {
           : ""
       }
 
-      <!-- 底部专属邀请码与站长返利转化卡片 -->
+      <!-- 底部专属福利转化卡片 -->
       ${renderDetailPromoBanner(promo)}
     </main>
   `;
