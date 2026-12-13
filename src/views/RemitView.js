@@ -1,4 +1,4 @@
-import { Icons } from "../components/icons.js";
+import { Icons } from "../components/icons.js?v=3.0";
 
 /**
  * 港币回大陆银行变成人民币（RMB）的 6 种主流合规方式与优缺点全数据库

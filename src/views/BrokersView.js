@@ -1,6 +1,6 @@
-import { Icons } from "../components/icons.js";
-import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js";
-import { getPromoByTarget } from "../data/promos.config.js";
+import { Icons } from "../components/icons.js?v=3.0";
+import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=3.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=3.0";
 
 export function renderBrokerCardsHtml(brokerCategory, brokerSearch) {
   const keyword = (brokerSearch || "").trim().toLowerCase();
@@ -25,23 +25,33 @@ export function renderBrokersView(state) {
 
   return `
     <main class="page-container">
-      <section class="lg-surface hero-banner">
-        <div class="hero-eyebrow">${Icons.broker} 香港证监会 SFC 持牌券商 · 内置单笔费率试算</div>
-        <h2>12 大香港券商佣金 & 开户材料拆解</h2>
-        <p>涵盖盈立、复星、长桥、富途、老虎、华盛、大象、平安、盈透等主流平台。点进任一券商即可使用<strong>该平台专属港美股佣金+平台费计算器</strong>并核对<strong>存量/无存量开户材料</strong>。</p>
-        <div class="hero-stats-row">
-          <div class="hero-stat-pill">
-            <strong>12 家</strong>
-            <span>SFC 持牌正规军</span>
-          </div>
-          <div class="hero-stat-pill">
-            <strong>内嵌算费</strong>
-            <span>含印花税全包试算</span>
-          </div>
-          <div class="hero-stat-pill">
-            <strong>实操避坑</strong>
-            <span>区分存量门槛要求</span>
-          </div>
+      <!-- 复刻参考视频 00:06 存款/投资页左上大数字 + 4列薄荷绿快捷图标风格 -->
+      <section class="lg-surface" style="padding:18px 16px;">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-size:12px;color:var(--text-muted);">香港证监会 SFC 持牌券商严选</span>
+          <span style="font-size:12px;color:var(--za-green-dark);font-weight:700;">最高 HK$50万 ICF赔偿保障</span>
+        </div>
+        <div style="font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:10px;">
+          12 大主流港美券商
+        </div>
+
+        <div class="za-quick-actions" style="padding-top:4px;">
+          <button class="za-action-item" data-broker-cat="zero_comm">
+            <div class="za-action-circle">${Icons.zap}</div>
+            <span>终生免佣</span>
+          </button>
+          <button class="za-action-item" data-broker-cat="low_platform">
+            <div class="za-action-circle">${Icons.coins}</div>
+            <span>低平台费</span>
+          </button>
+          <button class="za-action-item" data-nav="#/broker/usmart">
+            <div class="za-action-circle">${Icons.gift}</div>
+            <span>盈立专属礼</span>
+          </button>
+          <button class="za-action-item" data-nav="#/broker/ibkr">
+            <div class="za-action-circle">${Icons.shield}</div>
+            <span>无需存量</span>
+          </button>
         </div>
       </section>
 
@@ -50,12 +60,12 @@ export function renderBrokersView(state) {
         <input
           type="search"
           id="broker-search-input"
-          placeholder="搜索券商名称、终生免佣、无需存量、美债、加密货币..."
+          placeholder="搜索盈立、长桥、富途、复星、无需存量、美债..."
           value="${brokerSearch.replace(/"/g, "&quot;")}"
         />
       </div>
 
-      <!-- 液态玻璃水滴滑动分类胶囊栏 -->
+      <!-- 视频 00:07 同款极简无框横向分类条 -->
       <div class="filter-pills" id="broker-filter-bar" role="tablist">
         ${BROKER_CATEGORIES.map(
           (cat) => `
@@ -78,6 +88,7 @@ export function renderBrokersView(state) {
 
 function renderBrokerCard(br) {
   const promo = getPromoByTarget("broker", br.id);
+  const isZeroHk = br.hkCommShort.includes("0");
 
   return `
     <article class="lg-surface lg-interactive entity-card" data-nav="#/broker/${br.id}">
@@ -91,7 +102,9 @@ function renderBrokerCard(br) {
             <p class="entity-subtitle">${br.licenseBadge}</p>
           </div>
         </div>
-        <span class="tag-badge ${br.badgeStyle}">推荐 ${br.recommendScore}</span>
+        <span class="tag-badge ${isZeroHk ? "badge-emerald" : "badge-indigo"}">
+          港股 ${br.hkCommShort}
+        </span>
       </div>
 
       <p style="margin:0;font-size:12.5px;color:var(--text-secondary);line-height:1.52;">
@@ -100,24 +113,12 @@ function renderBrokerCard(br) {
 
       <div class="metrics-strip">
         <div class="metric-cell">
-          <span>🇭🇰 港股佣金</span>
-          <strong style="color:${br.hkCommShort.includes("0") ? "var(--accent-emerald)" : "var(--text-primary)"}">
-            ${br.hkCommShort}
-          </strong>
-        </div>
-        <div class="metric-cell">
           <span>🇭🇰 港股平台费</span>
           <strong>${br.hkPlatformShort}</strong>
         </div>
         <div class="metric-cell">
-          <span>🇺🇸 美股佣金</span>
-          <strong style="color:${br.usCommShort.includes("US$0") ? "var(--accent-emerald)" : "var(--text-primary)"}">
-            ${br.usCommShort}
-          </strong>
-        </div>
-        <div class="metric-cell">
-          <span>🇺🇸 美股平台费</span>
-          <strong>${br.usPlatformShort}</strong>
+          <span>🇺🇸 美股佣金 / 平台费</span>
+          <strong>${br.usCommShort} / ${br.usPlatformShort}</strong>
         </div>
       </div>
 
@@ -125,9 +126,9 @@ function renderBrokerCard(br) {
         ${
           promo
             ? `<span class="promo-hint">${Icons.gift} ${promo.shortPromoHint}（必须走专属链接）</span>`
-            : `<span style="font-size:11.5px;color:var(--text-muted);">含单笔交易费率计算器 & 材料清单</span>`
+            : `<span style="font-size:11.5px;color:var(--text-muted);">内嵌单笔费率计算器 & 开户材料</span>`
         }
-        <span class="detail-arrow">算费率与看材料 ${Icons.chevronRight}</span>
+        <span class="detail-arrow">试算费率 ${Icons.chevronRight}</span>
       </div>
     </article>
   `;

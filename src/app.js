@@ -1,27 +1,29 @@
-import { Icons } from "./components/icons.js";
-import { PROMO_LIST } from "./data/promos.config.js";
-import { getBrokerById } from "./data/brokers.data.js";
+import { Icons } from "./components/icons.js?v=3.0";
+import { PROMO_LIST } from "./data/promos.config.js?v=3.0";
+import { getBankById } from "./data/banks.data.js?v=3.0";
+import { getBrokerById } from "./data/brokers.data.js?v=3.0";
 import {
   renderHeader,
+  updateHeaderTitle,
   renderFloatingDock,
   updateDockSelection,
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js";
-import { syncFilterLiquidGlider, triggerGliderSquish } from "./components/liquidMorph.js";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js";
-import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js";
-import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js";
-import { renderPromosView, renderPromoCoupon } from "./views/PromosView.js";
-import { renderRemitView, renderRemitCalcDynamicZone } from "./views/RemitView.js";
+} from "./components/ui.js?v=3.0";
+import { syncFilterLiquidGlider, triggerGliderSquish } from "./components/liquidMorph.js?v=3.0";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=3.0";
+import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=3.0";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=3.0";
+import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=3.0";
+import { renderPromosView, renderPromoCoupon } from "./views/PromosView.js?v=3.0";
+import { renderRemitView, renderRemitCalcDynamicZone } from "./views/RemitView.js?v=3.0";
 
 /**
  * 全局应用响应式状态
  */
 const state = {
-  theme: localStorage.getItem("hk_fin_theme") || "dark",
+  theme: localStorage.getItem("hk_fin_theme_za") || "light",
   wideMode: false,
   bankCategory: "all",
   bankSearch: "",
@@ -198,23 +200,33 @@ function renderRouteView() {
 
   let html = "";
   switch (route.view) {
-    case "bankDetail":
+    case "bankDetail": {
+      const bk = getBankById(route.id);
+      updateHeaderTitle(bk ? bk.shortName : "银行详情");
       html = renderBankDetailView(route.id, state);
       break;
+    }
     case "brokers":
+      updateHeaderTitle("香港券商");
       html = renderBrokersView(state);
       break;
-    case "brokerDetail":
+    case "brokerDetail": {
+      const br = getBrokerById(route.id);
+      updateHeaderTitle(br ? br.shortName : "券商详情");
       html = renderBrokerDetailView(route.id, state);
       break;
+    }
     case "promos":
+      updateHeaderTitle("优惠");
       html = renderPromosView(state);
       break;
     case "remit":
+      updateHeaderTitle("港币回国");
       html = renderRemitView(state);
       break;
     case "banks":
     default:
+      updateHeaderTitle("香港银行");
       html = renderBanksView(state);
       break;
   }
@@ -319,12 +331,12 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  // 1. 昼夜液态玻璃主题切换（黑用白，白用黑）
+  // 1. 云白薄荷(默认白用黑) / 暗夜薄荷(黑用白) 双主题切换
   const themeBtn = e.target.closest("#theme-toggle-btn");
   if (themeBtn) {
     state.theme = state.theme === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", state.theme);
-    localStorage.setItem("hk_fin_theme", state.theme);
+    localStorage.setItem("hk_fin_theme_za", state.theme);
     themeBtn.innerHTML = state.theme === "dark" ? Icons.sun : Icons.moon;
     syncThemeFavicon(state.theme);
     return;
@@ -419,9 +431,8 @@ document.addEventListener("click", (e) => {
       const box = document.getElementById("promo-cards-container");
       if (box) {
         const list = PROMO_LIST.filter((item) => {
-          if (nextFilter === "broker") return item.targetType === "broker";
-          if (nextFilter === "bank") return item.targetType === "bank";
-          return true;
+          if (nextFilter === "all") return true;
+          return item.targetId === nextFilter;
         });
         box.innerHTML = list.map((p) => renderPromoCoupon(p)).join("");
       }

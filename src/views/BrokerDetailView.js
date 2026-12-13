@@ -1,9 +1,9 @@
-import { Icons } from "../components/icons.js";
-import { getBrokerById } from "../data/brokers.data.js";
-import { getBankById } from "../data/banks.data.js";
-import { getPromoByTarget } from "../data/promos.config.js";
-import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js";
-import { renderDetailPromoBanner } from "../components/ui.js";
+import { Icons } from "../components/icons.js?v=3.0";
+import { getBrokerById } from "../data/brokers.data.js?v=3.0";
+import { getBankById } from "../data/banks.data.js?v=3.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=3.0";
+import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=3.0";
+import { renderDetailPromoBanner } from "../components/ui.js?v=3.0";
 
 export function renderBrokerFeeResultBox(broker, market, hkAmt, usShares, usPrice) {
   const res = calculateBrokerEmbeddedFee(broker, market, hkAmt, usShares, usPrice);

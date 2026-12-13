@@ -1,32 +1,44 @@
-import { Icons } from "../components/icons.js";
-import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js";
+import { Icons } from "../components/icons.js?v=3.0";
+import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js?v=3.0";
 
 const PROMO_FILTERS = [
-  { id: "all", label: `已开通福利 (${PROMO_LIST.length})` },
-  { id: "bank", label: "🏦 香港银行 (众安 / 平安)" },
-  { id: "broker", label: "📈 香港券商 (盈立证券)" }
+  { id: "all", label: `全部 (${PROMO_LIST.length})` },
+  { id: "zabank", label: "ZA Bank 众安" },
+  { id: "usmart", label: "盈立证券" },
+  { id: "paobank", label: "PAObank 平安" }
 ];
+
+const POSTER_THEMES = {
+  zabank: {
+    cls: "za-poster-mint",
+    kicker: "香港第一持牌数字银行 · 仅凭邀请码绑定",
+    bigHtml: `永久 <span class="za-poster-highlight">HK$0</span> 管理费<br/>送自选靓号 Visa 扣账卡`
+  },
+  usmart: {
+    cls: "za-poster-blue",
+    kicker: "周大福入股 SFC 持牌券商 · 必须走专属链接",
+    bigHtml: `港股平台费低至 <span class="za-poster-highlight">HK$12</span><br/>新客迎新 + 渠道专属福利`
+  },
+  paobank: {
+    cls: "za-poster-amber",
+    kicker: "中国平安集团旗下香港数字银行 · 邀请码迎新",
+    bigHtml: `高息港美定存 <span class="za-poster-highlight">HK$100</span> 起<br/>永久 0 账户管理费`
+  }
+};
 
 export function renderPromosView(state) {
   const { promoFilter = "all" } = state;
 
   const list = PROMO_LIST.filter((item) => {
-    if (promoFilter === "broker") return item.targetType === "broker";
-    if (promoFilter === "bank") return item.targetType === "bank";
-    return true;
+    if (promoFilter === "all") return true;
+    return item.targetId === promoFilter;
   });
 
   return `
     <main class="page-container">
-      <!-- 顶部精选返利总览 -->
-      <section class="lg-surface hero-banner">
-        <div class="hero-eyebrow" style="color:var(--accent-amber);background:rgba(251,191,36,0.15);border-color:rgba(251,191,36,0.35);">
-          ${Icons.gift} 首批精选开通 · 3 大官方迎新与返利通道
-        </div>
-        <h2>专属开户优惠 & 返利中心</h2>
-        <p>目前首批精选开通 <strong>众安银行、盈立证券、平安数字银行</strong> 三大高口碑平台。请严格区分各平台的绑定方式（众安仅用邀请码，盈立必须走专属邀请链接），具体额外返利金额标准将陆续在此页更新公布。</p>
-
-        <div class="steps-guide" style="margin-top:14px;">
+      <!-- 复刻参考视频 00:02 顶部圆形精选入口排 -->
+      <section class="lg-surface" style="padding:14px 14px 12px;">
+        <div class="steps-guide">
           ${SITE_OWNER.antiLossRules
             .map(
               (r, i) => `
@@ -41,7 +53,7 @@ export function renderPromosView(state) {
         </div>
       </section>
 
-      <!-- 液态玻璃滑动分类筛选栏 -->
+      <!-- 视频 00:02 同款极简无框分类栏：全部 | ZA Bank | 盈立证券 | PAObank -->
       <div class="filter-pills" id="promo-filter-bar" role="tablist">
         ${PROMO_FILTERS.map(
           (f) => `
@@ -55,7 +67,7 @@ export function renderPromosView(state) {
         ).join("")}
       </div>
 
-      <!-- 3 家精选优惠卡片列表 -->
+      <!-- 视频 00:03 ~ 00:05 同款柔和彩色渐变海报主题大卡列表 -->
       <div class="cards-grid" id="promo-cards-container">
         ${list.map((promo) => renderPromoCoupon(promo)).join("")}
       </div>
@@ -66,124 +78,122 @@ export function renderPromosView(state) {
 export function renderPromoCoupon(promo) {
   const detailHash = promo.targetType === "bank" ? `#/bank/${promo.targetId}` : `#/broker/${promo.targetId}`;
   const isLinkOnly = promo.inviteMode === "link_only";
+  const poster = POSTER_THEMES[promo.targetId] || POSTER_THEMES.zabank;
 
   return `
-    <article class="lg-surface promo-card">
-      <div class="entity-card-top">
-        <div class="entity-identity" data-nav="${detailHash}" style="cursor:pointer;">
-          <div class="entity-logo" style="background:${promo.logoGradient};">
-            ${promo.logoText}
+    <article class="za-promo-banner-card">
+      <!-- 顶部彩色渐变海报头（1:1 复刻视频 00:03 优惠横幅视觉） -->
+      <div class="za-promo-poster ${poster.cls}" data-nav="${detailHash}" style="cursor:pointer;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="entity-logo" style="width:30px;height:30px;font-size:11px;background:${promo.logoGradient};">
+              ${promo.logoText}
+            </div>
+            <strong style="font-size:14px;">${promo.platformName}</strong>
           </div>
-          <div class="entity-title-box">
-            <h3>${promo.platformName}</h3>
-            <p class="entity-subtitle" style="color:var(--accent-cyan);font-weight:600;">
-              ${isLinkOnly ? "🔗 必须通过专属邀请链接注册" : "🔑 仅通过官方App填邀请码绑定"}
-            </p>
-          </div>
+          <span class="tag-badge" style="background:rgba(255,255,255,0.75);color:#111827;">
+            ${isLinkOnly ? "🔗 专属链接注册" : "🔑 仅填邀请码"}
+          </span>
         </div>
-        <span class="tag-badge badge-amber">${promo.badge}</span>
+        <div class="za-poster-headline">${poster.bigHtml}</div>
+        <div style="font-size:11.5px;opacity:0.78;">${poster.kicker}</div>
       </div>
 
-      <!-- 双重福利盒 -->
-      <div class="reward-formula">
-        <div class="reward-box">
-          <span>🎁 官方迎新礼遇</span>
-          <strong style="color:var(--accent-cyan);font-size:12px;">${promo.officialReward}</strong>
-        </div>
-        <div class="reward-plus">+</div>
-        <div class="reward-box">
-          <span>💰 本站专属返利</span>
-          <strong style="color:var(--accent-amber);font-size:12.5px;">${promo.ownerRebate}</strong>
-        </div>
-      </div>
-
-      <!-- 按邀请模式差异化渲染：众安/平安仅展示邀请码 vs 盈立必须展示专属链接 -->
-      ${
-        isLinkOnly
-          ? `
-        <div class="invite-code-bar" style="border-color:rgba(251,191,36,0.55);">
-          <div class="code-meta">
-            <span>⚠️ 盈立专属注册链接（必须点此链接注册手机号，无单独填码框）</span>
-            <code style="font-size:13px;color:var(--accent-amber);">${promo.inviteLink}</code>
+      <!-- 纯白清爽操作与规则底区 -->
+      <div class="za-promo-body">
+        <div class="reward-formula">
+          <div class="reward-box">
+            <span>🎁 官方迎新礼遇</span>
+            <strong style="color:var(--za-green-dark);font-size:11.5px;">${promo.officialReward}</strong>
           </div>
-          <button
-            class="lg-btn"
-            data-copy-code="${promo.inviteLink}"
-            data-platform="${promo.platformName}专属链接"
-          >
-            ${Icons.copy} 复制链接
-          </button>
-        </div>
-      `
-          : `
-        <div class="invite-code-bar">
-          <div class="code-meta">
-            <span>专属邀请码（下载官方 App 开户时填入，无网页链接）</span>
-            <code>${promo.inviteCode}</code>
+          <div class="reward-plus">+</div>
+          <div class="reward-box">
+            <span>💰 本站专属返利</span>
+            <strong style="color:var(--accent-amber);font-size:12px;">${promo.ownerRebate}</strong>
           </div>
-          <button
-            class="lg-btn lg-btn-primary"
-            data-copy-code="${promo.inviteCode}"
-            data-platform="${promo.platformName}"
-          >
-            ${Icons.copy} 复制邀请码
-          </button>
         </div>
-      `
-      }
 
-      <!-- 规则明细表 -->
-      <div class="spec-table">
-        <div class="spec-row">
-          <span class="spec-key">绑定与开户要求</span>
-          <span class="spec-val">${promo.minDeposit}</span>
+        ${
+          isLinkOnly
+            ? `
+          <div class="invite-code-bar">
+            <div class="code-meta">
+              <span>⚠️ 盈立证券必须点击此专属邀请链接完成注册（无单独填码框）</span>
+              <code style="font-size:12.5px;">${promo.inviteLink}</code>
+            </div>
+            <button
+              class="lg-btn"
+              data-copy-code="${promo.inviteLink}"
+              data-platform="${promo.platformName}专属链接"
+            >
+              ${Icons.copy} 复制链接
+            </button>
+          </div>
+        `
+            : `
+          <div class="invite-code-bar">
+            <div class="code-meta">
+              <span>专属邀请码（下载官方 App 开户时填入，无网页注册链接）</span>
+              <code>${promo.inviteCode}</code>
+            </div>
+            <button
+              class="lg-btn lg-btn-primary"
+              data-copy-code="${promo.inviteCode}"
+              data-platform="${promo.platformName}"
+            >
+              ${Icons.copy} 复制邀请码
+            </button>
+          </div>
+        `
+        }
+
+        <div class="spec-table">
+          <div class="spec-row">
+            <span class="spec-key">绑定要求</span>
+            <span class="spec-val">${promo.minDeposit}</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">返利说明</span>
+            <span class="spec-val">${promo.settlementTime}</span>
+          </div>
         </div>
-        <div class="spec-row">
-          <span class="spec-key">达标留存条件</span>
-          <span class="spec-val">${promo.holdRequirement}</span>
-        </div>
-        <div class="spec-row">
-          <span class="spec-key">返利说明</span>
-          <span class="spec-val">${promo.settlementTime}</span>
-        </div>
+
+        <p style="margin:0;font-size:11.5px;color:var(--text-muted);line-height:1.48;">
+          💡 ${promo.tips}
+        </p>
+
+        ${
+          isLinkOnly
+            ? `
+          <div style="display:grid;grid-template-columns:1.35fr 1fr 0.85fr;gap:8px;">
+            <a
+              class="lg-btn lg-btn-primary"
+              href="${promo.inviteLink}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              专属链接开户 ${Icons.externalLink}
+            </a>
+            <button class="lg-btn" data-contact-platform="${promo.platformName}">
+              ${Icons.message} 咨询
+            </button>
+            <button class="lg-btn" data-nav="${detailHash}">
+              详情 ${Icons.chevronRight}
+            </button>
+          </div>
+        `
+            : `
+          <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:8px;">
+            <button class="lg-btn" data-contact-platform="${promo.platformName}">
+              ${Icons.message} 咨询/登记
+            </button>
+            <button class="lg-btn lg-btn-primary" data-nav="${detailHash}">
+              查看开户材料与评测 ${Icons.chevronRight}
+            </button>
+          </div>
+        `
+        }
       </div>
-
-      <p style="margin:0;font-size:11.5px;color:var(--text-secondary);line-height:1.5;">
-        💡 ${promo.tips}
-      </p>
-
-      <!-- 底部行动按钮组（严格遵守众安不放外链、盈立突出专属外链） -->
-      ${
-        isLinkOnly
-          ? `
-        <div style="display:grid;grid-template-columns:1.35fr 1fr 0.9fr;gap:8px;">
-          <a
-            class="lg-btn lg-btn-amber"
-            href="${promo.inviteLink}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            专属链接开户 ${Icons.externalLink}
-          </a>
-          <button class="lg-btn" data-contact-platform="${promo.platformName}">
-            ${Icons.message} 咨询/登记
-          </button>
-          <button class="lg-btn" data-nav="${detailHash}">
-            详情 ${Icons.chevronRight}
-          </button>
-        </div>
-      `
-          : `
-        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:8px;">
-          <button class="lg-btn" data-contact-platform="${promo.platformName}">
-            ${Icons.message} 咨询/登记返利
-          </button>
-          <button class="lg-btn lg-btn-primary" data-nav="${detailHash}">
-            查看开户材料与评测 ${Icons.chevronRight}
-          </button>
-        </div>
-      `
-      }
     </article>
   `;
 }

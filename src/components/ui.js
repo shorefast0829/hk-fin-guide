@@ -1,23 +1,23 @@
-import { Icons } from "./icons.js";
-import { SITE_OWNER } from "../data/promos.config.js";
-import { triggerGliderSquish } from "./liquidMorph.js";
+import { Icons } from "./icons.js?v=3.0";
+import { SITE_OWNER } from "../data/promos.config.js?v=3.0";
+import { triggerGliderSquish } from "./liquidMorph.js?v=3.0";
 
 export const DOCK_TABS = [
-  { id: "banks", hash: "#/banks", label: "香港银行", icon: Icons.bank },
-  { id: "brokers", hash: "#/brokers", label: "香港券商", icon: Icons.broker },
-  { id: "promos", hash: "#/promos", label: "优惠返利", icon: Icons.gift, badgeKey: true },
-  { id: "remit", hash: "#/remit", label: "港币回国", icon: Icons.exchange }
+  { id: "banks", hash: "#/banks", label: "香港银行", title: "香港银行", icon: Icons.bank },
+  { id: "brokers", hash: "#/brokers", label: "香港券商", title: "香港券商", icon: Icons.broker },
+  { id: "promos", hash: "#/promos", label: "优惠", title: "优惠", icon: Icons.gift, badgeKey: true },
+  { id: "remit", hash: "#/remit", label: "港币回国", title: "港币回国", icon: Icons.exchange }
 ];
 
 /**
- * 弹出顶部透明液态玻璃吐司通知
+ * 弹出顶部白玉液态玻璃吐司通知
  */
 export function showToast(message) {
   const root = document.getElementById("toast-root");
   if (!root) return;
   const el = document.createElement("div");
   el.className = "lg-toast";
-  el.innerHTML = `<span style="color:var(--accent-emerald);display:flex">${Icons.check}</span><span>${message}</span>`;
+  el.innerHTML = `<span style="color:var(--za-green);display:flex">${Icons.check}</span><span>${message}</span>`;
   root.appendChild(el);
   setTimeout(() => {
     el.style.opacity = "0";
@@ -51,7 +51,7 @@ export async function copyText(text, successMsg = "已成功复制到剪贴板")
 }
 
 /**
- * 打开「联系站长咨询/登记返利」液态玻璃弹窗
+ * 打开「联系站长咨询/登记返利」弹窗
  */
 export function openContactModal(platformLabel = "") {
   const root = document.getElementById("modal-root");
@@ -59,13 +59,13 @@ export function openContactModal(platformLabel = "") {
 
   const subHint = platformLabel
     ? `你正在查看【${platformLabel}】开户福利与返利登记说明`
-    : "目前仅众安银行、盈立证券与平安数字银行开通专属福利通道";
+    : "目前首批精选开通众安银行、盈立证券与平安数字银行专属福利通道";
 
   root.innerHTML = `
     <div class="modal-overlay" id="contact-modal-overlay">
       <div class="lg-surface modal-sheet">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-          <span class="tag-badge badge-amber">${Icons.sparkles} 站长专属返利登记说明</span>
+          <span class="tag-badge badge-emerald">${Icons.sparkles} 专属返利登记通道</span>
           <button class="icon-pill" id="close-contact-modal" aria-label="关闭" style="width:30px;height:30px;font-size:14px;">✕</button>
         </div>
         <h3 style="margin:0 0 6px;font-size:18px;">联系站长 · 登记核对</h3>
@@ -75,7 +75,7 @@ export function openContactModal(platformLabel = "") {
 
         <div class="invite-code-bar" style="margin-bottom:14px;">
           <div class="code-meta">
-            <span>站长联系微信（后续可在 promos.config.js 中替换）</span>
+            <span>站长联系微信（可在 promos.config.js 中替换）</span>
             <code>${SITE_OWNER.wechatId}</code>
           </div>
           <button class="lg-btn lg-btn-primary" id="copy-wechat-btn">
@@ -97,7 +97,7 @@ export function openContactModal(platformLabel = "") {
             .join("")}
         </div>
 
-        <button class="lg-btn" id="dismiss-modal-btn" style="width:100%;justify-content:center;padding:11px;">
+        <button class="lg-btn lg-btn-primary" id="dismiss-modal-btn" style="width:100%;justify-content:center;padding:11px;">
           我知道了
         </button>
       </div>
@@ -115,9 +115,9 @@ export function openContactModal(platformLabel = "") {
 }
 
 /**
- * 渲染持久化顶部粘性液态玻璃 Header（仅首次挂载，主题切换时局部更新图标）
+ * 渲染 ZA 风格极简顶部导航栏（左圆形 SF 头像 + 大号粗体当前板块名 + 右轻灵功能图标）
  */
-export function renderHeader(theme) {
+export function renderHeader(theme, pageTitle = "香港银行") {
   return `
     <header class="lg-header" id="persistent-header">
       <div class="header-bar">
@@ -127,15 +127,14 @@ export function renderHeader(theme) {
             <img class="theme-logo logo-for-light" src="./public/logo-for-light.png" alt="SF Logo" />
           </div>
           <div class="brand-titles">
-            <h1>${SITE_OWNER.brandName}</h1>
-            <p>${SITE_OWNER.brandSlogan}</p>
+            <h1 id="header-page-title">${pageTitle}</h1>
           </div>
         </div>
         <div class="header-actions">
           <button class="icon-pill" id="header-contact-btn" title="联系站长" aria-label="联系站长">
             ${Icons.message}
           </button>
-          <button class="icon-pill" id="theme-toggle-btn" title="切换暗色(白标)/亮色(黑标)液态玻璃" aria-label="切换主题">
+          <button class="icon-pill" id="theme-toggle-btn" title="切换云白薄荷/暗夜薄荷主题" aria-label="切换主题">
             ${theme === "dark" ? Icons.sun : Icons.moon}
           </button>
         </div>
@@ -144,8 +143,13 @@ export function renderHeader(theme) {
   `;
 }
 
+export function updateHeaderTitle(title) {
+  const el = document.getElementById("header-page-title");
+  if (el) el.textContent = title;
+}
+
 /**
- * 渲染持久化底部悬浮液态玻璃灵动岛（内置 .dock-liquid-glider 透明水滴滑块）
+ * 渲染底部悬浮白玉液态玻璃胶囊导航栏（内置透明水滴滑块 + 薄荷翡翠绿选中态）
  */
 export function renderFloatingDock(activeTab, promoCount) {
   const activeIdx = Math.max(0, DOCK_TABS.findIndex((t) => t.id === activeTab));
@@ -157,7 +161,7 @@ export function renderFloatingDock(activeTab, promoCount) {
         ${DOCK_TABS.map(
           (t) => `
           <button class="dock-tab ${activeTab === t.id ? "active" : ""}" data-nav="${t.hash}" data-dock-id="${t.id}">
-            ${t.badgeKey ? `<span class="dock-badge">${promoCount}精选</span>` : ""}
+            ${t.badgeKey ? `<span class="dock-badge">${promoCount}</span>` : ""}
             ${t.icon}
             <span>${t.label}</span>
           </button>
@@ -168,13 +172,13 @@ export function renderFloatingDock(activeTab, promoCount) {
   `;
 }
 
-/**
- * 局部无重绘丝滑移动底部导航栏的透明液态水滴滑块
- */
 export function updateDockSelection(activeTab) {
   const dock = document.querySelector("#persistent-dock .lg-dock");
   const glider = document.getElementById("dock-liquid-glider");
   if (!dock) return;
+
+  const tabObj = DOCK_TABS.find((t) => t.id === activeTab);
+  if (tabObj) updateHeaderTitle(tabObj.title);
 
   const nextIdx = Math.max(0, DOCK_TABS.findIndex((t) => t.id === activeTab));
   const prevIdx = Number(dock.style.getPropertyValue("--dock-index") || 0);
@@ -190,16 +194,16 @@ export function updateDockSelection(activeTab) {
 }
 
 /**
- * 详情页底部联动的专属福利卡片（严格区分众安仅邀请码、盈立必须邀请链接、其余平台不展示虚构返利）
+ * 详情页底部联动的专属福利卡片
  */
 export function renderDetailPromoBanner(promo) {
   if (!promo) {
     return `
       <div class="lg-surface section-card" style="text-align:center;">
-        <p style="margin:0 0 10px;font-size:12.5px;color:var(--text-secondary);">
-          该平台目前暂未开通本站额外返利（直接按上方准备材料赴港或官方直申即可）。查看当前已开通福利的 3 家精选平台：
+        <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-secondary);">
+          该平台目前暂未开通本站额外返利（按上方准备材料直申即可）。查看当前精选开通的 3 大优惠福利通道：
         </p>
-        <button class="lg-btn lg-btn-primary" data-nav="#/promos">
+        <button class="lg-btn lg-btn-primary" style="width:100%;padding:12px;" data-nav="#/promos">
           ${Icons.gift} 查看众安 / 盈立 / 平安专属福利
         </button>
       </div>
@@ -211,17 +215,17 @@ export function renderDetailPromoBanner(promo) {
   return `
     <section class="lg-surface detail-promo-sticky">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-        <span class="tag-badge badge-amber">${promo.badge}</span>
-        <span style="font-size:11.5px;font-weight:700;color:var(--accent-cyan);">
+        <span class="tag-badge badge-emerald">${promo.badge}</span>
+        <span style="font-size:11.5px;font-weight:700;color:var(--za-green-dark);">
           ${isLinkOnly ? "必须走专属链接" : "仅凭邀请码绑定"}
         </span>
       </div>
-      <h3 style="margin:0 0 6px;font-size:15.5px;">🎁 本站已开通专属福利通道</h3>
+      <h3 style="margin:0 0 8px;font-size:16px;">🎁 本站已开通专属开户福利</h3>
 
-      <div class="reward-formula" style="margin-bottom:10px;">
+      <div class="reward-formula" style="margin-bottom:12px;">
         <div class="reward-box">
-          <span>官方迎新奖赏</span>
-          <strong style="color:var(--accent-cyan);font-size:12px;">${promo.officialReward}</strong>
+          <span>官方迎新礼遇</span>
+          <strong style="color:var(--za-green-dark);font-size:12px;">${promo.officialReward}</strong>
         </div>
         <div class="reward-plus">+</div>
         <div class="reward-box">
@@ -233,10 +237,10 @@ export function renderDetailPromoBanner(promo) {
       ${
         isLinkOnly
           ? `
-        <div class="invite-code-bar" style="margin-bottom:10px;border-color:rgba(251,191,36,0.55);">
+        <div class="invite-code-bar" style="margin-bottom:10px;">
           <div class="code-meta">
             <span>⚠️ 盈立证券必须点击专属邀请链接注册（无单独邀请码输入框）</span>
-            <code style="font-size:13px;color:var(--accent-amber);">${promo.inviteLink}</code>
+            <code style="font-size:13px;">${promo.inviteLink}</code>
           </div>
           <button class="lg-btn" data-copy-code="${promo.inviteLink}" data-platform="${promo.platformName}专属链接">
             ${Icons.copy} 复制链接
@@ -245,9 +249,9 @@ export function renderDetailPromoBanner(promo) {
         <p style="margin:0 0 12px;font-size:11.5px;color:var(--text-secondary);line-height:1.5;">
           💡 ${promo.tips}
         </p>
-        <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;">
-          <a class="lg-btn lg-btn-amber" href="${promo.inviteLink}" target="_blank" rel="noopener noreferrer">
-            直达专属邀请链接开户 ${Icons.externalLink}
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px;">
+          <a class="lg-btn lg-btn-primary" style="padding:11px;" href="${promo.inviteLink}" target="_blank" rel="noopener noreferrer">
+            直达专属链接开户 ${Icons.externalLink}
           </a>
           <button class="lg-btn" data-contact-platform="${promo.platformName}">
             ${Icons.message} 咨询/登记
@@ -267,7 +271,7 @@ export function renderDetailPromoBanner(promo) {
         <p style="margin:0 0 12px;font-size:11.5px;color:var(--text-secondary);line-height:1.5;">
           💡 ${promo.tips}
         </p>
-        <button class="lg-btn" style="width:100%;" data-contact-platform="${promo.platformName}">
+        <button class="lg-btn lg-btn-primary" style="width:100%;padding:11px;" data-contact-platform="${promo.platformName}">
           ${Icons.message} 联系站长咨询 / 登记返利
         </button>
       `

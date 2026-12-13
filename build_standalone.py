@@ -80,8 +80,8 @@ def main():
     )
 
     # 内联 CSS 与打包后的 JS
-    html = html.replace('<link rel="stylesheet" href="./src/styles/liquid-glass.css" />', f"<style>\n{css}\n</style>")
-    html = html.replace('<script type="module" src="./src/app.js"></script>', f"<script>\n{bundled_js}\n</script>")
+    html = html.replace('<link rel="stylesheet" href="./src/styles/liquid-glass.css?v=3.0" />', f"<style>\n{css}\n</style>")
+    html = html.replace('<script type="module" src="./src/app.js?v=3.0"></script>', f"<script>\n{bundled_js}\n</script>")
 
     out_path = os.path.join(ROOT, "港卡港美股_独立离线运行版.html")
     with open(out_path, "w", encoding="utf-8") as f:

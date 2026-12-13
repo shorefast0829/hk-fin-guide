@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#050914" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f4f5f7" />
   <title>shorefast · 港卡 & 港美券商严选实操指南</title>
-  <link id="dynamic-favicon" rel="icon" type="image/png" href="./public/favicon-dark.png" />
-  <link rel="apple-touch-icon" href="./public/logo-for-dark.png" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="./public/favicon-light.png" />
+  <link rel="apple-touch-icon" href="./public/logo-for-light.png" />
   <script>
-    // 首屏零闪烁锁定主题与对应黑白 Favicon ("白用黑，黑用白")
+    // 默认采用与参考视频一致的云白薄荷亮色主题 ("light"，白用黑 SF Logo)，同时兼容手动切换暗色 ("dark"，黑用白)
     (function () {
       try {
-        var saved = localStorage.getItem("hk_fin_theme") || "dark";
+        var saved = localStorage.getItem("hk_fin_theme_za") || "light";
         document.documentElement.setAttribute("data-theme", saved);
         var fav = document.getElementById("dynamic-favicon");
         if (fav) {
@@ -22,20 +22,10 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./src/styles/liquid-glass.css" />
+  <link rel="stylesheet" href="./src/styles/liquid-glass.css?v=3.0" />
 </head>
 <body>
-  <!-- SVG 光学液态折射滤镜 -->
-  <svg class="sr-svg-filters" aria-hidden="true">
-    <defs>
-      <filter id="liquid-refraction" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="noise" seed="7" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- Hi, shorefast 流线型字母开屏启动动画舞台 -->
+  <!-- Hi, shorefast 流线型字母开屏启动动画（云白薄荷 / 暗夜薄荷双主题自适应） -->
   <div id="shorefast-splash" class="sf-splash" role="dialog" aria-label="Hi, shorefast 启动画面">
     <div class="sf-splash-inner">
       <div class="sf-splash-logo-orb">
@@ -43,24 +33,22 @@
         <img class="theme-logo logo-for-light" src="./public/logo-for-light.png" alt="shorefast black logo" />
       </div>
 
-      <!-- 流线型逐字母矢量勾勒动画：Hi, shorefast -->
       <div class="sf-streamline-wrap">
         <svg class="sf-streamline-svg" viewBox="0 0 460 96" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="sf-stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#38bdf8" />
-              <stop offset="50%" stop-color="#22d3ee" />
-              <stop offset="100%" stop-color="#818cf8" />
+              <stop offset="0%" stop-color="#00c47d" />
+              <stop offset="55%" stop-color="#14b8a6" />
+              <stop offset="100%" stop-color="#0ea5e9" />
             </linearGradient>
             <linearGradient id="sf-ribbon-grad" x1="0%" y1="50%" x2="100%" y2="50%">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
-              <stop offset="35%" stop-color="#22d3ee" stop-opacity="0.95" />
-              <stop offset="80%" stop-color="#818cf8" stop-opacity="0.85" />
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              <stop offset="0%" stop-color="#00c47d" stop-opacity="0" />
+              <stop offset="35%" stop-color="#00c47d" stop-opacity="0.95" />
+              <stop offset="80%" stop-color="#0ea5e9" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#00c47d" stop-opacity="0" />
             </linearGradient>
           </defs>
 
-          <!-- 底部空气动力学流线型光弧导轨 -->
           <path
             class="sf-aero-ribbon"
             d="M 24 76 C 125 60, 290 86, 436 66"
@@ -76,7 +64,6 @@
             stroke-linecap="round"
           />
 
-          <!-- 流线型逐字母描边与流光填充：Hi, shorefast -->
           <g class="sf-letters-group" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-weight="800" font-style="italic" font-size="46">
             <text x="38"  y="56" class="sf-letter" style="--i:0">H</text>
             <text x="75"  y="56" class="sf-letter" style="--i:1">i</text>
@@ -97,13 +84,8 @@
     </div>
   </div>
 
-  <!-- 全局动态流体极光底幕 -->
-  <div class="liquid-canvas" aria-hidden="true">
-    <div class="aurora-orb orb-1"></div>
-    <div class="aurora-orb orb-2"></div>
-    <div class="aurora-orb orb-3"></div>
-    <div class="aurora-orb orb-4"></div>
-  </div>
+  <!-- 极简纯净顶部薄荷微光环境层（1:1 复刻参考视频克制高级的浅云灰白底幕） -->
+  <div class="ambient-top-glow" aria-hidden="true"></div>
 
   <!-- 桌面端视口辅助切换器（仅大屏显示） -->
   <div id="desktop-toolbar" class="desktop-toolbar"></div>
@@ -117,6 +99,6 @@
   <div id="toast-root" class="toast-root"></div>
   <div id="modal-root"></div>
 
-  <script type="module" src="./src/app.js"></script>
+  <script type="module" src="./src/app.js?v=3.0"></script>
 </body>
 </html>
