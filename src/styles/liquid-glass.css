@@ -589,20 +589,52 @@ body {
 }
 
 .brand-orb {
-  width: 38px;
-  height: 38px;
+  position: relative;
+  width: 40px;
+  height: 40px;
   border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.35), rgba(129, 140, 248, 0.42));
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.6), 0 6px 16px rgba(34, 211, 238, 0.25);
-  color: #ffffff;
+  background: var(--glass-btn-fill);
+  backdrop-filter: blur(16px) saturate(190%);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.55),
+    0 6px 16px rgba(14, 165, 233, 0.22);
+  padding: 5px;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.32, 1.25, 0.36, 1);
 }
 
-[data-theme="light"] .brand-orb {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.85), rgba(99, 102, 241, 0.85));
+.brand-orb:active {
+  transform: scale(0.9);
+}
+
+/* 黑白双主题自适应 Logo ("白用黑，黑用白") */
+.theme-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .logo-for-dark {
+  display: block;
+}
+[data-theme="dark"] .logo-for-light {
+  display: none;
+}
+
+[data-theme="light"] .logo-for-dark {
+  display: none;
+}
+[data-theme="light"] .logo-for-light {
+  display: block;
 }
 
 .brand-titles h1 {
@@ -1709,4 +1741,177 @@ body {
   max-width: 390px;
   padding: 22px 18px;
   background: var(--glass-bg-elevated);
+}
+
+/* ==========================================================================
+   Hi, shorefast 流线型字母显示启动动画 (Streamlined Lettering Intro)
+   支持 "黑用白、白用黑" 双主题自适应与点击即刻跳过/重播
+   ========================================================================== */
+.sf-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 38%, rgba(14, 28, 62, 0.94) 0%, rgba(5, 9, 20, 0.98) 75%);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  cursor: pointer;
+  transition:
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.52s;
+}
+
+[data-theme="light"] .sf-splash {
+  background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.94) 0%, rgba(232, 242, 255, 0.98) 78%);
+}
+
+.sf-splash.is-leaving {
+  opacity: 0;
+  transform: scale(1.045);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sf-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px;
+  max-width: 92vw;
+}
+
+.sf-splash-logo-orb {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  padding: 13px;
+  border-radius: 26px;
+  background: var(--glass-btn-fill);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.6),
+    0 18px 42px -8px rgba(14, 165, 233, 0.35);
+  overflow: hidden;
+  animation: sfLogoFloatIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sf-splash-logo-orb::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -130%;
+  width: 70%;
+  height: 220%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  transform: rotate(20deg);
+  animation: sfLogoSweep 1.3s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes sfLogoFloatIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sfLogoSweep {
+  to {
+    left: 180%;
+  }
+}
+
+.sf-streamline-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sf-streamline-svg {
+  width: 340px;
+  max-width: 86vw;
+  height: auto;
+  overflow: visible;
+}
+
+/* 空气动力学流线底部光轨一划而过 */
+.sf-aero-ribbon {
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.65));
+  animation: sfRibbonGlide 1.15s 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sf-aero-ribbon-sub {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  opacity: 0.75;
+  animation: sfRibbonGlide 1.25s 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sfRibbonGlide {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 流线型逐字母矢量勾勒 + 倾斜滑入填充 */
+.sf-letter {
+  fill: transparent;
+  stroke: url(#sf-stroke-grad);
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  opacity: 0;
+  transform: translate3d(-16px, 5px, 0) skewX(-12deg);
+  animation:
+    sfLetterStream 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.16s + var(--i, 0) * 0.058s);
+}
+
+@keyframes sfLetterStream {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 220;
+    fill: transparent;
+    transform: translate3d(-18px, 6px, 0) skewX(-14deg);
+  }
+  55% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    fill: transparent;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    fill: var(--text-primary);
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+}
+
+.sf-splash-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  letter-spacing: 2.2px;
+  color: var(--text-muted);
+  opacity: 0;
+  transform: translateY(6px);
+  animation: sfSubFade 0.55s 1.05s ease forwards;
+}
+
+@keyframes sfSubFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

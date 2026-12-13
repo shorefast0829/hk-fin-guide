@@ -53,6 +53,31 @@ const state = {
 
 document.documentElement.setAttribute("data-theme", state.theme);
 
+function syncThemeFavicon(theme) {
+  const fav = document.getElementById("dynamic-favicon");
+  if (fav && !fav.href.startsWith("data:")) {
+    fav.href = theme === "light" ? "./public/favicon-light.png" : "./public/favicon-dark.png";
+  }
+}
+
+let splashTimer = null;
+function playShorefastSplash() {
+  const splash = document.getElementById("shorefast-splash");
+  if (!splash) return;
+  if (splashTimer) clearTimeout(splashTimer);
+
+  const inner = splash.querySelector(".sf-splash-inner");
+  if (inner) {
+    const clone = inner.cloneNode(true);
+    inner.replaceWith(clone);
+  }
+  splash.classList.remove("is-leaving");
+
+  splashTimer = setTimeout(() => {
+    splash.classList.add("is-leaving");
+  }, 2050);
+}
+
 /**
  * 自动从公开实时外汇接口拉取最新 HKD/CNY 市场中间汇率
  */
@@ -282,13 +307,26 @@ document.addEventListener("input", (e) => {
  * 全局点击事件委托（透明液态玻璃水滴滑动 + 局部列表瞬间响应）
  */
 document.addEventListener("click", (e) => {
-  // 1. 昼夜液态玻璃主题切换（局部切换图标与 CSS 变量，无需全页销毁）
+  // 0. 点击开屏遮罩即刻进入主页，点击左上角 SF Logo 可随时重播 Hi, shorefast 流线启动动画
+  const splashOverlay = e.target.closest("#shorefast-splash");
+  if (splashOverlay) {
+    if (splashTimer) clearTimeout(splashTimer);
+    splashOverlay.classList.add("is-leaving");
+    return;
+  }
+  if (e.target.closest("#replay-splash-trigger")) {
+    playShorefastSplash();
+    return;
+  }
+
+  // 1. 昼夜液态玻璃主题切换（黑用白，白用黑）
   const themeBtn = e.target.closest("#theme-toggle-btn");
   if (themeBtn) {
     state.theme = state.theme === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", state.theme);
     localStorage.setItem("hk_fin_theme", state.theme);
     themeBtn.innerHTML = state.theme === "dark" ? Icons.sun : Icons.moon;
+    syncThemeFavicon(state.theme);
     return;
   }
 
@@ -598,6 +636,8 @@ window.addEventListener("hashchange", () => {
 });
 
 // 初始化启动
+syncThemeFavicon(state.theme);
 renderDesktopToolbar();
 renderRouteView();
+playShorefastSplash();
 fetchLiveHkdCnyRate(false);

@@ -121,8 +121,11 @@ export function renderHeader(theme) {
   return `
     <header class="lg-header" id="persistent-header">
       <div class="header-bar">
-        <div class="brand-cluster" data-nav="#/banks" style="cursor:pointer;">
-          <div class="brand-orb">${Icons.sparkles}</div>
+        <div class="brand-cluster" id="replay-splash-trigger" title="点击重播 Hi, shorefast 流线启动动画" style="cursor:pointer;">
+          <div class="brand-orb">
+            <img class="theme-logo logo-for-dark" src="./public/logo-for-dark.png" alt="SF Logo" />
+            <img class="theme-logo logo-for-light" src="./public/logo-for-light.png" alt="SF Logo" />
+          </div>
           <div class="brand-titles">
             <h1>${SITE_OWNER.brandName}</h1>
             <p>${SITE_OWNER.brandSlogan}</p>
@@ -132,7 +135,7 @@ export function renderHeader(theme) {
           <button class="icon-pill" id="header-contact-btn" title="联系站长" aria-label="联系站长">
             ${Icons.message}
           </button>
-          <button class="icon-pill" id="theme-toggle-btn" title="切换暗色/亮色液态玻璃" aria-label="切换主题">
+          <button class="icon-pill" id="theme-toggle-btn" title="切换暗色(白标)/亮色(黑标)液态玻璃" aria-label="切换主题">
             ${theme === "dark" ? Icons.sun : Icons.moon}
           </button>
         </div>
