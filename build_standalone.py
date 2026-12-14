@@ -42,6 +42,7 @@ def main():
         "src/data/brokers.data.js",
         "src/data/practical.extras.js",
         "src/components/ui.js",
+        "src/components/smartIngest.js",
         "src/views/BanksView.js",
         "src/views/BankDetailView.js",
         "src/views/BrokersView.js",
@@ -99,7 +100,7 @@ def main():
     out_path = os.path.join(ROOT, "港卡港美股_独立离线运行版.html")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html)
-    print(f"Standalone v5.0 offline bundle built: {out_path} ({os.path.getsize(out_path) // 1024} KB)")
+    print(f"Standalone v6.0 offline bundle built: {out_path} ({os.path.getsize(out_path) // 1024} KB)")
 
 if __name__ == "__main__":
     main()

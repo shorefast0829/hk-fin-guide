@@ -161,46 +161,66 @@ export const BANK_PRACTICAL_MAP = {
       { id: "citi-4", title: "身份证 + 通行证/护照 + 入境小白条", desc: "港人身份则仅需香港身份证 + 香港住址直接线上开 Citi Plus" }
     ]
   },
-  mox: {
-    difficulty: "⭐⭐ 港人专属极易（需香港身份证，App 3分钟刷脸秒批）",
-    xhsTip: "小红书避坑提醒：纯内地旅游签游客目前打不开 Mox（别白折腾定位），它是优才、高才、专才、留学拿香港居民身份证后的第一张必开海蓝神卡！",
+  antbank_mo: {
+    difficulty: "⭐ 极易（人在澳门连本地网 10 分钟纯线上 · 自带港美股证券功能）",
+    xhsTip: "实操亮点：赴澳门旅游必开！0管理费且App内置港美股证券账户，先联系站长填码 LP4EUJ6H 享个人返利 400 港币（闲鱼结算）！",
     calcConfig: {
       minFreeBalance: 0,
       monthlyFeeBelow: 0,
       wireToMainlandHkFee: 0,
-      wireLabel: "永久 0 管理费 · 支持香港跨境支付通直转内地免手续费！",
-      debitCashbackRate: 0.01,
-      debitFtfRate: 0.0195,
-      debitNote: "香港本地超市与合作商户高达 1%~3% 真现金回赠"
+      wireLabel: "永久 0 管理费 · 支持闪速收款等合规通道便捷衔接内地支付宝",
+      debitCashbackRate: 0,
+      debitFtfRate: 0,
+      depositAprEst: 0.032,
+      debitNote: "一户打通多币种储蓄与内置港美股证券买卖，无存量证明烦恼"
     },
-    materials: [
-      { id: "mox-1", title: "香港居民身份证原件（永居或非永居优才/高才均可）", desc: "纯内地身份证暂不支持申请" },
-      { id: "mox-2", title: "香港本地实名手机号（如 Club Sim / SoSIM / 中移香港）", desc: "用于接收香港本地绑定短信" },
-      { id: "mox-3", title: "香港本地有效收件地址", desc: "用于接收高颜值无卡号海蓝实体 Mox Card" }
-    ]
+    materials: []
+  },
+  dahsing: {
+    difficulty: "⭐⭐ 较易（官方内地居民通道：内地App预填18步 + 90天赴港App激活）",
+    xhsTip: "实操避坑：优易理财虽写不设最低存款，但月均低于1万港币会收 HK$200/月，务必放满1万港币；出境记录PDF须当天下载且≤200KB！",
+    calcConfig: {
+      minFreeBalance: 10000,
+      monthlyFeeBelow: 200,
+      wireToMainlandHkFee: 100,
+      wireLabel: "优易理财月均总值满 HK$10,000 免 HK$200 月费；FPS 本地互转免费",
+      debitCashbackRate: 0,
+      debitFtfRate: 0,
+      debitNote: "大新多货币 Mastercard 扣账卡支持 11 种主流货币消费免外币手续费"
+    },
+    materials: []
+  },
+  dbs: {
+    difficulty: "⭐⭐⭐ 中高净值友好（在港App线上20万门槛 / 港柜台或北上广深杭100万见证）",
+    xhsTip: "实操亮点：新加坡淡马锡控股亚洲最安全银行！普通DBS Account连续3月均20万港币免HK$200月费；100万人民币可在北上广深杭5城免赴港见证！",
+    calcConfig: {
+      minFreeBalance: 200000,
+      monthlyFeeBelow: 200,
+      wireToMainlandHkFee: 0,
+      wireLabel: "DBS Account 满20万免HK$200月费(丰盛100万免300)；两地同名星展跨境转账便利",
+      debitCashbackRate: 0.004,
+      debitFtfRate: 0,
+      debitNote: "一户支持 14 种主流货币 + 银联钻石扣账卡"
+    },
+    materials: []
   },
   ccba: {
     difficulty: "⭐⭐⭐ 中等（提前微信/官网预约网点，陆港建行联动友好）",
-    xhsTip: "小红书实操贴士：如果你平时主力用内地建设银行，开建行亚洲同名跨境汇款省中转行费，而且全中文网点柜员态度非常温和。",
+    xhsTip: "实操贴士：10万港币(或等值人民币)定存3个月即可无港薪稳批建亚信用卡！",
     calcConfig: {
       minFreeBalance: 10000,
       monthlyFeeBelow: 50,
       wireToMainlandHkFee: 80,
-      wireLabel: "建行陆港直联汇款约 HK$80/笔（免中转费）；港人身份可用跨境支付通0费",
+      wireLabel: "建行陆港直联汇款约 HK$80/笔（免中转费）",
       debitCashbackRate: 0,
       debitFtfRate: 0,
       debitNote: "银联双币提款卡在内地建行 ATM 取现手续费极低"
     },
-    materials: [
-      { id: "ccb-1", title: "建行亚洲官网/公众号提前预约成功凭证", desc: "提前5~7天填表选分行" },
-      { id: "ccb-2", title: "内地身份证 + 通行证 + 入境小白条", desc: "签注剩余有效期需充足" },
-      { id: "ccb-3", title: "近 3 个月住址证明（信用卡对账单/水电单）", desc: "若现住址与身份证完全一致部分分行可豁免，但备上纸质单最稳" },
-      { id: "ccb-4", title: "HK$5,000 ~ HK$10,000 港币现钞现场存款激活", desc: "维持 1 万港币以上日均结余免低额管理费" }
-    ]
+    materials: []
   },
   icbca: {
-    difficulty: "⭐⭐⭐ 中等（工银速汇口碑王，预约网点或内地50万见证）",
-    xhsTip: "小红书实操避坑：柜台开户时一定看清申请表勾选的是「综合账户」（满1万免月费），不要误开成高门槛「理财金账户」！",
+    difficulty: "⭐⭐⭐ 中等（线上预审+线下分行激活 / VTM现场拿卡）",
+    xhsTip: "实操避坑：选「一般综合账户」（0管理费），开户后第一件事把默认0的限额调高！",
     calcConfig: {
       minFreeBalance: 0,
       monthlyFeeBelow: 0,
@@ -210,16 +230,11 @@ export const BANK_PRACTICAL_MAP = {
       debitFtfRate: 0,
       debitNote: "内地工行 ATM 取现免手续费（汇率近银联），支持 ICBC Pay 扫银联码消费"
     },
-    materials: [
-      { id: "icbc-1", title: "工银亚洲 App / 官网提前提交「预约开户预填表」", desc: "拿到预审编号后按预约时段到分行柜台" },
-      { id: "icbc-2", title: "二代身份证 + 港澳通行证 + 入境小白条", desc: "通关小票妥善夹在通行证内" },
-      { id: "icbc-3", title: "近 3 个月住址证明 + 个税App截图或银行工资流水", desc: "工银亚洲部分分行会核实职业与合法收入来源" },
-      { id: "icbc-4", title: "HK$10,000 港币现钞（或当日从他行 FPS 转入）", desc: "直接一步满足 1 万港币免月费门槛" }
-    ]
+    materials: []
   },
   cmbwl: {
-    difficulty: "⭐⭐ 较易（一点通 App 预审极丝滑，下户率高）",
-    xhsTip: "小红书实操技巧：出发前在家里先用「招商永隆一点通」App 填好预申请拿到二维码，去香港柜台15分钟就能办完；1万港币买成App里的货币基金既吃4%+利息又免掉HK$100月费！",
+    difficulty: "⭐⭐ 较易（App 13步预审 + 90天内分行激活）",
+    xhsTip: "实操技巧：1万港币买成App里的货币基金既吃息又免月费；提款卡App直设密码无需密码函！",
     calcConfig: {
       minFreeBalance: 10000,
       monthlyFeeBelow: 100,
@@ -229,16 +244,11 @@ export const BANK_PRACTICAL_MAP = {
       debitFtfRate: 0,
       debitNote: "十余家主流港美股券商支持招商永隆免费银证转账与 eDDA"
     },
-    materials: [
-      { id: "wl-1", title: "「招商永隆一点通」App 预申请二维码", desc: "出发前在内地即可提前填好资料并预约网点时段" },
-      { id: "wl-2", title: "内地身份证 + 港澳通行证 + 入境小白条", desc: "柜台核验原件" },
-      { id: "wl-3", title: "近 3 个月地址证明（信用卡账单/水电单）", desc: "部分情况认可身份证地址，备一张纸质信用卡账单万无一失" },
-      { id: "wl-4", title: "HK$10,000 港币现钞当场存入", desc: "低于1万港币会收 HK$100/月，当场存满1万一劳永逸" }
-    ]
+    materials: []
   },
   cncbi: {
-    difficulty: "⭐ 极易（宝藏传统银行！人在香港用 inMotion App 免跑网点线上开）",
-    xhsTip: "小红书宝藏攻略：如果你既想要传统实体银行全牌照（非虚拟银行），又不想抢号排柜台，过关后在茶餐厅连网打开 inMotion App 10分钟就能申办，0管理费且万事达卡免费寄内地！",
+    difficulty: "⭐⭐⭐ 中等（2025.8后线上已关 · 官网预约赴港面谈20分钟）",
+    xhsTip: "实操提醒：扣账卡激活后务必在App手动打开默认是0的海外ATM提款限额；存5万可同日申GBA卡！",
     calcConfig: {
       minFreeBalance: 0,
       monthlyFeeBelow: 0,
@@ -248,16 +258,11 @@ export const BANK_PRACTICAL_MAP = {
       debitFtfRate: 0.0195,
       debitNote: "多币扣账卡外币消费收1.95%转换费；GBA大湾区信用卡免外币签账费且返现4%~10%"
     },
-    materials: [
-      { id: "cnc-1", title: "人在香港境内开启 GPS + 下载「inMotion 动感银行」App", desc: "全程纯线上提交（除非名字与敏感名单重名才需去网点补签）" },
-      { id: "cnc-2", title: "内地二代身份证 + 港澳通行证（非贴纸签注需清晰拍摄）", desc: "证件有效期需大于 6 个月" },
-      { id: "cnc-3", title: "移民局 12367 当天出入境记录 PDF", desc: "按 App 提示上传电子凭证" },
-      { id: "cnc-4", title: "内地实名漫游手机号 + 准确拼音/中文内地邮寄地址", desc: "下户后在 App 内一键申领万事达实体扣账卡寄回家" }
-    ]
+    materials: []
   },
   antbank: {
-    difficulty: "⭐ 极易（阿里系极速秒批，过关顺手 5 分钟多备一张 0 费港卡）",
-    xhsTip: "小红书实操贴士：蚂蚁银行审批速度在数字银行里最快，经常提交完吃顿饭功夫就批了，存款宝活期利息高，适合做备用防风控港卡。",
+    difficulty: "⭐ 极易（纯线上20屏填表 + 90天内赴港境内激活）",
+    xhsTip: "实操贴士：蚂蚁银行香港默认第三方转账限额仅1万港币，记得在第15屏点铅笔图标主动调高！",
     calcConfig: {
       minFreeBalance: 0,
       monthlyFeeBelow: 0,
@@ -266,31 +271,9 @@ export const BANK_PRACTICAL_MAP = {
       debitCashbackRate: 0,
       debitFtfRate: 0,
       depositAprEst: 0.036,
-      debitNote: "无缝绑定 AlipayHK 在港扫码消费，存款宝活期随存随取高息"
+      debitNote: "餘額+覆盖港/人/美三币储蓄与基金买卖，自带PayLater先享后付"
     },
-    materials: [
-      { id: "ant-1", title: "人在香港开启定位 + 下载「Ant Bank (Hong Kong)」App", desc: "连接香港漫游流量或商场/酒店 Wi-Fi" },
-      { id: "ant-2", title: "内地身份证 + 港澳通行证 + 移民局12367出入境记录PDF", desc: "标准数字银行三件套" },
-      { id: "ant-3", title: "同名内地储蓄卡号 + 预留实名漫游手机号", desc: "完成线上交叉实名认证" }
-    ]
-  },
-  livi: {
-    difficulty: "⭐⭐ 较易（中银香港+京东股东背景，按App开放通道线上秒核）",
-    xhsTip: "小红书实操贴士：中银香港控股的数字银行，开户即配虚拟 livi Debit Mastercard，绑进 Apple Pay 在香港拍卡坐车买东西超方便。",
-    calcConfig: {
-      minFreeBalance: 0,
-      monthlyFeeBelow: 0,
-      wireToMainlandHkFee: 0,
-      wireLabel: "永久 0 管理费 · 中银系清算极稳，FPS 秒到",
-      debitCashbackRate: 0.004,
-      debitFtfRate: 0.0195,
-      debitNote: "自带虚拟 Mastercard 秒绑 Apple Pay / Google Pay，0 年费"
-    },
-    materials: [
-      { id: "livi-1", title: "人在香港境内 + 下载「livi bank」App", desc: "开启手机 GPS 与相机权限" },
-      { id: "livi-2", title: "香港居民身份证（或符合阶段性访港开放的内地身份证+通行证+出入境PDF）", desc: "以 App 首页当前开放证件选项为准" },
-      { id: "livi-3", title: "实名手机号 + 电子邮箱", desc: "接收开户动态码" }
-    ]
+    materials: []
   },
   welab: {
     difficulty: "⭐ 极易（人在香港纯线上 25 屏提交 · 免通行证验证）",
@@ -306,42 +289,27 @@ export const BANK_PRACTICAL_MAP = {
       debitNote: "港币活期活动高达 4%；新客万事达扣账卡消费基础 10% 回赠（存5万维持60天叠至20%）"
     },
     materials: []
-  },
-  airstar: {
-    difficulty: "⭐ 极易（小米+富途系数字银行 · 在港 5 分钟纯线上提交）",
-    xhsTip: "实操亮点：天星银行与同名富途证券银证转账完全免费且最快 5 分钟到账，出入境记录 PDF 支持 7 天内补交！",
-    calcConfig: {
-      minFreeBalance: 0,
-      monthlyFeeBelow: 0,
-      wireToMainlandHkFee: 30,
-      wireLabel: "永久 0 管理费 · 跨境汇款至内地每笔 30 港币 / 4 美元 / 30 人民币",
-      debitCashbackRate: 0,
-      debitFtfRate: 0,
-      depositAprEst: 0.035,
-      debitNote: "富途证券独家银证转账免费 5 分钟到账；Visa 白金卡香港 ATM 免费（非港 ATM 3%）"
-    },
-    materials: []
   }
 };
 
 export const BROKER_PRACTICAL_MAP = {
   usmart: {
-    difficulty: "⭐⭐ 新手极友好（渠道政策灵活 · 必须通过专属邀请链接注册）",
-    xhsTip: "小红书实操重点：① 盈立证券必须先点专属邀请链接完成手机号注册再去下 App 登录，否则拿不到渠道福利！② 港股平台费低至 HK$12/笔，比普遍 HK$15 更省钱，对新入局无老存量单的用户也更友好。",
+    difficulty: "⭐⭐ 新手极友好（官网支持内地居民 · 先走链接再填邀请码 vfize）",
+    xhsTip: "实操铁律：① 操作前请先联系站长（微信 Lzl17285712750）；② 必须先打开专属邀请链接完成手机号注册，再填入邀请码【vfize】！享个人返利350港币（闲鱼 shorefast 结算，不含系统自动发放奖励）。",
     materials: [
-      { id: "us-1", title: "通过本站「盈立专属邀请链接」完成手机号注册（关键第一步！）", desc: "切勿先自行下载 App 裸注册，否则系统无法绑定返利归属" },
-      { id: "us-2", title: "有效期内的中国内地二代身份证（或香港/海外证件）", desc: "线上直接拍摄原件并进行人脸活体认证" },
-      { id: "us-3", title: "本人同名香港银行账户（如众安、汇丰、中银香港等）", desc: "用于绑定 eDDA 5分钟免费秒入金激活账户（首笔建议 ≥HK$10,000）" },
+      { id: "us-1", title: "先联系站长确认 → ①先打开盈立专属邀请链接注册 → ②再填邀请码【vfize】", desc: "先走链接再填码双重绑定！个人返利 350 港币全程在闲鱼（shorefast）担保结算" },
+      { id: "us-2", title: "有效期内的中国内地二代身份证（签署内地投资者合规声明）", desc: "配合合规存量/境外证明或赴港现场网络见证，线上直接拍摄原件人脸识别" },
+      { id: "us-3", title: "本人同名香港银行账户（如中银、汇丰、众安等）", desc: "用于绑定 eDDA 5分钟免费秒入金激活账户（首笔建议 ≥HK$10,000）" },
       { id: "us-4", title: "内地一类储蓄银行卡号（仅用于内地身份实名验证）", desc: "绝不从内地卡扣款，出入金 100% 走你的香港银行卡" }
     ]
   },
   fosun: {
-    difficulty: "⭐⭐ 友好（对内地用户流程便捷，美债0佣0平台费0托管费）",
-    xhsTip: "小红书实操贴士：复星国际（00656.HK）亲儿子，审核速度快；首笔净入金满 1 万港币即可激活港美股终生 0 佣金，买美债更是三费全免无对手。",
+    difficulty: "⭐⭐ 内地居民极友好（支持线上合规及赴港现场开户 · 先链接后填码 QWGRDJ）",
+    xhsTip: "实操铁律：① 操作前请先联系站长（微信 Lzl17285712750）；② 复星必须先打开专属邀请链接完成注册，再填入邀请码【QWGRDJ】！享个人返利350港币（闲鱼 shorefast 结算，不含系统自动发放奖励）。",
     materials: [
-      { id: "fs-1", title: "二代身份证 / 护照（或香港身份证）原件拍摄", desc: "下载「星财富」App 线上全流程认证" },
-      { id: "fs-2", title: "本人同名香港银行账户（含不少于 HK$10,000 激活资金）", desc: "支持汇丰、中银、建行亚洲、招商永隆等 eDDA / FPS 免费入金" },
-      { id: "fs-3", title: "合规境外生活/工作或存量投资辅助文件（视通道提示）", desc: "按 App 页面指引上传对应合规凭证" }
+      { id: "fs-1", title: "先联系站长确认 → ①先使用复星专属邀请链接注册 → ②再填邀请码【QWGRDJ】", desc: "先走链接再填码！个人返利 350 港币全程在闲鱼（shorefast）担保结算" },
+      { id: "fs-2", title: "中国内地二代身份证 / 通行证或护照原件拍摄", desc: "官网支持合规证明线上申请，亦支持亲赴香港现场凭内地身份证+银行卡开户" },
+      { id: "fs-3", title: "本人同名香港银行账户（首笔净入金 ≥ HK$10,000 激活终生0佣）", desc: "支持中银、汇丰、建亚、工亚、永隆等 eDDA / FPS 免费入金" }
     ]
   },
   longbridge: {
@@ -363,12 +331,12 @@ export const BROKER_PRACTICAL_MAP = {
     ]
   },
   tiger: {
-    difficulty: "⭐⭐⭐ 中等（需存量证明或海外/香港身份，美股碎股期权极强）",
-    xhsTip: "小红书实操贴士：支持 1 美元起定投美股碎股；注意若想开通保证金（孖展融资/期权卖方）账户通常要求年满 21 周岁，18~20岁可先开现金账户。",
+    difficulty: "⭐⭐⭐⭐ 必须赴港线下开户（中国内地居民已不支持境内纯线上直开）",
+    xhsTip: "⚠️重要合规提醒：老虎证券针对中国内地居民【必须本人亲赴香港线下现场办理开户】，不支持在内地远程纯线上直开！去香港办港卡时可一并备齐证件赴港线下办理。",
     materials: [
-      { id: "tg-1", title: "有效身份证件（融资孖展户建议年满 21 周岁）", desc: "内地身份证+护照/通行证 或 香港身份证" },
-      { id: "tg-2", title: "合规境外存量券商结单证明 或 地址证明", desc: "按注册通道要求上传真实 PDF 结单" },
-      { id: "tg-3", title: "同名香港银行卡单笔入金 ≥ HK$10,000 见证激活", desc: "每个新增港卡通常需完成一笔不少于1万港币的同名转账认证" }
+      { id: "tg-1", title: "本人亲赴香港线下办理（内地居民硬性条件！）", desc: "已关闭内地远程纯线上直开，须本人在港通过线下现场见证/门店渠道提交" },
+      { id: "tg-2", title: "有效中国内地二代身份证 + 港澳通行证/护照 + 香港入境凭证", desc: "融资孖展账户建议年满 21 周岁（18~20岁先开现金账户）" },
+      { id: "tg-3", title: "本人同名香港银行账户（单笔入金 ≥ HK$10,000 激活）", desc: "用于完成同名港卡绑定与首笔入金验证" }
     ]
   },
   valuable: {
@@ -399,7 +367,7 @@ export const BROKER_PRACTICAL_MAP = {
   },
   elephantsec: {
     difficulty: "⭐⭐⭐ 中等（光大系中资稳健背景，需同名港卡与地址证明）",
-    xhsTip: "小红书区分贴士：这家是光大证券数码金融旗下的「大象证券」；如果你想找的是小米+富途旗下的 0 管理费银行，请看【港澳银行 - 大象银行 EleBank / 天星银行】！",
+    xhsTip: "区分贴士：这家是光大证券数码金融旗下的「大象证券」；如果你想找的是原天星银行改名的小米+富途系数字银行，请看【港澳银行 - 大象银行 EleBank】！",
     materials: [
       { id: "es-1", title: "有效身份证件 + 近 3 个月地址证明（信用卡单/水电单）", desc: "传统中资券商数码平台标准合规 KYC 文件" },
       { id: "es-2", title: "本人同名香港银行卡首笔入金 ≥ HK$10,000 认证", desc: "用于完成香港证监会要求的非面对面银行同名见证" }
@@ -421,14 +389,6 @@ export const BROKER_PRACTICAL_MAP = {
       { id: "vc-1", title: "有效身份证件 + 近 3 个月有效地址证明", desc: "非内地网络环境或香港/海外身份及赴港见证申请" },
       { id: "vc-2", title: "在线完成「虚拟资产知识评估问卷」（约 5~8 道选择题）", desc: "香港证监会规定开通零售加密货币权限前须通过基础风险知识小测验" },
       { id: "vc-3", title: "同名香港银行账户（强烈推荐搭配众安银行 ZA Bank！）", desc: "众安银行对香港持牌虚拟资产券商法币出入金最为丝滑友好" }
-    ]
-  },
-  hafoo: {
-    difficulty: "⭐⭐⭐ 中等（东方财富旗下，看盘最贴合A股股民习惯）",
-    xhsTip: "小红书实操贴士：天天基金/东方财富亲儿子（原东财国际证券），即使过了免佣期基础佣金也仅万分之2.5且无最低佣金限制，小单买卖港股很友好。",
-    materials: [
-      { id: "hf-1", title: "内地二代身份证 + 2024年2月前境外券商存量证明（或港人身份）", desc: "线上全流程自助审核" },
-      { id: "hf-2", title: "本人同名香港银行账户绑定 eDDA 或 FPS 入金", desc: "支持汇丰、中银、众安、建行亚洲等主流港卡免费入金" }
     ]
   }
 };

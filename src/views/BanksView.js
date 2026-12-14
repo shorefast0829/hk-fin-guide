@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=5.0";
-import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=5.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=5.0";
-import { renderRealLogo } from "../components/ui.js?v=5.0";
+import { Icons } from "../components/icons.js?v=6.0";
+import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=6.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=6.0";
+import { renderRealLogo } from "../components/ui.js?v=6.0";
 
 export function renderBankCardsHtml(bankCategory, bankSearch) {
   const keyword = (bankSearch || "").trim().toLowerCase();
@@ -28,9 +28,9 @@ export function renderBanksView(state) {
     <main class="page-container">
       <!-- 居中大字资产风看板 + 4列薄荷绿圆底快捷金刚区 -->
       <section class="za-balance-hero">
-        <div class="za-balance-label">内地居民港澳办卡实拍严选库 (实体银行 · 数字银行)</div>
+        <div class="za-balance-label">官网明确规定「中国内地居民可开」严选库 (实体11家 · 数字6家)</div>
         <h2 class="za-balance-big">17 家主流港澳银行</h2>
-        <p class="za-balance-sub">优缺点直读 &nbsp;|&nbsp; 线上预审/线下激活分明 &nbsp;|&nbsp; 14份实拍PDF</p>
+        <p class="za-balance-sub">中银/汇丰/众安/平安置顶 &nbsp;|&nbsp; 线上预审/线下激活分明 &nbsp;|&nbsp; 15份流程PDF</p>
 
         <div class="za-quick-actions">
           <button class="za-action-item" data-bank-cat="physical">
@@ -52,22 +52,38 @@ export function renderBanksView(state) {
         </div>
       </section>
 
-      <!-- 双拼并排实拍精选直达小白卡 -->
+      <!-- 双拼并排 TOP 精选直达小白卡 -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <div class="lg-surface lg-interactive" style="padding:12px 13px;display:flex;align-items:center;gap:10px;" data-nav="#/bank/hsbc">
-          ${renderRealLogo("hsbc", "汇丰香港", "", 36)}
+        <div class="lg-surface lg-interactive" style="padding:12px 13px;display:flex;align-items:center;gap:10px;" data-nav="#/bank/bochk">
+          ${renderRealLogo("bochk", "中银香港", "", 36)}
           <div style="min-width:0;flex:1;">
-            <strong style="font-size:13px;display:block;">汇丰香港 One/卓越</strong>
-            <span style="font-size:10.5px;color:var(--za-green-dark);font-weight:700;">官方26页PDF · 3路径</span>
+            <strong style="font-size:13px;display:block;">中银香港 (TOP 1)</strong>
+            <span style="font-size:10.5px;color:var(--za-green-dark);font-weight:700;">0管理费 · 同名快汇0费</span>
           </div>
         </div>
         <div class="lg-surface lg-interactive" style="padding:12px 13px;display:flex;align-items:center;gap:10px;" data-nav="#/bank/zabank">
           ${renderRealLogo("zabank", "众安银行", "", 36)}
           <div style="min-width:0;flex:1;">
             <strong style="font-size:13px;display:block;">众安 ZA Bank</strong>
-            <span style="font-size:10.5px;color:var(--za-green-dark);font-weight:700;">17屏实拍PDF · 邀请码</span>
+            <span style="font-size:10.5px;color:var(--za-green-dark);font-weight:700;">码 V8YS69 · 返560港币</span>
           </div>
         </div>
+      </div>
+
+      <!-- 小红书 / 抖音笔记链接一键智能识别改进网站入口 -->
+      <div
+        class="lg-surface lg-interactive"
+        data-open-smart-ingest=""
+        style="padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(0,196,125,0.32);cursor:pointer;"
+      >
+        <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+          <span style="color:var(--za-green-dark);display:flex;">${Icons.sparkles}</span>
+          <div style="min-width:0;">
+            <strong style="font-size:12.5px;display:block;">粘贴小红书笔记 / 抖音链接 · 智能识别改进网站</strong>
+            <span style="font-size:11px;color:var(--text-muted);">自动匹配港澳银行与券商，拆解最新优缺点、门槛与步骤</span>
+          </div>
+        </div>
+        <span class="tag-badge badge-emerald" style="flex-shrink:0;">立即识别 →</span>
       </div>
 
       <div class="search-glass">
@@ -75,7 +91,7 @@ export function renderBanksView(state) {
         <input
           type="search"
           id="bank-search-input"
-          placeholder="搜索汇丰、中银、工银、建亚、永隆、信银、汇立、蚂蚁、天星..."
+          placeholder="搜索中银、汇丰、众安、平安、澳门蚂蚁、大新、星展..."
           value="${bankSearch.replace(/"/g, "&quot;")}"
         />
       </div>
@@ -99,27 +115,28 @@ export function renderBanksView(state) {
       </div>
 
       <div style="text-align:center;padding:8px 12px 4px;color:var(--text-muted);font-size:11px;line-height:1.5;">
-        🛡️ 以上收录机构均为香港金融管理局（HKMA）持牌银行<br/>符合资格存款受<strong>香港存款保障计划</strong>最高 HK$800,000 法定保障
+        🛡️ 以上收录机构均为香港金管局（HKMA）/ 澳门金管局（AMCM）持牌银行，且官网明确支持中国内地居民开户
       </div>
     </main>
   `;
 }
 
 const PDF_READY_BANKS = new Set([
-  "hsbc",
   "bochk",
+  "hsbc",
+  "zabank",
+  "paobank",
   "hangseng",
   "icbca",
   "ccba",
   "cmbwl",
   "sc",
-  "cncbi",
-  "zabank",
-  "welab",
-  "paobank",
   "antbank",
-  "airstar",
-  "elebank"
+  "welab",
+  "elebank",
+  "cncbi",
+  "dahsing",
+  "dbs"
 ]);
 
 function renderBankCard(bank) {

@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=5.0";
-import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=5.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=5.0";
-import { renderRealLogo } from "../components/ui.js?v=5.0";
+import { Icons } from "../components/icons.js?v=6.0";
+import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=6.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=6.0";
+import { renderRealLogo } from "../components/ui.js?v=6.0";
 
 export function renderBrokerCardsHtml(brokerCategory, brokerSearch) {
   const keyword = (brokerSearch || "").trim().toLowerCase();
@@ -28,11 +28,11 @@ export function renderBrokersView(state) {
     <main class="page-container">
       <section class="lg-surface" style="padding:18px 16px;">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;">
-          <span style="font-size:12px;color:var(--text-muted);">香港证监会 SFC 持牌券商严选</span>
+          <span style="font-size:12px;color:var(--text-muted);">官网明确规定「中国内地居民可开」持牌严选</span>
           <span style="font-size:12px;color:var(--za-green-dark);font-weight:700;">最高 HK$50万 ICF赔偿保障</span>
         </div>
         <div style="font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:10px;">
-          12 大主流港美券商
+          11 大主流港美券商
         </div>
 
         <div class="za-quick-actions" style="padding-top:4px;">
@@ -46,14 +46,30 @@ export function renderBrokersView(state) {
           </button>
           <button class="za-action-item" data-nav="#/broker/usmart">
             <div class="za-action-circle">${Icons.gift}</div>
-            <span>盈立专属礼</span>
+            <span>盈立返350</span>
           </button>
-          <button class="za-action-item" data-nav="#/broker/ibkr">
-            <div class="za-action-circle">${Icons.shield}</div>
-            <span>无需存量</span>
+          <button class="za-action-item" data-nav="#/broker/fosun">
+            <div class="za-action-circle">${Icons.gift}</div>
+            <span>复星返350</span>
           </button>
         </div>
       </section>
+
+      <!-- 小红书 / 抖音链接智能识别入口 -->
+      <div
+        class="lg-surface lg-interactive"
+        data-open-smart-ingest=""
+        style="padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(0,196,125,0.32);cursor:pointer;"
+      >
+        <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+          <span style="color:var(--za-green-dark);display:flex;">${Icons.sparkles}</span>
+          <div style="min-width:0;">
+            <strong style="font-size:12.5px;display:block;">粘贴小红书笔记 / 抖音链接 · 智能识别券商最新动态</strong>
+            <span style="font-size:11px;color:var(--text-muted);">自动识别存量规则、线下开户变动、平台费与迎新福利</span>
+          </div>
+        </div>
+        <span class="tag-badge badge-emerald" style="flex-shrink:0;">立即识别 →</span>
+      </div>
 
       <div class="search-glass">
         ${Icons.search}
@@ -104,6 +120,18 @@ function renderBrokerCard(br) {
         </span>
       </div>
 
+      ${
+        br.openModeBadge
+          ? `
+        <div style="margin:-2px 0 2px;">
+          <span class="tag-badge badge-rose" style="font-size:11px;padding:3px 9px;white-space:normal;max-width:100%;line-height:1.4;">
+            ${br.openModeBadge}
+          </span>
+        </div>
+      `
+          : ""
+      }
+
       <p style="margin:0;font-size:12.5px;color:var(--text-secondary);line-height:1.52;">
         ${br.summary}
       </p>
@@ -122,7 +150,7 @@ function renderBrokerCard(br) {
       <div class="card-footer-bar">
         ${
           promo
-            ? `<span class="promo-hint">${Icons.gift} ${promo.shortPromoHint}（必须走专属链接）</span>`
+            ? `<span class="promo-hint">${Icons.gift} ${promo.shortPromoHint}</span>`
             : `<span style="font-size:11.5px;color:var(--text-muted);">内嵌单笔费率计算器 & 开户材料</span>`
         }
         <span class="detail-arrow">试算费率 ${Icons.chevronRight}</span>

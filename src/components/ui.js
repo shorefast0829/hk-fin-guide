@@ -1,6 +1,6 @@
-import { Icons } from "./icons.js?v=5.0";
-import { SITE_OWNER } from "../data/promos.config.js?v=5.0";
-import { syncDockGlider } from "./liquidMorph.js?v=5.0";
+import { Icons } from "./icons.js?v=6.0";
+import { SITE_OWNER } from "../data/promos.config.js?v=6.0";
+import { syncDockGlider } from "./liquidMorph.js?v=6.0";
 
 export const DOCK_TABS = [
   { id: "banks", hash: "#/banks", label: "港澳银行", title: "港澳银行", icon: Icons.bank },
@@ -63,28 +63,43 @@ export function openContactModal(platformLabel = "") {
   if (!root) return;
 
   const subHint = platformLabel
-    ? `你正在查看【${platformLabel}】开户福利与返利登记说明`
-    : "目前首批精选开通众安银行、盈立证券与平安数字银行专属福利通道";
+    ? `你正在咨询【${platformLabel}】专属开户返利（操作前请务必先联系站长确认！）`
+    : "当前已开通众安(560港币)、平安(277港币)、澳门蚂蚁(400港币)、盈立(350港币)、复星(350港币)专属返利";
 
   root.innerHTML = `
     <div class="modal-overlay" id="contact-modal-overlay">
       <div class="lg-surface modal-sheet">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-          <span class="tag-badge badge-emerald">${Icons.sparkles} 专属返利登记通道</span>
+          <span class="tag-badge badge-emerald">${Icons.sparkles} 站长交流与闲鱼担保结算</span>
           <button class="icon-pill" id="close-contact-modal" aria-label="关闭" style="width:30px;height:30px;font-size:14px;">✕</button>
         </div>
-        <h3 style="margin:0 0 6px;font-size:18px;">联系站长 · 登记核对</h3>
-        <p style="margin:0 0 14px;font-size:12.5px;color:var(--text-secondary);line-height:1.55;">
-          ${subHint}。${SITE_OWNER.telegramOrNote}。
+        <h3 style="margin:0 0 6px;font-size:18px;">先联系站长 · 闲鱼安全结算</h3>
+        <p style="margin:0 0 10px;font-size:12.5px;color:var(--text-secondary);line-height:1.55;">
+          ${subHint}
         </p>
 
-        <div class="invite-code-bar" style="margin-bottom:14px;">
+        <div style="padding:10px 12px;border-radius:13px;border:1px solid rgba(244,63,94,0.35);background:rgba(244,63,94,0.08);font-size:12px;line-height:1.55;color:var(--text-primary);margin-bottom:12px;">
+          ⚠️ <strong>重要必读：</strong>所有返利活动请<strong>先联系站长再进行操作</strong>！微信只用来交流，<strong>不涉及金钱交易</strong>；交易全程在<strong>闲鱼平台</strong>上进行。<br/>
+          📌 <strong>${SITE_OWNER.rebateDisclaimer}。</strong>
+        </div>
+
+        <div class="invite-code-bar" style="margin-bottom:10px;">
           <div class="code-meta">
-            <span>站长联系微信（可在 promos.config.js 中替换）</span>
+            <span>💬 站长微信（仅作开户交流核对 · 不涉及金钱交易）</span>
             <code>${SITE_OWNER.wechatId}</code>
           </div>
           <button class="lg-btn lg-btn-primary" id="copy-wechat-btn">
-            ${Icons.copy} 复制
+            ${Icons.copy} 复制微信
+          </button>
+        </div>
+
+        <div class="invite-code-bar" style="margin-bottom:14px;">
+          <div class="code-meta">
+            <span>🛡️ 站长闲鱼用户名（返利交易全程在闲鱼平台上进行）</span>
+            <code>${SITE_OWNER.xianyuId}</code>
+          </div>
+          <button class="lg-btn" id="copy-xianyu-btn">
+            ${Icons.copy} 复制闲鱼号
           </button>
         </div>
 
@@ -103,7 +118,7 @@ export function openContactModal(platformLabel = "") {
         </div>
 
         <button class="lg-btn lg-btn-primary" id="dismiss-modal-btn" style="width:100%;justify-content:center;padding:11px;">
-          我知道了
+          我已了解（先联系站长再操作）
         </button>
       </div>
     </div>
@@ -115,7 +130,10 @@ export function openContactModal(platformLabel = "") {
     if (e.target.id === "contact-modal-overlay") root.innerHTML = "";
   });
   document.getElementById("copy-wechat-btn")?.addEventListener("click", () => {
-    copyText(SITE_OWNER.wechatId, `站长联系方式【${SITE_OWNER.wechatId}】已复制！`);
+    copyText(SITE_OWNER.wechatId, `站长微信号【${SITE_OWNER.wechatId}】已复制（仅用于交流）！`);
+  });
+  document.getElementById("copy-xianyu-btn")?.addEventListener("click", () => {
+    copyText(SITE_OWNER.xianyuId, `站长闲鱼用户名【${SITE_OWNER.xianyuId}】已复制！`);
   });
 }
 
@@ -133,7 +151,15 @@ export function renderHeader(theme, pageTitle = "港澳银行") {
           </div>
         </div>
         <div class="header-actions">
-          <button class="icon-pill" id="header-contact-btn" title="联系站长" aria-label="联系站长">
+          <button
+            class="lg-btn"
+            data-open-smart-ingest=""
+            title="输入小红书笔记或抖音视频链接，智能识别银行/证券信息并改进网站"
+            style="padding:5px 10px;font-size:11.5px;border-radius:999px;background:var(--za-green-soft);color:var(--za-green-dark);font-weight:700;border:1px solid rgba(0,196,125,0.28);"
+          >
+            ${Icons.sparkles} 链接识别
+          </button>
+          <button class="icon-pill" id="header-contact-btn" title="联系站长 (微信/闲鱼)" aria-label="联系站长">
             ${Icons.message}
           </button>
           <button class="icon-pill" id="theme-toggle-btn" title="切换云白薄荷/暗夜薄荷主题" aria-label="切换主题">
@@ -188,78 +214,94 @@ export function renderDetailPromoBanner(promo) {
     return `
       <div class="lg-surface section-card" style="text-align:center;">
         <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-secondary);">
-          该平台目前暂未开通本站额外返利（按上方准备材料直申即可）。查看当前精选开通的 3 大优惠福利通道：
+          该平台目前暂未设额外返利（按上方攻略直申即可）。查看已开通的 5 大高额个人返利通道（众安560 / 澳门蚂蚁400 / 盈立350 / 复星350 / 平安277）：
         </p>
         <button class="lg-btn lg-btn-primary" style="width:100%;padding:12px;" data-nav="#/promos">
-          ${Icons.gift} 查看众安 / 盈立 / 平安专属福利
+          ${Icons.gift} 查看 5 大专属返利与闲鱼结算说明
         </button>
       </div>
     `;
   }
 
+  const isLinkAndCode = promo.inviteMode === "link_and_code";
   const isLinkOnly = promo.inviteMode === "link_only";
 
   return `
     <section class="lg-surface detail-promo-sticky">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
         <span class="tag-badge badge-emerald">${promo.badge}</span>
         <span style="font-size:11.5px;font-weight:700;color:var(--za-green-dark);">
-          ${isLinkOnly ? "必须走专属链接" : "仅凭邀请码绑定"}
+          ${isLinkAndCode ? "①先走邀请链接 + ②再填邀请码" : isLinkOnly ? "专属链接注册" : "填写专属邀请码"}
         </span>
       </div>
-      <h3 style="margin:0 0 8px;font-size:16px;">🎁 本站已开通专属开户福利</h3>
+      <h3 style="margin:0 0 8px;font-size:16px;">🎁 本站专属返利：${promo.ownerRebate}</h3>
+
+      <div style="padding:9px 11px;border-radius:12px;border:1px solid rgba(244,63,94,0.32);background:rgba(244,63,94,0.07);font-size:11.5px;line-height:1.5;margin-bottom:10px;">
+        ⚠️ <strong>所有返利活动请先联系站长（微信：<code>${SITE_OWNER.wechatId}</code>）再进行操作！</strong><br/>
+        🛡️ 微信只用来交流不涉及金钱交易，交易全程在<strong>闲鱼平台（用户名：<code>${SITE_OWNER.xianyuId}</code>）</strong>上进行。<br/>
+        📌 <strong>${promo.rebateNote || SITE_OWNER.rebateDisclaimer}。</strong>
+      </div>
 
       <div class="reward-formula" style="margin-bottom:12px;">
         <div class="reward-box">
-          <span>官方迎新礼遇</span>
-          <strong style="color:var(--za-green-dark);font-size:12px;">${promo.officialReward}</strong>
+          <span>官方系统迎新</span>
+          <strong style="color:var(--za-green-dark);font-size:11.5px;">${promo.officialReward}</strong>
         </div>
         <div class="reward-plus">+</div>
         <div class="reward-box">
-          <span>本站额外返利</span>
-          <strong style="color:var(--accent-amber);font-size:12.5px;">${promo.ownerRebate}</strong>
+          <span>个人返利 (闲鱼结算)</span>
+          <strong style="color:var(--accent-amber);font-size:13px;">${promo.ownerRebate}</strong>
         </div>
       </div>
 
       ${
-        isLinkOnly
+        isLinkAndCode
           ? `
-        <div class="invite-code-bar" style="margin-bottom:10px;">
+        <div class="invite-code-bar" style="margin-bottom:8px;">
           <div class="code-meta">
-            <span>⚠️ 盈立证券必须点击专属邀请链接注册（无单独邀请码输入框）</span>
-            <code style="font-size:13px;">${promo.inviteLink}</code>
+            <span>第一步：先使用专属邀请链接打开完成注册</span>
+            <code style="font-size:12px;word-break:break-all;">${promo.inviteLink}</code>
           </div>
           <button class="lg-btn" data-copy-code="${promo.inviteLink}" data-platform="${promo.platformName}专属链接">
             ${Icons.copy} 复制链接
           </button>
         </div>
-        <p style="margin:0 0 12px;font-size:11.5px;color:var(--text-secondary);line-height:1.5;">
-          💡 ${promo.tips}
-        </p>
-        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px;">
-          <a class="lg-btn lg-btn-primary" style="padding:11px;" href="${promo.inviteLink}" target="_blank" rel="noopener noreferrer">
-            直达专属链接开户 ${Icons.externalLink}
-          </a>
-          <button class="lg-btn" data-contact-platform="${promo.platformName}">
-            ${Icons.message} 咨询/登记
-          </button>
-        </div>
-      `
-          : `
         <div class="invite-code-bar" style="margin-bottom:10px;">
           <div class="code-meta">
-            <span>专属邀请码（下载官方 App 开户时填入绑定）</span>
+            <span>第二步：注册/开户时再填入专属邀请码</span>
             <code>${promo.inviteCode}</code>
           </div>
-          <button class="lg-btn lg-btn-primary" data-copy-code="${promo.inviteCode}" data-platform="${promo.platformName}">
+          <button class="lg-btn lg-btn-primary" data-copy-code="${promo.inviteCode}" data-platform="${promo.platformName}邀请码">
             ${Icons.copy} 复制邀请码
           </button>
         </div>
         <p style="margin:0 0 12px;font-size:11.5px;color:var(--text-secondary);line-height:1.5;">
           💡 ${promo.tips}
         </p>
-        <button class="lg-btn lg-btn-primary" style="width:100%;padding:11px;" data-contact-platform="${promo.platformName}">
-          ${Icons.message} 联系站长咨询 / 登记返利
+        <div style="display:grid;grid-template-columns:1.1fr 1.25fr;gap:8px;">
+          <button class="lg-btn" data-contact-platform="${promo.platformName}">
+            ${Icons.message} 先联站长登记
+          </button>
+          <a class="lg-btn lg-btn-primary" style="padding:11px;justify-content:center;" href="${promo.inviteLink}" target="_blank" rel="noopener noreferrer">
+            打开专属邀请链接 ${Icons.externalLink}
+          </a>
+        </div>
+      `
+          : `
+        <div class="invite-code-bar" style="margin-bottom:10px;">
+          <div class="code-meta">
+            <span>专属邀请码（先联系站长确认，开户时填入绑定）</span>
+            <code>${promo.inviteCode}</code>
+          </div>
+          <button class="lg-btn lg-btn-primary" data-copy-code="${promo.inviteCode}" data-platform="${promo.platformName}邀请码">
+            ${Icons.copy} 复制邀请码
+          </button>
+        </div>
+        <p style="margin:0 0 12px;font-size:11.5px;color:var(--text-secondary);line-height:1.5;">
+          💡 ${promo.tips}
+        </p>
+        <button class="lg-btn lg-btn-primary" style="width:100%;padding:11px;justify-content:center;" data-contact-platform="${promo.platformName}">
+          ${Icons.message} 先联系站长微信 / 闲鱼 shorefast 登记
         </button>
       `
       }

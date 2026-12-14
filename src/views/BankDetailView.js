@@ -1,10 +1,11 @@
-import { Icons } from "../components/icons.js?v=5.0";
-import { getBankById } from "../data/banks.data.js?v=5.0";
-import { BROKERS_DATA } from "../data/brokers.data.js?v=5.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=5.0";
-import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=5.0";
-import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=5.0";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=5.0";
+import { Icons } from "../components/icons.js?v=6.0";
+import { getBankById } from "../data/banks.data.js?v=6.0";
+import { BROKERS_DATA } from "../data/brokers.data.js?v=6.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=6.0";
+import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=6.0";
+import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=6.0";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=6.0";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=6.0";
 
 export function renderBankFeeResultBox(bankId, balanceHkd, spendHkd) {
   const res = calculateBankEmbeddedCost(bankId, balanceHkd, spendHkd);
@@ -216,8 +217,8 @@ export function renderBankDetailView(bankId, state) {
         <button class="lg-btn" data-nav="#/banks">
           ${Icons.arrowLeft} 港澳银行列表
         </button>
-        <button class="lg-btn" data-share-title="${bank.name}优缺点与线上线下开户全攻略">
-          ${Icons.share} 分享攻略
+        <button class="lg-btn" data-open-smart-ingest="bank:${bank.id}">
+          ${Icons.sparkles} 导入小红书/抖音链接补充
         </button>
       </div>
 
@@ -294,6 +295,8 @@ export function renderBankDetailView(bankId, state) {
       `
           : ""
       }
+
+      ${renderIngestedUpdatesSection("bank", bank.id)}
 
       <!-- ====================================================================
            第二核心模块：【开户申请】

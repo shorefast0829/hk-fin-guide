@@ -1,9 +1,10 @@
-import { Icons } from "../components/icons.js?v=5.0";
-import { getBrokerById } from "../data/brokers.data.js?v=5.0";
-import { getBankById } from "../data/banks.data.js?v=5.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=5.0";
-import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=5.0";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=5.0";
+import { Icons } from "../components/icons.js?v=6.0";
+import { getBrokerById } from "../data/brokers.data.js?v=6.0";
+import { getBankById } from "../data/banks.data.js?v=6.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=6.0";
+import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=6.0";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=6.0";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=6.0";
 
 export function renderBrokerFeeResultBox(broker, market, hkAmt, usShares, usPrice) {
   const res = calculateBrokerEmbeddedFee(broker, market, hkAmt, usShares, usPrice);
@@ -89,8 +90,8 @@ export function renderBrokerDetailView(brokerId, state) {
         <button class="lg-btn" data-nav="#/brokers">
           ${Icons.arrowLeft} 香港券商列表
         </button>
-        <button class="lg-btn" data-share-title="${br.name}佣金平台费计算与开户材料清单">
-          ${Icons.share} 分享本页
+        <button class="lg-btn" data-open-smart-ingest="broker:${br.id}">
+          ${Icons.sparkles} 导入小红书/抖音链接补充
         </button>
       </div>
 
@@ -106,6 +107,11 @@ export function renderBrokerDetailView(brokerId, state) {
             </div>
           </div>
         </div>
+        ${
+          br.openModeBadge
+            ? `<div style="margin-bottom:8px;"><span class="tag-badge badge-rose" style="font-size:11.5px;padding:4px 10px;white-space:normal;line-height:1.4;">${br.openModeBadge}</span></div>`
+            : ""
+        }
         <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.58;">
           ${br.summary}
         </p>
@@ -143,6 +149,8 @@ export function renderBrokerDetailView(brokerId, state) {
             .join("")}
         </ul>
       </section>
+
+      ${renderIngestedUpdatesSection("broker", br.id)}
 
       <!-- 专属开户准备材料清单 -->
       <section class="lg-surface section-card">

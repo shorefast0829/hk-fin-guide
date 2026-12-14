@@ -1,8 +1,8 @@
-import { Icons } from "./components/icons.js?v=5.0";
-import { PROMO_LIST } from "./data/promos.config.js?v=5.0";
-import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=5.0";
-import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=5.0";
-import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=5.0";
+import { Icons } from "./components/icons.js?v=6.0";
+import { PROMO_LIST } from "./data/promos.config.js?v=6.0";
+import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=6.0";
+import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=6.0";
+import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=6.0";
 import {
   DOCK_TABS,
   renderHeader,
@@ -12,19 +12,24 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=5.0";
+} from "./components/ui.js?v=6.0";
 import {
   syncFilterLiquidGlider,
   syncSegmentedGlider,
   syncDockGlider,
   applyDirectionalSlide
-} from "./components/liquidMorph.js?v=5.0";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=5.0";
-import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=5.0";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=5.0";
-import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=5.0";
-import { renderPromosView, renderPromoCoupon } from "./views/PromosView.js?v=5.0";
-import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=5.0";
+} from "./components/liquidMorph.js?v=6.0";
+import {
+  initSmartIngestStore,
+  openSmartIngestModal,
+  deleteIngestionById
+} from "./components/smartIngest.js?v=6.0";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=6.0";
+import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=6.0";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=6.0";
+import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=6.0";
+import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=6.0";
+import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=6.0";
 
 const state = {
   theme: localStorage.getItem("hk_fin_theme_za") || "light",
@@ -350,6 +355,22 @@ document.addEventListener("click", (e) => {
     openContactModal("");
     return;
   }
+
+  const openIngestBtn = e.target.closest("[data-open-smart-ingest]");
+  if (openIngestBtn) {
+    e.stopPropagation();
+    const preset = openIngestBtn.getAttribute("data-open-smart-ingest") || "";
+    openSmartIngestModal(preset, () => renderRouteView());
+    return;
+  }
+
+  const delIngestBtn = e.target.closest("[data-delete-ingestion]");
+  if (delIngestBtn) {
+    e.stopPropagation();
+    const ingId = delIngestBtn.getAttribute("data-delete-ingestion");
+    deleteIngestionById(ingId, () => renderRouteView());
+    return;
+  }
   const contactBtn = e.target.closest("[data-contact-platform]");
   if (contactBtn) {
     e.stopPropagation();
@@ -494,7 +515,7 @@ document.addEventListener("click", (e) => {
   // 7. 优惠页分类筛选：胶囊平滑滑移 + 列表左右滑入
   const promoFilterBtn = e.target.closest("[data-promo-filter]");
   if (promoFilterBtn) {
-    const order = ["all", "zabank", "usmart", "paobank"];
+    const order = PROMO_FILTERS.map((f) => f.id);
     const nextFilter = promoFilterBtn.getAttribute("data-promo-filter");
     if (state.promoFilter !== nextFilter) {
       const prevIdx = order.indexOf(state.promoFilter);
@@ -638,3 +659,7 @@ renderDesktopToolbar();
 renderRouteView();
 playShorefastSplash();
 fetchLiveHkdCnyRate(false);
+initSmartIngestStore(() => {
+  const r = parseRoute();
+  if (r.view === "bankDetail" || r.view === "brokerDetail") renderRouteView();
+});

@@ -14,4 +14,4 @@ echo   - Tailscale手机: http://100.105.103.94:8799
 echo   - 公网HTTPS直达: https://shorefast0829.github.io/hk-fin-guide/
 echo ====================================================================
 start "" "http://localhost:8799"
-python -m http.server 8799 --bind 0.0.0.0
+python server.py 8799

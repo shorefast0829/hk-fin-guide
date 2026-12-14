@@ -4,7 +4,7 @@
  */
 
 export const BROKER_CATEGORIES = [
-  { id: "all", label: "全部券商 (12)" },
+  { id: "all", label: "全部券商 (11)" },
   { id: "zero_comm", label: "港美终生免佣" },
   { id: "top_tech", label: "互联网顶流" },
   { id: "low_platform", label: "低平台费/包月" },
@@ -28,7 +28,7 @@ export const BROKERS_DATA = [
     usCommShort: "US$0 (免佣方案)",
     usPlatformShort: "低至 US$0.99~1 / 笔",
     minDepositShort: "HK$10,000 享迎新",
-    summary: "新锐智能投顾持牌券商，周大福企业战略投资背书！港股平台费低至12港元，美股定投与中小资金省钱利器。",
+    summary: "新锐智能投顾持牌券商，周大福企业战略投资背书，官网明确支持内地居民身份证合规开户！港股平台费低至12港元，先联系站长走专属链接+填码 vfize 享个人返利350港币（闲鱼结算）。",
     // 用于费率计算器实时对比的参数
     calcModel: {
       hkCommRate: 0,
@@ -91,7 +91,7 @@ export const BROKERS_DATA = [
     usCommShort: "终生 US$0 (含期权0佣)",
     usPlatformShort: "US$0.005/股 (最低$1)",
     minDepositShort: "HK$10,000 激活终生0佣",
-    summary: "港股上市公司复星国际（00656.HK）全资持牌券商！新客达标享港美股终生0佣金，买美债更是0佣+0平台费+0托管费！",
+    summary: "港股上市公司复星国际（00656.HK）全资持牌券商，官网及赴港现场均支持内地居民身份证开户！新客达标享港美股终生0佣、美债三费全免，先联系站长走专属链接+填码 QWGRDJ 享个人返利350港币（闲鱼结算）。",
     calcModel: {
       hkCommRate: 0,
       hkCommMin: 0,
@@ -260,16 +260,17 @@ export const BROKERS_DATA = [
     shortName: "老虎证券",
     logoText: "老虎",
     logoGradient: "linear-gradient(135deg, #eab308, #ca8a04)",
-    licenseBadge: "纳斯达克上市(TIGR) · 小米投资",
-    badgeStyle: "badge-amber",
+    licenseBadge: "⚠️ 内地居民必须线下开户 · 纳斯达克(TIGR)",
+    badgeStyle: "badge-rose",
+    openModeBadge: "🏦 硬性规定：中国内地居民必须赴港线下办理开户",
     categories: ["top_tech", "crypto_global"],
-    recommendScore: "9.6 / 10",
+    recommendScore: "9.5 / 10",
     hkCommShort: "活动期 HK$0 免佣",
     hkPlatformShort: "HK$15 / 笔",
     usCommShort: "$0.0049/股 (最低$0.99)",
     usPlatformShort: "$0.005/股 (最低$1.00)",
-    minDepositShort: "HK$10,000 领迎新奖",
-    summary: "美股与美股期权老牌华人互联网券商龙头（纳斯达克代码 TIGR），支持1美元起买美股碎股，期权策略工具极专业。",
+    minDepositShort: "赴港线下开户 + 港卡入金",
+    summary: "美股与期权老牌互联网龙头（NASDAQ: TIGR），支持1美元买美股碎股。⚠️特别注意：内地居民目前已不支持境内纯线上直开，必须本人亲赴香港线下现场见证/门店渠道办理开户！",
     calcModel: {
       hkCommRate: 0,
       hkCommMin: 0,
@@ -301,8 +302,8 @@ export const BROKERS_DATA = [
       }
     ],
     openConditions: [
+      { key: "⚠️内地居民开户硬规", val: "已关闭境内纯线上远程直开！中国内地居民必须【本人亲赴香港线下现场见证/门店办理】（携带内地身份证、港澳通行证、过关入境凭证及同名香港银行卡）" },
       { key: "年龄要求", val: "现金账户 18岁+（保证金孖展账户部分要求 21岁+）" },
-      { key: "开户材料", val: "香港/海外身份，或内地身份证 + 合规境外存量账户证明 + 同名香港银行卡" },
       { key: "首次入金验证", val: "同名港卡单笔入金 ≥ HK$10,000 完成账户激活并触发新客奖励" }
     ],
     feeDetails: [
@@ -652,62 +653,6 @@ export const BROKERS_DATA = [
       { key: "港美股交易", val: "综合持牌券商费率，新客活动常享免佣或费率折扣" }
     ],
     eddaBanks: ["zabank", "hsbc", "bochk", "hangseng", "sc"]
-  },
-  {
-    id: "hafoo",
-    name: "哈富证券 (东方财富旗下)",
-    shortName: "哈富证券",
-    logoText: "哈富",
-    logoGradient: "linear-gradient(135deg, #f43f5e, #fb923c)",
-    licenseBadge: "东方财富全资 · SFC 1/4/9号牌",
-    badgeStyle: "badge-rose",
-    categories: ["chinese_bg", "low_platform", "top_tech"],
-    recommendScore: "9.3 / 10",
-    hkCommShort: "活动0佣 或 0.025%超低佣",
-    hkPlatformShort: "HK$15 / 笔",
-    usCommShort: "$0.0049/股 (最低$0.99)",
-    usPlatformShort: "$0.005/股 (最低$1.00)",
-    minDepositShort: "HK$10,000 享开户礼",
-    summary: "A股3000亿互联网券商巨头「东方财富（天天基金/东财股吧母公司）」全资香港证券平台，看盘界面最懂国内股民，费率极亲民。",
-    calcModel: {
-      hkCommRate: 0.00025,
-      hkCommMin: 0,
-      hkPlatformFixed: 15,
-      usCommPerShare: 0.0049,
-      usCommMin: 0.99,
-      usPlatformPerShare: 0.005,
-      usPlatformMin: 1,
-      note: "港股活动免佣或万2.5无最低佣金门槛+HK$15平台费"
-    },
-    kpis: [
-      { label: "母公司实力", value: "东方财富 (300059.SZ) 全资" },
-      { label: "香港证监会牌照", value: "中央编号 BV583 (原东财国际)" },
-      { label: "港股基础佣金", value: "万分之2.5 (或新客免佣活动)" },
-      { label: "看盘基因", value: "东财Choice级数据与股吧生态" }
-    ],
-    advantages: [
-      {
-        title: "东方财富亲儿子：A股老股民零学习成本秒上手",
-        desc: "K线指标、F10财务深度透视、资金流向与东财一脉相承，从A股转战港美股无比顺手。"
-      },
-      {
-        title: "费率诚意十足，无隐形高额最低佣金",
-        desc: "即使过了免佣活动期，港股标准佣金也低至 0.025%（万2.5），远低于行业传统万3~千1。"
-      },
-      {
-        title: "上市公司全资子公司，资金实力与技术研发顶尖",
-        desc: "支持全主流港卡 eDDA 5分钟免费秒入金，港股打新经常推出免费现金认购活动。"
-      }
-    ],
-    openConditions: [
-      { key: "开户条件", val: "18岁+，香港/海外身份，或内地身份证 + 2024年2月前境外券商存量投资者证明" },
-      { key: "入金方式", val: "本人同名香港银行账户通过 eDDA 或 FPS 入金" }
-    ],
-    feeDetails: [
-      { key: "港股佣金 & 平台费", val: "活动免佣 HK$0（日常标准仅 0.025%）+ 固定平台费 HK$15/笔" },
-      { key: "美股佣金 & 平台费", val: "佣金 US$0.0049/股（最低 US$0.99）+ 平台费 US$0.005/股（最低 US$1.00）" }
-    ],
-    eddaBanks: ["hsbc", "bochk", "hangseng", "sc", "ccba", "icbca", "cmbwl", "cncbi", "zabank"]
   }
 ];
 
