@@ -1,4 +1,4 @@
-import { Icons } from "../components/icons.js?v=4.0";
+import { Icons } from "../components/icons.js?v=5.0";
 
 /**
  * 中国内地六大首批试点银行「跨境支付通」实时点差系数、办理要求与限额矩阵

@@ -1,70 +1,75 @@
 /**
- * 15 家最热门香港银行（港卡）深度结构化数据库
- * 涵盖：传统发钞大行、中资跨境主力行、永久0管理费持牌数字银行
+ * 17 家热门港澳银行深度结构化数据库（2026-12 最新实操版）
+ * 严格分为两大核心分类：「实体银行 (9家)」与「数字银行 (8家)」
+ * 明确标注开户与激活路径：
+ * - dual: 线上直开 / 线下网点双独立通道
+ * - online_to_offline: 线上申请/预审 + 线下网点当面核实激活（两步必走）
+ * - offline_now / offline_only: 现行仅线下分行预约面谈办理
+ * - pure_online: 数字银行纯线上在港开户（无线下网点）
+ * - online_hk_activate: 数字银行线上填表提交 + 90天内赴港境内 App 激活（无线下网点）
  */
 
 export const BANK_CATEGORIES = [
-  { id: "all", label: "全部港卡 (15)" },
-  { id: "zero_fee", label: "0管理费首选" },
-  { id: "digital", label: "数字银行 (免排队)" },
-  { id: "traditional", label: "传统外资/发钞行" },
-  { id: "chinese", label: "中资行 (跨境免汇费)" },
-  { id: "debit_card", label: "带万事达/Visa卡" }
+  { id: "all", label: "全部银行 (17)" },
+  { id: "physical", label: "实体银行 (9)" },
+  { id: "digital", label: "数字银行 (8)" }
 ];
 
 export const BANKS_DATA = [
+  // ==================== 实体银行 (9家) ====================
   {
     id: "hsbc",
     name: "汇丰香港 (HSBC)",
     shortName: "汇丰香港",
     logoText: "HSBC",
     logoGradient: "linear-gradient(135deg, #dc2626, #991b1b)",
-    typeBadge: "发钞大行 · 港卡之王",
+    typeBadge: "实体发钞行 · 港卡之王",
     badgeStyle: "badge-rose",
-    categories: ["traditional", "debit_card"],
-    friendlyScore: "⭐⭐⭐⭐⭐ 主力必开",
-    accountTier: "HSBC One / 卓越理财 (Premier)",
-    managementFeeShort: "达1万港币免月费",
-    minBalanceShort: "HK$10,000 (新户)",
-    debitCardShort: "红狮子银联 + 蓝狮子万事达",
-    speedShort: "网点当场 / 线上5-7天",
-    summary: "香港地位最高的第一发钞行，券商 eDDA 秒入金全覆盖，蓝狮子万事达扣账卡内地消费免货转且有回赠。",
+    categories: ["physical"],
+    openMode: "dual",
+    openModeBadge: "在港线上直开 / 内地先交90天App激活 / 自助机出卡",
+    openModeStyle: "badge-emerald",
+    friendlyScore: "⭐⭐⭐⭐⭐ 三路径全能主力",
+    accountTier: "汇丰 One (1万免月费) / 卓越理财 Premier (100万/50万窗口期)",
+    managementFeeShort: "满1万免 (否则HK$100/月)",
+    minBalanceShort: "2026新户3月均 ≥HK$10,000",
+    debitCardShort: "蓝狮子万事达(默认) + 红狮子银联ATM卡",
+    speedShort: "在港15分钟 / 内地提交90天激活",
+    summary: "官方支持三条路：①在港手机19步直开；②内地先提交拿参考编号、90天内赴港App免网点激活；③铜锣湾/旺角/启德自助机当场领卡！蓝狮子内地汇丰ATM取现免费；50万窗口期可升Premier拿美国户与Pulse卡。",
     kpis: [
-      { label: "账户管理费", value: "达1万免 (否则HK$100/月)" },
-      { label: "最低存款激活", value: "现场通常存HK$1,000+" },
-      { label: "实体卡配置", value: "银联提款卡+万事达扣账卡" },
-      { label: "综合推荐度", value: "9.9 / 10 (全能主力户)" }
+      { label: "One管理费(2026起)", value: "满1万免 (否则HK$100/月)" },
+      { label: "Premier卓越门槛", value: "标准100万 (50万窗口期可升)" },
+      { label: "双实体卡配置", value: "蓝狮子万事达+红狮子ATM卡" },
+      { label: "开户激活方式", value: "在港直开/90天App激活/自助机" }
     ],
     advantages: [
       {
-        title: "蓝狮子万事达扣账卡（Mastercard Debit）神卡",
-        desc: "开立 HSBC One 成功后即可在 App 内免费加办蓝狮子12币种万事达扣账卡，免费平邮/挂号寄内地，免年费、免外币转换费，全球消费享 0.4% 无上限现金回赠，支持绑定微信/支付宝。"
+        title: "官方三大灵活开户路径（含内地提交+90天赴港免网点激活）",
+        desc: "既可人在香港19步手机直开，也可在内地先交申请保存短信参考编号、90天内抵港在App点「使用参考编号激活账户」上传当日出入境PDF直接激活；还可去铜锣湾(2026新增)/旺角/启德自助开户机当场领实体卡。"
       },
       {
-        title: "全港券商 eDDA 极速免费入金 100% 兼容",
-        desc: "富途、长桥、盈立、复星、老虎、华盛、IBKR 等所有香港持牌券商均支持汇丰 eDDA 授权，券商 App 内一点即可 5 分钟免费秒到账。"
+        title: "蓝狮子万事达扣账卡：绑微信支付宝 + 内地汇丰ATM取现免费",
+        desc: "默认主卡配发蓝狮子万事达扣账卡（EMS寄内地），可绑微信、支付宝、Apple Pay拍卡消费，且在内地汇丰ATM取人民币免手续费；全港券商100%支持汇丰eDDA秒入金。"
       },
       {
-        title: "12 种主流外币一户统管 + 全球同名秒转",
-        desc: "内置港币、美元、人民币、英镑、日元、欧元等12种货币子账户，外汇兑换流动性极强。"
+        title: "卓越理财 Premier 进阶：一地卓越开美国汇丰 + Pulse卡4.4%回赠",
+        desc: "标准TRB 100万港币（2026窗口期One客户50万即可App升级并享首6个月免HK$380月费），可远程开美国汇丰同名秒转0费，并申办永久免年费Premier卡及内地扫码高达4.4%回赠的Pulse银联双币钻石卡。"
       }
     ],
     applyConditions: [
-      { key: "年龄与身份", val: "年满 18 周岁，持有效中国内地身份证或香港/海外证件" },
-      { key: "通关证件", val: "港澳通行证（或护照）+ 剩余有效期 ≥3 个月 + 有效签注" },
-      { key: "入境凭证", val: "香港海关入境小白条（机打入境标签）或移民局出入境记录" },
-      { key: "住址证明", val: "近3个月信用卡纸质/PDF账单、水电燃气单（需含姓名与内地详细住宅地址）" },
-      { key: "辅助材料建议", val: "建议备好手机银行资产/股票持仓截图（应对网点经理询问理财投资开户用途）" }
+      { key: "官方3项硬要求", val: "①有效往来港澳通行证；②申请日（或激活日）当天最新下载的移民局出入境记录PDF（严禁截图或旧日期）；③开启手机GPS定位与「精确位置」" },
+      { key: "实用装备要求", val: "带正常NFC功能的手机（通行证横放背面上半部脱壳读10秒）+ 运营商官方App购买的香港漫游包（勿买第三方流量卡以免收不到银行短信）" }
     ],
     openMethods: [
-      { key: "推荐方式：赴港网点预约", val: "提前通过「汇丰香港」微信公众号预约分行时段，带齐证件当场下户拿红狮子银联提款卡" },
-      { key: "内地卓越理财见证", val: "内地汇丰存款达 50 万人民币可免赴港远程见证开立香港卓越理财户" }
+      { key: "路径A：身处香港手机19步直开", val: "HSBC HK App选身处香港特别行政区 → 选汇丰One → NFC读通行证+上传当天出入境PDF → 15分钟当场开通" },
+      { key: "路径B：内地先提交 → 90天内赴港App激活", val: "所在地选中国完成第1-9步保存短信参考编号 → 90天内抵港点「使用参考编号激活账户」上传激活当天出入境PDF完成第10-20步（无需去分行）" },
+      { key: "路径C：自助开户机 / 分行 / Premier升级", val: "铜锣湾(2026新增)、旺角、启德自助开户机审核通过当场领实体卡；One客户满50万可在App或致电(852)2233 3377升级卓越理财" }
     ],
     cardAndFeeRules: [
-      { key: "最新管理费政策", val: "2026年1月1日起新开非香港居民 HSBC One 户，若过去3个月平均全面理财总值低于 HK$10,000，收 HK$100/月（存满1万港币或买货币基金即完全豁免；2025年及以前老户继续无门槛免月费）" },
-      { key: "实体卡年费", val: "红狮子银联提款卡 & 蓝狮子万事达扣账卡均永久 HK$0 免年费" },
-      { key: "内地 ATM 取现", val: "蓝狮子/红狮子可在内地 ATM 直接取人民币现钞（按汇率折算，注意单次手续费，更推荐绑微信支付宝直接刷卡免手续费）" },
-      { key: "FPS 转数快 / 本地转账", val: "香港本地跨行港币/人民币实时转账完全免费" }
+      { key: "2026汇丰One管理费", val: "2026年1月1日后新开的汇丰One，过去3个月平均综合理财总额（活期/定存/基金/股票均计入）满 HK$10,000 免月费，不足收 HK$100/月" },
+      { key: "Premier卓越理财月费", val: "过去3个月平均TRB ≥ HK$100万免费，不足收 HK$380/月（2026迎新享首6个月豁免；连续12个月不足可能终止Premier服务，可提前联系客服降级回One）" },
+      { key: "两大新户费用与限制坑", val: "①新户开好48小时内只能收款不能转出；②账户只有人民币却让券商按港币扣款会触发港币透支被收 HK$180 透支费！" },
+      { key: "红蓝双卡寄送", val: "填中文地址走中国邮政EMS（微信小程序“EMS中国邮政速递物流”查件，一周内两张分别寄达），均 HK$0 免年费" }
     ]
   },
   {
@@ -73,151 +78,51 @@ export const BANKS_DATA = [
     shortName: "中银香港",
     logoText: "中银",
     logoGradient: "linear-gradient(135deg, #b91c1c, #ef4444)",
-    typeBadge: "发钞大行 · 跨境免汇费",
+    typeBadge: "实体发钞行 · 跨境免汇费",
     badgeStyle: "badge-emerald",
-    categories: ["traditional", "chinese", "zero_fee", "debit_card"],
+    categories: ["physical"],
+    openMode: "dual",
+    openModeBadge: "在港线上App直开 / 线下分行面签双通道",
+    openModeStyle: "badge-emerald",
     friendlyScore: "⭐⭐⭐⭐⭐ 购汇中转第一卡",
     accountTier: "自在理财 / 智盈理财 / 中银理财",
     managementFeeShort: "HK$0 永久免管理费",
-    minBalanceShort: "无硬性最低结余",
-    debitCardShort: "银联双币卡 + 中银万事达卡",
-    speedShort: "网点当场拿卡 / App预约",
-    summary: "内地居民跨境汇款最省钱的主力港卡！与内地中国银行同名跨境汇款免手续费，基础账户0管理费。",
+    minBalanceShort: "HK$0 不用存钱激活",
+    debitCardShort: "银联双币提款卡 + 中银万事达卡",
+    speedShort: "线下当场拿卡 / 线上通过率30-40%",
+    summary: "香港三大发钞行之一！内地中行 ↔ 中银香港同名「中银快汇」免手续费，不收管理费、开户不用存钱；支持在港纯线上申请或线下分行预约当场拿卡补签名。",
     kpis: [
       { label: "账户管理费", value: "HK$0 免管理费" },
-      { label: "跨境汇款优势", value: "内地中行同名汇款免手续费" },
+      { label: "跨境汇款优势", value: "内地中行同名互转0手续费" },
       { label: "实体卡配置", value: "银联双币卡 + 万事达扣账卡" },
-      { label: "综合推荐度", value: "9.9 / 10 (与汇丰黄金搭档)" }
+      { label: "开户激活方式", value: "线上直开 或 线下当场拿卡" }
     ],
     advantages: [
       {
         title: "内地中行 ↔ 中银香港 同名跨境汇款省钱天花板",
-        desc: "在内地中国银行购汇港币后，通过手机银行跨境汇款至同名中银香港账户，常年享受豁免电报费与中转行手续费政策，资金无损到账。"
+        desc: "在内地中国银行购汇港币后通过「中银快汇」汇至同名中银香港账户，常年豁免电报费与中转行手续费，资金无损到账。"
       },
       {
         title: "真正 0 账户管理费、无低额结存焦虑",
-        desc: "开立普通综合账户（自在理财级别）无最低存款余额门槛，不收月度账户管理费，长期持有零负担。"
+        desc: "普通综合账户（自在理财）无最低存款余额门槛，不收月度管理费，ATM查一次余额即可零元激活提款卡。"
       },
       {
-        title: "券商银证转账 + eDDA 双通道全覆盖",
-        desc: "几乎所有香港券商均把中银香港列为第一优先级 eDDA 与银证转账直连银行，出入金极快。"
+        title: "券商银证转账 + eDDA + 跨境支付通大满贯",
+        desc: "所有香港持牌券商第一优先级直连银行，出入金极快。"
       }
     ],
     applyConditions: [
-      { key: "年龄与身份", val: "18周岁或以上，有效内地居民身份证" },
-      { key: "通关凭证", val: "港澳通行证/护照 + 入境小白条（切勿丢弃）" },
-      { key: "地址与用途证明", val: "信用卡月结单或水电单地址证明；部分热门网点会查看A股/基金持仓或工资流水以确认合理投资用途" },
-      { key: "手机号与网络", val: "开通国际漫游能收短信的内地手机号" }
+      { key: "年龄与身份", val: "18周岁或以上，有效内地居民身份证 + 港澳通行证（有效期>6个月）" },
+      { key: "线上/线下凭证", val: "线上需移民局12367出入境记录PDF与香港本地IP网络；线下需海关入境小白条、信用卡纸质账单地址证明、工资流水与券商官方App实名交割单" }
     ],
     openMethods: [
-      { key: "官方预约抢号", val: "提前7天凌晨通过「中银香港微服务」公众号或官网预约冷门区域分行（如新界/港岛非核心区通过率极高）" },
-      { key: "现场 Walk-in / 见证", val: "部分分行早开门可排现场筹号；内地中国银行达标财富客户亦可办见证开户" }
+      { key: "线下分行（推荐先试）", val: "公众号提前7天0点抢号（或盯7:30-22:30每逢半点补放号），当场拿卡并顺手补签名拉满额度" },
+      { key: "在港App纯线上申请", val: "人在香港连酒店Wi-Fi用中银香港App 29步自助提交（注意线上初始日限额约5万港币，且线上一旦被拒30天内线下也不受理）" }
     ],
     cardAndFeeRules: [
-      { key: "账户管理费", val: "自在理财 / 普通综合理财账户 HK$0 免月费（若误开高端“中银理财”需100万资产，开户时请明确告知经理开普通自在理财）" },
-      { key: "中银万事达扣账卡", val: "下户后可在 BOCHK App 内在线申请中银万事达卡，0年费，消费享现金回赠" },
+      { key: "账户管理费", val: "自在理财综合账户 HK$0 免月费（切勿误开100万门槛中银理财）" },
+      { key: "中银万事达扣账卡", val: "下户约3天后可在 BOCHK App 内在线申领，HK$0 年费，邮政挂号信寄内地（找在线客服查单号自取）" },
       { key: "FPS 转数快 / eDDA", val: "全部免费秒到账" }
-    ]
-  },
-  {
-    id: "zabank",
-    name: "众安银行 (ZA Bank)",
-    shortName: "众安银行",
-    logoText: "ZA",
-    logoGradient: "linear-gradient(135deg, #10b981, #059669)",
-    typeBadge: "香港第一数字银行",
-    badgeStyle: "badge-emerald",
-    categories: ["digital", "zero_fee", "debit_card"],
-    friendlyScore: "⭐⭐⭐⭐⭐ 赴港5分钟线上开",
-    accountTier: "全功能个人数字综合账户",
-    managementFeeShort: "永久 HK$0",
-    minBalanceShort: "HK$0 无门槛",
-    debitCardShort: "ZA Card (Visa 定制实体/虚拟卡)",
-    speedShort: "最快当天~3工作日下户",
-    summary: "全港用户量最大的数字银行！无需预约无需跑网点，人在香港连网络5分钟App搞定，永久0管理费且送Visa实体卡。",
-    kpis: [
-      { label: "账户管理费", value: "永久 HK$0 (金管局保障)" },
-      { label: "开户方式", value: "赴港连网纯App申请" },
-      { label: "专属扣账卡", value: "ZA Card (Visa 实体寄内地)" },
-      { label: "迎新福利", value: "支持邀请码领加息券礼包" }
-    ],
-    advantages: [
-      {
-        title: "免排队免面签！过关坐地铁5分钟提交完毕",
-        desc: "无需受传统银行经理盘问，只要人在香港境内（打开定位+连接香港漫游流量或香港Wi-Fi），手机下载 ZA Bank App 上传证件与出入境记录即可丝滑开户。"
-      },
-      {
-        title: "自选靓号 ZA Card（Visa 扣账卡）直邮内地",
-        desc: "下户秒获虚拟 Visa 卡，还可申请实体无年费 ZA Card（可自选卡号后6位靓号）顺丰/挂号寄到内地家里，完美支持绑定微信、支付宝、Apple Pay、ChatGPT 订阅及海外消费。"
-      },
-      {
-        title: "存款加息券 + 基金 + 美股 + Web3友好银行",
-        desc: "经常发放高息定存加息券，且对香港合规持牌虚拟资产交易所（如 HashKey 等）法币出入金最为友好。"
-      }
-    ],
-    applyConditions: [
-      { key: "地理位置要求", val: "提交申请瞬间本人须身处香港境内（开启手机GPS定位及香港网络）" },
-      { key: "必备证件", val: "内地二代身份证 + 港澳通行证/护照" },
-      { key: "电子出入境记录", val: "微信搜索「移民局12367」小程序导出当天最新 PDF 出入境记录保存在手机里上传" },
-      { key: "实名核验卡", val: "一张内地一类储蓄银行卡号 + 该卡预留的实名内地手机号（仅作身份交叉认证，不扣款）" }
-    ],
-    openMethods: [
-      { key: "纯 App 自助开户", val: "下载 ZA Bank App → 输入本站专属邀请码领迎新奖 → 拍身份证与通行证 → 人脸识别 → 上传出入境记录PDF → 等待审核通过" }
-    ],
-    cardAndFeeRules: [
-      { key: "账户管理费与最低结余", val: "永久 HK$0 管理费，HK$0 最低结余要求（受香港金管局虚拟银行条例严格保护）" },
-      { key: "实体 Visa 卡费用", val: "0年费；支持全球 Visa 标识 ATM 取现" },
-      { key: "存款安全保障", val: "香港存款保障计划成员，享有最高 HK$800,000 法定存款保障（与汇丰中银同等安全等级）" }
-    ]
-  },
-  {
-    id: "elebank",
-    name: "大象银行 (EleBank · 原天星)",
-    shortName: "大象银行",
-    logoText: "大象",
-    logoGradient: "linear-gradient(135deg, #0ea5e9, #6366f1)",
-    typeBadge: "富途+小米系数字银行",
-    badgeStyle: "badge-cyan",
-    categories: ["digital", "zero_fee", "debit_card"],
-    friendlyScore: "⭐⭐⭐ 2026.10起需10万境外资产",
-    accountTier: "个人多币种数字账户 (编号395)",
-    managementFeeShort: "永久 HK$0",
-    minBalanceShort: "需10万港币境外资产证明",
-    debitCardShort: "Visa卡(10款卡面/邮费HK$50)",
-    speedShort: "实测约17小时~5工作日",
-    summary: "原天星/象象银行升级！30港币直汇内地微信钱包(首次免费)/支付宝最省钱；注意2026年10月起新增≥10万港币境外(非内地)资产证明门槛。",
-    kpis: [
-      { label: "账户管理费", value: "永久 HK$0" },
-      { label: "股东背景", value: "小米集团 + 富途控股" },
-      { label: "核心杀手锏", value: "富途牛牛秒级免费银证转账" },
-      { label: "活期收益", value: "阶梯高息活期随存随取" }
-    ],
-    advantages: [
-      {
-        title: "富途牛牛亲生生态：7×24 秒级免费银证互转",
-        desc: "大象银行与富途证券底层深度打通，资金在银行高息活期与富途证券账户之间一键秒转，无需等待人工审核。"
-      },
-      {
-        title: "高息活期存款 + 极优外汇兑换点差",
-        desc: "港元活期存款首段额度常年提供远高于传统银行的阶梯年利率，港币兑美元点差极小且无手续费。"
-      },
-      {
-        title: "赴港手机 App 纯线上极速申办",
-        desc: "无需排队网点，人在香港期间花5分钟在 App 提交证件和出入境记录即可下户，永久免收管理费。"
-      }
-    ],
-    applyConditions: [
-      { key: "定位条件", val: "申请时身处香港境内（开启手机GPS定位）" },
-      { key: "证件资料", val: "年满18岁，内地身份证 + 港澳通行证 + 移民局12367出入境记录PDF" },
-      { key: "验证方式", val: "内地实名手机号及同名内地银行卡四要素认证" }
-    ],
-    openMethods: [
-      { key: "App 线上极速开户", val: "下载 EleBank（大象银行/原天星银行）App，在香港境内按指引上传资料，最快几小时内获批" }
-    ],
-    cardAndFeeRules: [
-      { key: "管理费 / 最低存款", val: "永久 HK$0 管理费，HK$0 最低存款门槛" },
-      { key: "存款保障", val: "香港持牌银行，受香港存款保障计划最高 HK$800,000 保障" },
-      { key: "转账与入金", val: "FPS 转数快免费秒转全港银行；直连富途 eDDA / 银证转账免费" }
     ]
   },
   {
@@ -226,288 +131,50 @@ export const BANKS_DATA = [
     shortName: "恒生银行",
     logoText: "恒生",
     logoGradient: "linear-gradient(135deg, #059669, #047857)",
-    typeBadge: "汇丰系 · 低门槛兜底王",
+    typeBadge: "实体本地大行 · 低门槛兜底王",
     badgeStyle: "badge-emerald",
-    categories: ["traditional", "zero_fee", "debit_card"],
-    friendlyScore: "⭐⭐⭐⭐⭐ 线上30秒秒批兜底",
-    accountTier: "优进理财 (0管理费) / 优越理财",
+    categories: ["physical"],
+    openMode: "dual",
+    openModeBadge: "在港线上18步30秒批 / 线下分行双通道",
+    openModeStyle: "badge-emerald",
+    friendlyScore: "⭐⭐⭐⭐⭐ 传统大行最低门槛兜底",
+    accountTier: "优进理财 (0管理费) / 优越理财 (100万)",
     managementFeeShort: "优进理财 HK$0 免月费",
-    minBalanceShort: "HK$0 无低额服务费",
+    minBalanceShort: "HK$0 无低额结余费",
     debitCardShort: "万事达扣账卡(EMS免邮/不支持ApplePay)",
-    speedShort: "在港线上30秒出结果",
-    summary: "汇丰集团成员，门槛极低（中银众安被拒也能过）！选「优进理财」不设低额结存服务费，EMS免费寄卡隔天到，注意万事达卡暂不支持绑Apple Pay。",
+    speedShort: "在港线上30秒出结果 · 当天~次日用",
+    summary: "汇丰集团成员，传统实体大行里门槛最低的兜底神卡（中银众安被拒也能过）！选「优进理财」明确不设低额结余费，万事达卡EMS包邮内地（注：不支持绑Apple Pay与微信香港钱包）。",
     kpis: [
-      { label: "账户管理费", value: "基础户维持结余免月费" },
-      { label: "集团联动", value: "与汇丰香港转账极速互通" },
-      { label: "实体卡", value: "银联提款卡+多币种万事达" },
-      { label: "高端门槛", value: "优越理财需100万港币" }
+      { label: "优进理财月费", value: "HK$0 无低额结存费" },
+      { label: "线上审批速度", value: "约30秒批 · 2分钟收短信" },
+      { label: "实体卡寄送", value: "12币种万事达 EMS免费寄内地" },
+      { label: "开户激活方式", value: "在港App纯线上 或 线下网点" }
     ],
     advantages: [
       {
-        title: "汇丰集团同源系统，风控稳健本地便利度满分",
-        desc: "香港几乎每一个港铁站均有恒生银行服务点与ATM机，赴港旅游取现和柜台业务办理极其方便。"
+        title: "传统大行兜底首选 + 优进理财真正 0 管理费",
+        desc: "完美避开汇丰One 2026年起不满1万港币月扣100港币的新规，优进理财官方明确不设低额结存服务费。"
       },
       {
-        title: "多币种万事达扣账卡免外币交易手续费",
-        desc: "支持12种主流货币直接从对应外币户口扣账消费，无额外货币转换费，海外刷卡回赠实用。"
+        title: "12币种万事达扣账卡 EMS 免费直邮内地",
+        desc: "支持12种主流外币直扣免货币转换费，广东最快隔天送达（注意面单打码需盯紧“我收的”小程序主动联系快递员）。"
       },
       {
-        title: "主流港美股券商 eDDA 全面覆盖",
-        desc: "支持富途、长桥、华盛、盈立等各大券商 eDDA 快捷绑定，5分钟免费入金。"
+        title: "跨境支付通秒入账 + 券商 eDDA 全面兼容",
+        desc: "支持跨境支付通人民币/港币十几秒入账，主流券商eDDA免费秒入金全覆盖。"
       }
     ],
     applyConditions: [
-      { key: "基础证件", val: "18岁+，内地身份证 + 港澳通行证/护照 + 入境小白条" },
-      { key: "地址与理财证明", val: "近3个月有效住址证明（信用卡账单/水电单）及合理投资理财开户用途证明" }
+      { key: "线上必备", val: "认准浅绿色「恒生个人 Banking」App + 港澳通行证（带NFC感应）+ 【开户当天最新下载】的12367出入境记录PDF" },
+      { key: "线下必备", val: "官网预约号 + 身份证 + 通行证 + 入境小白条 + 近3个月纸质地址证明" }
     ],
     openMethods: [
-      { key: "赴港网点办理", val: "提前在线预约香港恒生分行面签开户；或通过内地恒生达标见证开立优越理财" }
+      { key: "在港App线上直开（推荐）", val: "人在香港打开浅绿恒生个人App → 选优进理财 → 通行证NFC读芯片+上传当天出入境PDF → 30秒秒批" },
+      { key: "线下分行办理", val: "适合手机无NFC或必须申办传统银联ATM提款卡的用户（线上默认只发万事达卡，办银联提款卡需线下跑两趟）" }
     ],
     cardAndFeeRules: [
-      { key: "管理费提示", val: "普通综合账户/优进理财建议日常保持 HK$10,000 以上结余规避低额账户费；优越理财未满100万港币收 HK$340/月（开户时注意选基础账户）" },
-      { key: "扣账卡年费", val: "银联提款卡及恒生多币种万事达扣账卡均 HK$0 免年费" }
-    ]
-  },
-  {
-    id: "sc",
-    name: "渣打香港 (Standard Chartered)",
-    shortName: "渣打香港",
-    logoText: "渣打",
-    logoGradient: "linear-gradient(135deg, #0284c7, #16a34a)",
-    typeBadge: "纯外资发钞行 · 全球优先",
-    badgeStyle: "badge-cyan",
-    categories: ["traditional", "debit_card"],
-    friendlyScore: "⭐⭐⭐ 线上仅预审·须60天赴港面签",
-    accountTier: "快易(1万)/Premium(20万)/优先(100万)",
-    managementFeeShort: "快易/Premium达标免 (优先未满收900/季)",
-    minBalanceShort: "分行面签须带最低 HK$10,000",
-    debitCardShort: "11币种万事达卡(0.5%返现/原币免手续费)",
-    speedShort: "线上18步预审 + 60天内分行落地",
-    summary: "三大发钞行唯一纯外资！注意App线上18步仅作预审，须60天内带通行证+最低1万港币赴港分行激活；内地50万人民币可走“一地优先全球优先”门槛减半。",
-    kpis: [
-      { label: "基础户管理费", value: "快易/Premium 免低额月费" },
-      { label: "优先理财门槛", value: "HK$100万 (未达标HK$900/季)" },
-      { label: "实体扣账卡", value: "多币种万事达卡+银联卡" },
-      { label: "发钞行资质", value: "香港三大发钞银行之一" }
-    ],
-    advantages: [
-      {
-        title: "百年英资发钞行，国际电汇与跨境收付款畅通无阻",
-        desc: "欧美外币电汇路径清晰，接收海外券商（如盈透 IBKR、嘉信理财）及海外收入汇款极少卡顿。"
-      },
-      {
-        title: "渣打多币种万事达扣账卡全球免货转消费",
-        desc: "预先在 App 按优价换好美元/日元/英镑，刷卡或海外 ATM 取现直接扣对应外币，0外币转换手续费。"
-      },
-      {
-        title: "基础理财等级无高额账户维持费",
-        desc: "成功开立快易理财（Easy Banking）或 Premium 理财可免除高昂低额管理费（注意勿盲目勾选100万门槛的优先理财）。"
-      }
-    ],
-    applyConditions: [
-      { key: "必备证件", val: "18岁+，内地身份证 + 通行证/护照 + 入境小白条 + 近3个月住址证明" },
-      { key: "资产/流水核验", val: "渣打线下网点审核偏严谨，通常需查看近3个月银行工资流水或20万+理财/股票资产证明（部分网点会推介储蓄险，可礼貌选择非捆绑网点）" }
-    ],
-    openMethods: [
-      { key: "赴港分行预约", val: "提前于渣打香港官网/公众号提交预约登记，带齐纸质账单面签" },
-      { key: "内地优先理财见证", val: "内地渣打存入 50 万人民币达标合格优先理财客户，可免费远程见证开港户" }
-    ],
-    cardAndFeeRules: [
-      { key: "账户管理费", val: "快易理财 / Premium 理财目前豁免低额结存月费；优先理财（Priority）若季度日均低于100万港币收取 HK$900/季" },
-      { key: "转账与 eDDA", val: "支持 FPS 免费转数快，支持全部主流香港券商 eDDA 免费秒入金" }
-    ]
-  },
-  {
-    id: "citi",
-    name: "花旗香港 (Citibank HK)",
-    shortName: "花旗香港",
-    logoText: "Citi",
-    logoGradient: "linear-gradient(135deg, #1d4ed8, #0ea5e9)",
-    typeBadge: "美资巨头 · 高净值标杆",
-    badgeStyle: "badge-indigo",
-    categories: ["traditional", "debit_card"],
-    friendlyScore: "⭐⭐⭐ 高净值专属 (150万门槛)",
-    accountTier: "Citigold (150万港币) / 港人 Citi Plus",
-    managementFeeShort: "Citigold达标免 (否则HK$300/月)",
-    minBalanceShort: "内地客需 HK$150万",
-    debitCardShort: "Citigold 万事达全球取现卡",
-    speedShort: "预约客户经理专属通道",
-    summary: "全球美资银行天花板！全球花旗同名互转秒到0手续费，美元理财产品极强，主要面向150万港币以上高净值内地客户及香港居民。",
-    kpis: [
-      { label: "内地客门槛", value: "Citigold 需 HK$150万资产" },
-      { label: "未达标管理费", value: "HK$300 / 月 (港人Citi Plus免)" },
-      { label: "王牌扣账卡", value: "全球花旗ATM取现0手续费" },
-      { label: "全球电汇", value: "Citi Global Transfer 秒到免费" }
-    ],
-    advantages: [
-      {
-        title: "Citi Global Transfer 全球花旗同名秒转 0 手续费",
-        desc: "在新加坡花旗、美国花旗、香港花旗之间调拨美元资金实时到账且全免电汇费与中转行费，全球资产配置神器。"
-      },
-      {
-        title: "Citigold 万事达扣账卡全球礼遇",
-        desc: "支持12种货币直接扣账，全球花旗 ATM 提款免手续费，兼具高端财富管理顾问一对一服务。"
-      },
-      {
-        title: "香港居民专属福利：Citi Plus 0管理费",
-        desc: "若你持有香港身份证（含优才/高才/港漂），可直接线上开立 Citi Plus 账户，享受 HK$0 管理费与无门槛体验。"
-      }
-    ],
-    applyConditions: [
-      { key: "内地访客要求", val: "身份证 + 通行证/护照 + 入境小票 + 近3个月住址证明 + 150万港币（或等值约140万人民币）资产证明及达标入金实力" },
-      { key: "香港居民要求", val: "持有效香港身份证 + 香港住址证明，可直接在 Citibank HK App 申请 0 门槛 Citi Plus" }
-    ],
-    openMethods: [
-      { key: "预约专属财富中心", val: "内地客户先在花旗香港官网预约 Citigold 专属客户经理，赴港会面开户" }
-    ],
-    cardAndFeeRules: [
-      { key: "账户管理费", val: "Citigold 连续3个月日均总资产低于 HK$1,500,000 收取 HK$300/月；香港居民 Citi Plus 账户 HK$0 管理费" },
-      { key: "券商入金支持", val: "支持富途、盈透 IBKR、长桥、老虎等主流券商 eDDA / FPS / 免费美金电汇" }
-    ]
-  },
-  {
-    id: "mox",
-    name: "Mox Bank",
-    shortName: "Mox Bank",
-    logoText: "Mox",
-    logoGradient: "linear-gradient(135deg, #06b6d4, #0f172a)",
-    typeBadge: "渣打系高颜值数字银行",
-    badgeStyle: "badge-cyan",
-    categories: ["digital", "zero_fee", "debit_card"],
-    friendlyScore: "⭐⭐⭐ 需香港身份证 (优才/高才必开)",
-    accountTier: "Mox 个人全功能数字账户",
-    managementFeeShort: "永久 HK$0",
-    minBalanceShort: "HK$0 无门槛",
-    debitCardShort: "Mox Card (无卡号海蓝万事达)",
-    speedShort: "App 3分钟极速获批",
-    summary: "由渣打银行联合电讯盈科、携程打造的数字银行，无卡号海蓝实体卡颜值封神！注：目前仅向持有香港身份证人士开放。",
-    kpis: [
-      { label: "账户管理费", value: "永久 HK$0" },
-      { label: "身份要求", value: "需持香港身份证 (含非永居)" },
-      { label: "招牌神卡", value: "Mox Card 扣账/信用一键切" },
-      { label: "股东背书", value: "渣打银行控股 + 携程 + PCCW" }
-    ],
-    advantages: [
-      {
-        title: "全港颜值天花板 Mox Card（无卡号隐私安全设计）",
-        desc: "海蓝色磨砂实体万事达卡正面不印卡号与CVV，极度安全美观，且支持在 App 内一键切换「活期扣账卡」与「Mox Credit 信用卡」模式。"
-      },
-      {
-        title: "超市/Trip.com/日常消费高额无上限 CashBack",
-        desc: "合作商户高达 3% 实时现金回赠（真现金直接入账，非积分），港漂、优才、高才赴港生活第一必开神卡。"
-      },
-      {
-        title: "真实避坑提示：纯内地游客暂无需白跑",
-        desc: "Mox 目前尚未向纯内地身份证访港游客开放（纯内地游客请直接选隔壁「众安银行 ZA Bank」或「大象银行」），拿到香港居民身份证后第一时间开它！"
-      }
-    ],
-    applyConditions: [
-      { key: "身份硬性门槛", val: "年满18岁，持有香港永久或非永久居民身份证（优才/高才/专才/留学拿证即可）" },
-      { key: "配套信息", val: "香港本地手机号 + 香港收卡通讯地址" }
-    ],
-    openMethods: [
-      { key: "App 刷脸秒批", val: "下载 Mox Bank App，拍摄香港身份证并自拍核验，最快3分钟直接开通虚拟卡并寄出实体卡" }
-    ],
-    cardAndFeeRules: [
-      { key: "账户管理费 / 年费", val: "永久 HK$0 账户管理费，Mox Card 永久 HK$0 免年费" },
-      { key: "ATM 取现", val: "全港 JETCO 银通柜员机免费提款" }
-    ]
-  },
-  {
-    id: "paobank",
-    name: "平安数字银行 (PAObank)",
-    shortName: "平安数字银行",
-    logoText: "PAO",
-    logoGradient: "linear-gradient(135deg, #ea580c, #f59e0b)",
-    typeBadge: "新客礼最厚 · 20万日限额",
-    badgeStyle: "badge-amber",
-    categories: ["digital", "chinese", "zero_fee"],
-    friendlyScore: "⭐⭐⭐⭐⭐ 10分钟线上·次日批",
-    accountTier: "个人数字储蓄+投资户",
-    managementFeeShort: "永久 HK$0",
-    minBalanceShort: "HK$0 无资产证明要求",
-    debitCardShort: "无实体卡 (纯高额转账+高息定存)",
-    speedShort: "在港App 10分钟交·次日批",
-    summary: "平安集团旗下持牌数字银行！新客存2万送200现金+1个月20%定存券(合计约1500+港币)，日转账限额可调至20万港币，完美做大额备用户（注：无实体卡）。",
-    kpis: [
-      { label: "账户管理费", value: "永久 HK$0" },
-      { label: "集团背书", value: "世界500强中国平安集团" },
-      { label: "起存门槛", value: "定期存款低至 HK$100 起" },
-      { label: "核心特长", value: "全港顶尖高息港美定存" }
-    ],
-    advantages: [
-      {
-        title: "闲置港币/美元吃高息的绝佳资金停泊港",
-        desc: "PAObank 常年推出无套路高息港元及美元定期存款（1个月/3个月/6个月利率极具竞争力），起存仅需 HK$100。"
-      },
-      {
-        title: "平安集团雄厚背书 + 80万港币法定存款保障",
-        desc: "享受香港金管局全牌照监管与香港存款保障计划最高 HK$800,000 赔付保障，本息安全稳如泰山。"
-      },
-      {
-        title: "永久 0 管理费 + FPS 实时免费调拨",
-        desc: "炒港美股空仓期把资金从券商提回银行，用 FPS 秒转入 PAObank 锁高息，需要打新买股时再转出，收益最大化。"
-      }
-    ],
-    applyConditions: [
-      { key: "支持人群", val: "18岁+，持有香港身份证居民，以及符合官方 App 访港跨境开户指引的内地居民（人在香港连接本地网络申请）" },
-      { key: "准备文件", val: "有效身份证件、港澳通行证及出入境记录（内地访客通道）、实名手机号" }
-    ],
-    openMethods: [
-      { key: "PAObank 个人版 App", val: "在香港境内下载「PAObank 个人银行」App 按指引线上完成身份验证与人脸识别" }
-    ],
-    cardAndFeeRules: [
-      { key: "账户管理费", val: "永久 HK$0 免管理费，无最低户口结余收费" },
-      { key: "转账收费", val: "FPS 转数快跨行港币/人民币实时转账 HK$0" }
-    ]
-  },
-  {
-    id: "ccba",
-    name: "建行亚洲 (CCB Asia)",
-    shortName: "建行亚洲",
-    logoText: "建行",
-    logoGradient: "linear-gradient(135deg, #1e40af, #3b82f6)",
-    typeBadge: "四大国有行 · 陆港互通",
-    badgeStyle: "badge-indigo",
-    categories: ["chinese", "traditional"],
-    friendlyScore: "⭐⭐⭐⭐ 陆港建行联动省钱",
-    accountTier: "智选理财 / 贵宾理财 / 普通综合户",
-    managementFeeShort: "维持达标结余免月费",
-    minBalanceShort: "建议留存 HK$10,000+",
-    debitCardShort: "建行亚洲银联双币提款卡",
-    speedShort: "提前预约分行当场下户",
-    summary: "中国建设银行海外旗舰商业银行，陆港两地建行跨境汇款省中转费，内地建行ATM取现极友好，主流券商eDDA全支持。",
-    kpis: [
-      { label: "银行性质", value: "国有大行香港全牌照子行" },
-      { label: "实体卡", value: "银联港币/人民币双币卡" },
-      { label: "券商入金", value: "主流券商 eDDA 5分钟秒到" },
-      { label: "语言服务", value: "全普通话亲切服务" }
-    ],
-    advantages: [
-      {
-        title: "内地建设银行 ↔ 建行亚洲 跨境汇款绿色通道",
-        desc: "使用内地建行向同名建行亚洲汇款，不仅路径直达速度快，还能豁免中转行扣费，降低跨境资金成本。"
-      },
-      {
-        title: "银联双币卡内地建行 ATM 取现体验好",
-        desc: "配备港币与人民币双账户银联卡，汇率透明，全中文网银与客服沟通毫无障碍。"
-      },
-      {
-        title: "港股打新与主流券商 eDDA 完美衔接",
-        desc: "富途、长桥、华盛、老虎、盈立、华泰等均支持绑定建行亚洲 eDDA 极速免费入金。"
-      }
-    ],
-    applyConditions: [
-      { key: "必备证件", val: "18岁+，内地身份证 + 通行证（有效签注）+ 入境小白条" },
-      { key: "住址与工作材料", val: "近3个月地址证明（信用卡对账单/水电单；若身份证地址即为现住址部分网点亦认可）" }
-    ],
-    openMethods: [
-      { key: "公众号/官网预约赴港", val: "提前在建行亚洲官网或微信预约系统填表选网点，按预约时间赴港面签" },
-      { key: "内地建行见证", val: "内地建设银行财富/私行达标客户可联系客户经理办理境内见证" }
-    ],
-    cardAndFeeRules: [
-      { key: "账户管理费", val: "普通综合户口/基础账户维持规定日均结余（建议保留 HK$10,000 或以上）即可豁免低额服务费" },
-      { key: "银行卡年费", val: "银联双币提款卡 HK$0 免年费" }
+      { key: "账户管理费", val: "优进理财 HK$0 无低额结存服务费；优越理财未满100万港币收 HK$340/月（开户务必选优进理财）" },
+      { key: "扣账卡限制提醒", val: "恒生万事达扣账卡 HK$0 年费，但暂不支持绑定 Apple Pay 及 WeChat Pay HK" }
     ]
   },
   {
@@ -516,47 +183,104 @@ export const BANKS_DATA = [
     shortName: "工银亚洲",
     logoText: "工银",
     logoGradient: "linear-gradient(135deg, #dc2626, #b91c1c)",
-    typeBadge: "宇宙行香港旗舰 · 工银速汇",
-    badgeStyle: "badge-rose",
-    categories: ["chinese", "traditional"],
-    friendlyScore: "⭐⭐⭐⭐ 工银速汇极快",
-    accountTier: "综合账户 / 理财金账户",
-    managementFeeShort: "综合户达1万免管理费",
-    minBalanceShort: "建议留存 HK$10,000",
-    debitCardShort: "工银亚洲银联双币提款卡",
-    speedShort: "预约赴港网点 / 内地见证",
-    summary: "宇宙行工商银行香港全资旗舰，“工银速汇”陆港同名转账极快且免电报费，香港券商银证转账老牌主力。",
+    typeBadge: "中资大行 · 中银香港最强平替",
+    badgeStyle: "badge-amber",
+    categories: ["physical"],
+    openMode: "online_to_offline",
+    openModeBadge: "⚠️ 线上App预审 + 线下分行当面激活 (或VTM)",
+    openModeStyle: "badge-amber",
+    friendlyScore: "⭐⭐⭐⭐⭐ 内地工行ATM取现免费",
+    accountTier: "一般综合账户 (0管理费) / 理财金 (80万)",
+    managementFeeShort: "HK$0 (一般综合账户无管理费)",
+    minBalanceShort: "无最低结余 (到店常存1万激活)",
+    debitCardShort: "银联双币卡(内地工行ATM取现免费)",
+    speedShort: "线上预审1-2工作日 → 赴港分行激活",
+    summary: "宇宙行香港旗舰，中银香港最强平替！一般综合账户无管理费，e账通关联内地工行两地互转免手续费，且在内地工行ATM取现免手续费！注意：App线上提交仅为预审，短信通过后必须本人赴港分行激活（或排VTM现场拿卡）。",
     kpis: [
-      { label: "王牌汇款", value: "工银速汇免电报费极速到账" },
-      { label: "账户管理费", value: "普通综合户满1万港币免" },
-      { label: "券商兼容", value: "银证转账 + eDDA 双满贯" },
-      { label: "内地见证", value: "内地工行50万星级可见证" }
+      { label: "一般综合户月费", value: "HK$0 无账户管理费" },
+      { label: "取现独家王牌", value: "内地工行ATM取现免手续费" },
+      { label: "两地同名互转", value: "e账通关联内地工行免汇费" },
+      { label: "开户激活模式", value: "线上15屏预审 → 分行激活" }
     ],
     advantages: [
       {
-        title: "招牌「工银速汇」跨境资金调拨神器",
-        desc: "内地工商银行网银发起“工银速汇”至工银亚洲同名户，免收电报费，工作日最快几十分钟内即可入账。"
+        title: "内地工行 ATM 取现免手续费 + 银联优汇率（港卡取现王）",
+        desc: "中银香港在内地中行ATM取现也要收费，而工银亚洲在遍布全国县城乡镇的内地工行ATM取人民币现钞免手续费，汇率贴近银联汇率；开通 ICBC Pay 还能直接在内地扫银联二维码消费！"
       },
       {
-        title: "老牌券商银证转账支持率第一梯队",
-        desc: "深耕香港证券结算多年，几乎所有中资与互联网港美股券商都原生支持工银亚洲银证直连与 eDDA。"
+        title: "「e 账通（一账通）」关联内地工行双向免费互转",
+        desc: "在 App 内一键绑定内地工商银行账户，支持南向资金存入与北向注册账户转账，活动期豁免汇款手续费，完美平替中银快汇。"
       },
       {
-        title: "成熟的内地见证与赴港预约双通道",
-        desc: "不仅可赴港分行现场办理，也是内地大额存款客户最常使用的境内见证开港卡渠道之一。"
+        title: "预约难度低于中银 + 留存5万港币可申工银亚洲信用卡",
+        desc: "选冷门分行（避开尖沙咀/旺角）确定性极高；账户保持活跃并留存约5万港币即可进件申请工银亚洲信用卡。"
       }
     ],
     applyConditions: [
-      { key: "证件清单", val: "18岁+，内地身份证 + 港澳通行证（签注有效期>3个月）+ 入境小票" },
-      { key: "地址与辅助文件", val: "近3个月住址证明 + 税单/社保或银行工资流水（建议手机存好PDF备查）" }
+      { key: "证件有效期硬门槛", val: "内地身份证 + 港澳通行证（或护照）剩余有效期均须 > 100 天！" },
+      { key: "线上地址证明铁律", val: "近3个月内纸质银行月结单或水电煤气单，拍摄必须露出完整四个边角，【严禁翻拍电子屏幕】！" },
+      { key: "线下激活必带", val: "身份证 + 通行证/护照 + 香港过关小白条 + 内地银行流水（最好含工资）+ 约1万港币激活资金" }
     ],
     openMethods: [
-      { key: "提前线上预填表预约", val: "通过工银亚洲官网/App“客户预约开户”填写资料并锁定分行时段，现场核验下户" },
-      { key: "内地工行见证", val: "内地工行六星级/理财金达标（通常50万人民币资产）可在内地指定网点见证开户" }
+      { key: "主路径：内地App线上预审 → 赴港分行激活", val: "提前1周在工银亚洲App选「一般综合账户」完成15屏预审并预约偏僻分行 → 1-2工作日收通过短信 → 本人赴港分行面谈激活拿密码函（卡约2周寄到）" },
+      { key: "备选：香港 VTM 远程柜员机现场拿卡", val: "临时赴港未预约可高德搜“工银亚洲VTM”，远程客服核验当场出卡且无需先存钱（但每人耗时约1小时需早排队；若有被拒记录VTM亦不可开）" }
     ],
     cardAndFeeRules: [
-      { key: "账户管理费", val: "普通综合账户过去3个月日均资产达 HK$10,000 免月费（不足约 HK$15/月~HK$50/月视最新标准，理财金未满门槛月费较高，普通人务必选综合账户）" },
-      { key: "提款卡年费", val: "银联双币实体提款卡 HK$0 免年费" }
+      { key: "账户管理费", val: "一般综合账户 HK$0 无管理费（理财金账户需每日80万港币否则有月费，内地客默认选一般综合账户！）" },
+      { key: "开户后第一铁律", val: "⚠️新户默认转账限额为 0！下户登录App第一件事去「我的 → 限额设置」调高限额，否则钱转不出去！" },
+      { key: "密码函改密限制", val: "现场给的6位纸质密码函即为取款密码，内地ATM无法修改，只能在赴港时带银通/银联标志的香港ATM上改密" }
+    ]
+  },
+  {
+    id: "ccba",
+    name: "建行亚洲 (CCB Asia)",
+    shortName: "建行亚洲",
+    logoText: "建行",
+    logoGradient: "linear-gradient(135deg, #1e40af, #3b82f6)",
+    typeBadge: "中资大行 · 10万定存锁信用卡",
+    badgeStyle: "badge-indigo",
+    categories: ["physical"],
+    openMode: "dual",
+    openModeBadge: "在港线上e账户(慢) / 线下预约网点(推荐·当天下户)",
+    openModeStyle: "badge-emerald",
+    friendlyScore: "⭐⭐⭐⭐⭐ 中资包容度高·活动丰厚",
+    accountTier: "线上 e 账户 / 线下综合理财账户",
+    managementFeeShort: "基础户免 / 维持结余免",
+    minBalanceShort: "10万定存3个月稳批港卡信用卡",
+    debitCardShort: "银联双币提款卡 + 建亚信用卡(定存锁卡)",
+    speedShort: "线下当天拿户 / 线上27屏审核较久",
+    summary: "被严重低估的中资宝藏行！对内地客材料包容度极高，支持在港手机开立e账户（27屏），更强烈推荐提前1-2周预约线下网点当天下户——做10万港币(或等值人民币)3个月定存即可无港薪稳批香港信用卡，叠加迎新价值超3000港币！",
+    kpis: [
+      { label: "中资友好度", value: "极高 (不轻易劝退内地客)" },
+      { label: "信用卡破局", value: "10万定存3个月稳批信用卡" },
+      { label: "迎新叠加价值", value: "利息+银卡+返现超3000+" },
+      { label: "开户激活方式", value: "线上e账户 或 线下当天下户" }
+    ],
+    advantages: [
+      {
+        title: "无香港工资流水破局香港信用卡：10万定存3个月锁定下卡",
+        desc: "内地居民无香港薪资证明办港行信用卡通常秒拒，建行亚洲给足明路：线下开户主动告知做10万港币（或等值人民币）3个月定存，即可当场递表锁定信用卡，叠加高息定存、9999足银卡与刷卡返现综合收益超3,000港币！"
+      },
+      {
+        title: "中资背景沟通零障碍 + 内地建行两地资金联动丝滑",
+        desc: "熟悉内地社保与流水材料，同名跨境汇款免中转行费，主流港美股券商eDDA全面支持。"
+      },
+      {
+        title: "极少数保留在港手机纯线上开 e 账户的中资实体银行",
+        desc: "行程太紧不方便跑网点的用户，可在香港境内用App走完27屏线上申请（8分钟填完等电邮审核）。"
+      }
+    ],
+    applyConditions: [
+      { key: "线上 e 账户5件套", val: "身份证(≥30天有效期) + 通行证(≥30天，双证均需NFC读卡) + 申请日前7日内签发且≤2MB的移民局出入境PDF(发邮箱解压) + 漫游手机号(验证码92秒失效) + 邮箱" },
+      { key: "线下网点必带清单", val: "提前1-2周公众号/官网预约凭证 + 身份证 + 通行证 + 海关入境小白条 + 近3个月门牌号地址证明(信用卡账单最佳) + 社保记录 + 工资流水 + 激活/定存资金" }
+    ],
+    openMethods: [
+      { key: "强烈推荐：线下预约网点当天下户", val: "提前1-2周约网点 → 带齐双证小白条社保流水 → 现场填《客户个人资料问卷》(详见PDF第28页样本) → 口径答“办信用卡/买港美股+做10万定存”当场下户" },
+      { key: "备选：在港App开立线上 e 账户", val: "人在香港打开建行亚洲App点「e账户服务 → 开立户口」，授权livi/金联汇通核验，双证NFC扫描提交（注：线上审核较慢且电子银行客户名称设定后永久不可改）" }
+    ],
+    cardAndFeeRules: [
+      { key: "电子银行客户名称", val: "⚠️线上第27屏设定的客户名称提交后永久固定不可修改，务必设好并截图保存参考编号" },
+      { key: "支票与高阶权限", val: "线上e账户不支持支票簿与签名样本（需去网点）；投资账户仅对已成功确认住宅地址的客户开放" }
     ]
   },
   {
@@ -565,95 +289,359 @@ export const BANKS_DATA = [
     shortName: "招商永隆",
     logoText: "永隆",
     logoGradient: "linear-gradient(135deg, #e11d48, #be123c)",
-    typeBadge: "招行全资 · 港美股良伴",
-    badgeStyle: "badge-rose",
-    categories: ["chinese", "traditional"],
-    friendlyScore: "⭐⭐⭐⭐⭐ App体验极佳",
-    accountTier: "一般综合理财户口 / 金葵花理财",
-    managementFeeShort: "满1万港币免月费",
-    minBalanceShort: "HK$10,000 免管理费",
-    debitCardShort: "招商永隆银联提款卡",
-    speedShort: "一点通App预约当场下户",
-    summary: "招商银行全资香港子公司（香港前身香港永隆银行创立于1933年），一点通App体验秒杀传统老港行，券商银证转账极全。",
+    typeBadge: "招行全资 · 存款证券融资一体",
+    badgeStyle: "badge-amber",
+    categories: ["physical"],
+    openMode: "online_to_offline",
+    openModeBadge: "⚠️ 线上App申请 + 90天内赴港分行当面激活",
+    openModeStyle: "badge-amber",
+    friendlyScore: "⭐⭐⭐⭐ 招行客户加速·App直设卡密",
+    accountTier: "一般银行服务(1万) / 金葵花(50万) / 私行(500万)",
+    managementFeeShort: "满1万免 (否则收管理费)",
+    minBalanceShort: "HK$10,000 (可当场买货基/定存)",
+    debitCardShort: "提款卡(到付HK$65 · App直设密码免密码函)",
+    speedShort: "App 13步预审 → 90天内分行1小时激活",
+    summary: "招商银行旗下香港全牌照银行！注意「遥距开户」仅限香港身份证，内地居民必须走「全新客户网点开户」线上13步预审 → 收到短信后90天内赴港任意分行（推荐土瓜湾等居民区免排队）当面激活！一次申请同步开齐存款+11币种+环球证券+抵押融资。",
     kpis: [
-      { label: "免月费门槛", value: "日均总值满 HK$10,000 即免" },
-      { label: "未达标费用", value: "低于1万收 HK$100/月" },
-      { label: "母行背书", value: "招商银行100%全资控股" },
-      { label: "App口碑", value: "永隆一点通交互极顺手" }
+      { label: "一般户免月费", value: "综合理财总值 ≥HK$10,000" },
+      { label: "RM验资给限额", value: "约30万总资产可给50万日限额" },
+      { label: "提款卡体验", value: "到付HK$65 · 免密码函App设密" },
+      { label: "开户激活模式", value: "线上13步申请 → 90天内分行激活" }
     ],
     advantages: [
       {
-        title: "招行血统「招商永隆一点通」App 丝滑易用",
-        desc: "界面逻辑完全贴合内地招行用户习惯，预约填表、换汇、买货币基金、绑定券商一气呵成。"
+        title: "一个申请全开齐：存款 + 11币种 + 九大证券市场 + 抵押融资",
+        desc: "无需分开折腾，开户时可同步勾选综合理财与证券融资服务（港股/A股/美股均可作抵押融资，参考年利率港元4.38%/人民币4.25%/美元6.25%），内地招行老客户填写招行卡号还能加快审批。"
       },
       {
-        title: "1万港币低门槛轻松免管理费",
-        desc: "只需在账户里放 10,000 港币（哪怕买成永隆App内的低风险港币/美元货币基金吃4%+利息也算入总值！），即可永久免除 HK$100 月费。"
+        title: "提款卡无需苦等纸质密码函，App 内直接设密码",
+        desc: "很多港行寄卡还要苦等平邮密码函且内地ATM改不了密码，招商永隆提款卡顺丰/快递到付HK$65（约10天达），直接在App上设密码即用！"
       },
       {
-        title: "香港券商银证转账 + eDDA 大满贯",
-        desc: "支持十余家主流香港券商免费银证转账与 eDDA 秒入金，港美股老股民人手一张的口碑卡。"
+        title: "居民区分行免排队 + RM 验资当场给高转账限额",
+        desc: "在App「全部 → 网点服务」查实时排队，选土瓜湾等居民区分行几乎零排队；向RM展示内地银行+券商App约30万资产，开出即为50万限额正常户（半年后可提至100万）！"
       }
     ],
     applyConditions: [
-      { key: "必备资料", val: "18岁+，内地身份证 + 港澳通行证/护照 + 入境小白条 + 地址证明（信用卡账单或水电单）" },
-      { key: "现场激活资金", val: "建议随身携带 HK$10,000 港币现钞（或下户后当周转入1万港币）直接满足免月费门槛" }
+      { key: "通道选择铁律", val: "首页「我要开户」5个入口中，内地客必须选第1项【全新客户网点开户】（第3项“全新客户遥距开户”仅限香港身份证！）" },
+      { key: "住址证明省心规则", val: "若现住宅地址与内地身份证地址完全一致，系统直接用身份证作住址证明免交账单；不一致才需补交有效住址证明" },
+      { key: "线下激活必带", val: "激活短信 + 申请编号(BK20开头) + 身份证 + 通行证/护照 + 1万港币资金（现金或他行跨境支付通转入买货基）+ 手机银行/券商App供RM验资" }
     ],
     openMethods: [
-      { key: "一点通 App 预审预约", val: "出发前下载「招商永隆一点通」App 提交开户预申请拿到二维码，按预约时段到香港分行柜台核验当场激活" }
+      { key: "阶段一：内地App完成13步线上预审", val: "填+86手机与邮箱 → 选一般银行服务(1万) → 拍证件 → 勾选是否招行现有客户 → 填住址/职业/TIN身份证号/投资问卷/W-8BEN → 设8-12位登录名与密码拿BK20申请编号等短信" },
+      { key: "阶段二：收到短信90天内赴港任意分行激活", val: "看App网点排队选冷门居民区分行 → 出示激活短信面见RM签投资声明并展示内地App资产 → 存入1万港币买货币基金并设流动保安编码，约1小时办妥" }
     ],
     cardAndFeeRules: [
-      { key: "账户管理费", val: "过去3个月平均综合理财总值（存款+理财+基金+证券）≥ HK$10,000 免收；不足收 HK$100/月" },
-      { key: "实体提款卡", val: "银联实体提款卡 HK$0 免年费" }
+      { key: "账户管理费", val: "一般银行服务需维持综合理财总值 ≥ HK$10,000（存进去买货币基金或定存均算达标），不足照收管理费" },
+      { key: "RM 跨境入金合规忠告", val: "⚠️分行RM明确提醒：后续用于投资的资金建议先从其他香港银行中转转入永隆，尽量不要直接从内地银行跨境电汇直打永隆以免被追问来源" }
+    ]
+  },
+  {
+    id: "sc",
+    name: "渣打香港 (Standard Chartered)",
+    shortName: "渣打香港",
+    logoText: "渣打",
+    logoGradient: "linear-gradient(135deg, #0284c7, #16a34a)",
+    typeBadge: "纯外资发钞行 · 一地优先全球优先",
+    badgeStyle: "badge-amber",
+    categories: ["physical"],
+    openMode: "online_to_offline",
+    openModeBadge: "⚠️ 线上18步仅预审 + 60天内赴港分行面签激活",
+    openModeStyle: "badge-amber",
+    friendlyScore: "⭐⭐⭐ 必须带1万港币赴港落地",
+    accountTier: "快易(1万) / Premium(20万) / 优先理财(100万)",
+    managementFeeShort: "快易/Premium免 (优先未满900/季)",
+    minBalanceShort: "分行面签必带最低 HK$10,000",
+    debitCardShort: "11币种万事达卡(0.5%返现/原币免手续费)",
+    speedShort: "线上18步预审 → 60天内分行面签",
+    summary: "三大发钞行中唯一纯外资大行！切记SC Mobile线上18步走完只是预审，必须在60天内带通行证+最低1万港币初始存款亲临香港分行面签激活；高净值走内地50万人民币“一地优先全球优先”门槛直接减半！",
+    kpis: [
+      { label: "基础户管理费", value: "快易/Premium 免低额月费" },
+      { label: "优先理财门槛", value: "香港100万 / 内地50万全球优先" },
+      { label: "实体扣账卡", value: "11币种万事达卡(0.5%回赠)" },
+      { label: "开户激活模式", value: "线上18步预审 → 60天内面签" }
+    ],
+    advantages: [
+      {
+        title: "百年纯外资发钞行 +「一地优先，全球优先」门槛减半",
+        desc: "香港直开优先理财需100万港币，若先在内地渣打存50万人民币达标优先理财，再见证/预约开香港及新加坡渣打，两边门槛直接砍半！"
+      },
+      {
+        title: "11币种万事达扣账卡：原币免货转 + 0.5%返现 + 海外ATM免手续费",
+        desc: "免年费免补卡费，Premium(20万)及以上三档均豁免境外万事达ATM取现手续费。"
+      },
+      {
+        title: "欧美跨国电汇与海外大券商收付款极度顺畅",
+        desc: "接收盈透IBKR、嘉信理财及海外薪资分红电汇路径清晰极少卡顿。"
+      }
+    ],
+    applyConditions: [
+      { key: "阶段一线上预审", val: "SC Mobile HK App（仅简体申请）+ 带NFC手机 + 港澳通行证 + 内地身份证号作TIN税号" },
+      { key: "阶段二分行落地", val: "60天内带通行证 + 身份证 + 入境小白条 + 【最低HK$10,000初始开户现钞】+ 金融资产证明与纸质地址账单" }
+    ],
+    openMethods: [
+      { key: "标准路径：App 18步预审 → 60天内香港分行面签", val: "App走完18/18步点底部「预约」锁定时段 → 携至少1万港币现钞到店激活（内地客默认无人民币子账户，需当场向经理提出加开）" },
+      { key: "高净值捷径：内地50万优先理财跨境见证", val: "内地50万人民币达标优先理财后远程见证开港户" }
+    ],
+    cardAndFeeRules: [
+      { key: "优先理财防扣费提醒", val: "优先理财若6个月宽限期后季度日均不足100万港币，每季收 HK$900！资金不够务必在6个月期满前主动联系银行降级" },
+      { key: "货币转换费", val: "11种支持外币原币直扣免手续费；非原币消费收 0.95% 货币转换费" }
     ]
   },
   {
     id: "cncbi",
-    name: "信银国际 (CNCBI inMotion)",
+    name: "信银国际 (CNCBI · inMotion)",
     shortName: "信银国际",
     logoText: "信银",
     logoGradient: "linear-gradient(135deg, #b91c1c, #7f1d1d)",
-    typeBadge: "中资传统行 · 赴港纯线上开",
-    badgeStyle: "badge-emerald",
-    categories: ["chinese", "traditional", "zero_fee", "debit_card"],
-    friendlyScore: "⭐⭐⭐⭐⭐ 免跑网点+传统全功能",
-    accountTier: "inMotion 动感银行综合账户",
+    typeBadge: "中信系实体行 · GBA神卡10%返现",
+    badgeStyle: "badge-rose",
+    categories: ["physical"],
+    openMode: "offline_now",
+    openModeBadge: "🚫 2025.8后线上已关 · 现行官网预约赴港面谈",
+    openModeStyle: "badge-rose",
+    friendlyScore: "⭐⭐⭐⭐ 存5万可同日申GBA信用卡",
+    accountTier: "inMotion 综合账户 + 多币扣账卡 + GBA信用卡",
     managementFeeShort: "HK$0 免管理费",
-    minBalanceShort: "HK$0 无最低结余",
-    debitCardShort: "银联提款卡 + 万事达扣账卡",
-    speedShort: "赴港App申请 3-7天获批",
-    summary: "中信银行香港旗舰！宝藏神卡——既有传统实体银行全牌照功能（电汇/支票/eDDA），又能像数字银行一样人在香港用App纯线上开户且0管理费！",
+    minBalanceShort: "开户0门槛 (申GBA信用卡存5万)",
+    debitCardShort: "多币万事达扣账卡(全球ATM免手续费) + GBA卡",
+    speedShort: "官网预约7工作日回电 → 赴港面谈20分钟",
+    summary: "⚠️重要更新：2025年8月后线上开户通道已关闭（31屏inMotion流程留档备查），目前主路径为【官网预约(7工作日内电话回访) → 赴港分行面谈约20分钟】！多币扣账卡全球万事达ATM免费取现，3天内存5万港币还可同日申办10%返现GBA大湾区信用卡！",
     kpis: [
       { label: "账户管理费", value: "HK$0 免管理费" },
-      { label: "开户便利度", value: "赴港连网 App 线上免排队" },
-      { label: "双实体卡", value: "万事达扣账卡+银联卡寄内地" },
-      { label: "银行属性", value: "传统全牌照商业银行(非虚拟)" }
+      { label: "多币扣账卡", value: "全球万事达ATM取现免手续费" },
+      { label: "GBA大湾区信用卡", value: "3天存5万港币可申·最高10%回赠" },
+      { label: "现行开户路径", value: "官网预约 → 赴港分行面谈" }
     ],
     advantages: [
       {
-        title: "传统商业银行身份 + 数字银行免排队线上开户",
-        desc: "部分海外平台只认传统商业银行不认虚拟银行，而信银国际是正宗传统全牌照银行，却允许内地游客在香港酒店/餐厅连网直接用 inMotion App 线上申请！"
+        title: "开户同日可申「信银 GBA 大湾区双币信用卡」（内地消费神器）",
+        desc: "无香港薪资证明也能办：开户时跟RM说明想办GBA信用卡，承诺3天内存入≥5万港币（部分RM要求10万）即可当场进件！迎新二选一最高返1,000港币，日常零售基础4%、线下刷卡/云闪付高达10%回赠且免外币签账费，首年免1800年费（后续每年可致电客服申请免年费）！"
       },
       {
-        title: "0 账户管理费 + 免费邮寄多币种万事达扣账卡",
-        desc: "无最低存款要求，下户后在 inMotion App 内一键申请蓝色多币种万事达实体扣账卡，免费寄回内地地址。"
+        title: "多币借记卡（扣账卡）：全球万事达 ATM 免费取现 + App秒激活",
+        desc: "无需苦等实体卡寄到，下户2-3天即可在信银App「消费 → 多币借记卡」右划几十秒线上激活并绑Apple Pay，全球Mastercard网络ATM取现免收本行手续费。"
       },
       {
-        title: "「大富翁存款」高息活期活动常年不断",
-        desc: "信银国际招牌“大富翁存款”经常提供高达 4%~6%+ 的阶梯活期存款推广利率。"
+        title: "传统全牌照商业银行 0 账户管理费",
+        desc: "兼容全港主流券商eDDA免费秒入金，顺丰寄送实体ATM卡极快（实录2天寄达）。"
       }
     ],
     applyConditions: [
-      { key: "定位要求", val: "提交申请时人在香港境内并开启 GPS 定位" },
-      { key: "上传资料", val: "18岁+，内地身份证 + 港澳通行证 + 移民局12367出入境记录PDF + 内地邮箱与手机号" }
+      { key: "现行主路径材料", val: "信银国际官网预约（保持电话畅通接听7工作日内回访，建议留香港手机号方便绑云闪付）+ 身份证 + 通行证 + 入境小票 + 近3个月地址证明与他行结单/流水备查" },
+      { key: "RM面谈20分钟通关话术", val: "RM会拿问卷反复追问“为何开户”与“资产状况”；若你已有汇丰，回答【未来计划投资外币资产，汇丰汇率不友好，且想办信银GBA信用卡】RM会连连点头秒批！" }
     ],
     openMethods: [
-      { key: "inMotion App 线上直申", val: "下载「inMotion 动感银行」App，在香港境内选择全新客户开户，全程手机上传无需去网点排队（如遇同名重名触发人工亦可去分行补签）" }
+      { key: "现行唯一稳妥路径：官网预约 → 赴港分行面谈", val: "官网预约早上的号（预留约2小时）→ 到店核对双证与入境小票 → RM面谈问卷约20分钟找主管2-3分钟即批 → Pad填资料同步申请扣账卡+GBA信用卡（Walk-in纯看运气属个案）" },
+      { key: "历史路径归档：inMotion App 线上31屏", val: "2025年8月后线上通道已关，本站完整保留31屏PDF供老流程核对或日后复开参考" }
     ],
     cardAndFeeRules: [
-      { key: "账户管理费", val: "inMotion 普通综合理财户口 HK$0 免管理费，0最低存款要求" },
-      { key: "万事达扣账卡", val: "首年及常年豁免年费，支持多外币直接消费扣账" },
-      { key: "券商 eDDA 支持", val: "支持富途、长桥、华盛、老虎、盈立等主流券商 eDDA 免费秒入金" }
+      { key: "⚠️扣账卡海外ATM限额默认是 0！", val: "激活扣账卡后第一件事：进App把【海外自动柜员机提款限额（默认0）】手动打开设好，并把默认2万消费限额按需调高（最高20万），否则站到ATM前1分钱也取不出！" },
+      { key: "扣账卡绑定与刷卡费率", val: "实测扣账卡目前仅支持绑 Apple Pay；外币消费收 1.95% 货币转换费，内地扫码软件单笔超 ¥200 额外收 3%" }
+    ]
+  },
+  {
+    id: "citi",
+    name: "花旗香港 (Citibank HK)",
+    shortName: "花旗香港",
+    logoText: "Citi",
+    logoGradient: "linear-gradient(135deg, #1d4ed8, #0ea5e9)",
+    typeBadge: "外资巨擘 · 离岸国际个人银行",
+    badgeStyle: "badge-indigo",
+    categories: ["physical"],
+    openMode: "offline_only",
+    openModeBadge: "🏦 纯线下分行预约办理 (无线上开户通道)",
+    openModeStyle: "badge-indigo",
+    friendlyScore: "⭐⭐⭐ Citigold 150万港币高净值专属",
+    accountTier: "Citigold (150万) / 私人客户 (800万)",
+    managementFeeShort: "达150万免 (国际客不足HK$500/月)",
+    minBalanceShort: "日均总结余 ≥HK$1,500,000",
+    debitCardShort: "花旗提款卡 + Global Wallet多币种万事达",
+    speedShort: "提前半月~1月预约国际个人银行中心",
+    summary: "外资大型银行全球网络天花板！注意花旗香港无线上App开户通道，内地访客必须提前半个月~1个月预约亲临香港国际个人银行中心线下办理（主开150万港币Citigold）；18+国家/地区海外花旗同名实时免费划转！",
+    kpis: [
+      { label: "Citigold门槛", value: "日均总结余 ≥HK$150万" },
+      { label: "国际客未达标月费", value: "HK$500 / 月 (本地客300/月)" },
+      { label: "全球花旗划转", value: "18+国家同名实时转账0费用" },
+      { label: "开户激活模式", value: "纯线下预约国际个人银行中心" }
+    ],
+    advantages: [
+      {
+        title: "18+ 国家/地区海外花旗账户免费实时划转 + 1万美元应急现金",
+        desc: "在香港、美国、新加坡等全球18个以上国家/地区花旗账户间实时调拨资金免手续费；享全球Citigold中心权限、24小时Home Connect专线及最高1万美元全球分行应急现金。"
+      },
+      {
+        title: "Global Wallet 多币种钱包 + 全球花旗/万事达ATM免本行手续费",
+        desc: "24×7兑换外币直接从外币账户消费或提现，全球花旗及Mastercard网络ATM提款免收花旗手续费；还可为11-17岁子女开立Citi NextGen独立管理账户。"
+      },
+      {
+        title: "地址证明人性化宽限：现场缺件可先办、30日内补传激活",
+        desc: "支持赴港前先在官网上传近3个月简/繁/英文地址证明预审；即使开户当天未能提供有效地址证明也可先办手续，30日内电邮/传真补齐即可激活！"
+      }
+    ],
+    applyConditions: [
+      { key: "必备文件清单", val: "内地居民身份证原件 + 通行证/护照 + 近3个月内住宅地址证明（简/繁/英均可）+ 纳税人身份号码TIN（填内地身份证号）+ 150万港币级别资产与收入佐证" },
+      { key: "预约铁律（切勿直接Walk-in）", val: "工作日现场Walk-in常“全满没号”白跑一趟！务必提前半个月至一个月在官网或花旗官方微信渠道预约国际个人银行中心时段" }
+    ],
+    openMethods: [
+      { key: "纯线下国际个人银行中心6步办理", val: "①备齐证件与地址证明 → ②赴港前官网预传地址证明初审 → ③提前半月预约会面 → ④亲临中环会德丰/铜锣湾/尖沙咀弥敦道/旺角分行 → ⑤专属理财顾问面谈 → ⑥当场领花旗提款卡并开通网上理财" }
+    ],
+    cardAndFeeRules: [
+      { key: "⚠️官网月费口径纠偏（勿信“每年500”口误）", val: "Citigold连续3个月日均总结余低于150万港币后，【国际个人银行客户每月收 HK$500】（本地客户每月HK$300），并非网传“每年500”！长期不达标(12个月)可能被降级或终止高层级服务" },
+      { key: "分行营业时间", val: "周一至周五 9:30–19:00，周六 9:30–12:30，周日及公众假期休息" }
+    ]
+  },
+
+  // ==================== 数字银行 (8家) ====================
+  {
+    id: "zabank",
+    name: "众安银行 (ZA Bank)",
+    shortName: "众安银行",
+    logoText: "ZA",
+    logoGradient: "linear-gradient(135deg, #10b981, #059669)",
+    typeBadge: "香港第一数字银行",
+    badgeStyle: "badge-emerald",
+    categories: ["digital"],
+    openMode: "pure_online",
+    openModeBadge: "📱 纯线上在港App开户 · 最快当晚出结果",
+    openModeStyle: "badge-emerald",
+    friendlyScore: "⭐⭐⭐⭐⭐ 第一张港卡首选",
+    accountTier: "全功能个人数字综合+投资账户 (编号387)",
+    managementFeeShort: "永久 HK$0",
+    minBalanceShort: "HK$0 无门槛",
+    debitCardShort: "ZA Card (可自选卡号Visa虚拟/实体卡)",
+    speedShort: "在港10分钟提交 · 最快当晚23点批",
+    summary: "全港用户量最大的第一数字银行！无需预约免跑网点，人在香港连Wi-Fi花10分钟纯线上搞定，永久0管理费，支持自选靓号Visa卡、Apple Pay、跨境支付通秒到账与ZA Coin+StockBack双回赠。",
+    kpis: [
+      { label: "账户管理费", value: "永久 HK$0 (80万存款保障)" },
+      { label: "开户激活方式", value: "人在香港纯App线上直开" },
+      { label: "专属扣账卡", value: "自选后6位 Visa卡(寄内地HK$35)" },
+      { label: "专属福利", value: "已开通本站专属邀请码礼包" }
+    ],
+    advantages: [
+      {
+        title: "免排队免面签！在港10分钟纯线上提交，最快当晚23点下卡",
+        desc: "只要人在香港境内连接稳定酒店Wi-Fi开启GPS，上传身份证、内地储蓄卡预留手机号核验与出入境PDF即可，虚拟Visa卡批核即绑Apple Pay。"
+      },
+      {
+        title: "自选后6位靓号 ZA Card + ZA Coin / StockBack 双消费回赠",
+        desc: "选“最鼓励”稳拿高额ZA Coin回赠，满10港币还能抽StockBack股票回赠，海淘订阅ChatGPT、绑WeChat Pay HK与AlipayHK畅通无阻。"
+      },
+      {
+        title: "支持跨境支付通秒入账 + 基金美股加密友好",
+        desc: "内地农行/中行通过跨境支付通搜编号【387】十几秒直达众安港币户（注意填收款账户号勿填Visa卡号）。"
+      }
+    ],
+    applyConditions: [
+      { key: "地理位置与网络", val: "提交瞬间本人须身处香港境内（开启GPS定位，强烈建议连酒店稳定Wi-Fi以防弹窗要求Wi-Fi）" },
+      { key: "四要素核验铁律", val: "有效内地二代身份证 + 12367出入境记录PDF + 一张内地一类储蓄卡号及【该卡预留的同一个+86漫游手机号】" }
+    ],
+    openMethods: [
+      { key: "在港纯线上17屏直开（记得顺手点继续开投资户！）", val: "下载ZA Bank App → 第06屏填入本站专属邀请码 → 拍身份证人脸+填地址税务+内地卡验证+传出入境PDF → ⚠️提交后务必趁人在香港立刻点「继续开户」把投资户一并开了！" }
+    ],
+    cardAndFeeRules: [
+      { key: "账户管理费与存款保障", val: "永久 HK$0 管理费，HK$0 最低结余（享香港存款保障计划最高 HK$800,000 法定保障）" },
+      { key: "实体卡邮费", val: "虚拟Visa卡完全免费；如需申领实体ZA Card寄内地收 HK$35 邮费，永久0年费" }
+    ]
+  },
+  {
+    id: "welab",
+    name: "汇立银行 (WeLab Bank)",
+    shortName: "汇立银行",
+    logoText: "WeLab",
+    logoGradient: "linear-gradient(135deg, #2563eb, #f97316)",
+    typeBadge: "首批持牌数字银行 · 20%消费回赠",
+    badgeStyle: "badge-emerald",
+    categories: ["digital"],
+    openMode: "pure_online",
+    openModeBadge: "📱 纯线上在港App开户 · 免通行证验证",
+    openModeStyle: "badge-emerald",
+    friendlyScore: "⭐⭐⭐⭐⭐ 极优汇率+全球汇款0费",
+    accountTier: "个人多币种数字综合+智动投资账户",
+    managementFeeShort: "永久 HK$0",
+    minBalanceShort: "HK$0 (存5万维持60天享20%回赠)",
+    debitCardShort: "WeLab 万事达扣账卡 (活动最高20%返现)",
+    speedShort: "在港25屏提交 · 快则2小时~3工作日",
+    summary: "香港金管局首批发牌的宝藏盈利数字银行！开户全程须身处香港境内，简化到连港澳通行证验证都免了（仅凭内地身份证+出入境PDF）！零管理费、外汇汇率极优、全球汇款0手续费实时到账、港币活期活动高达4%，五周年万事达卡消费最高20%现金回赠！",
+    kpis: [
+      { label: "账户管理费", value: "永久 HK$0 · 0最低存款" },
+      { label: "消费回赠王炸", value: "万事达消费最高 20% 现金回赠" },
+      { label: "外汇与汇款", value: "全港优汇率 · 全球汇款0手续费" },
+      { label: "下户速度", value: "在港纯线上 · 2小时~3工作日" }
+    ],
+    advantages: [
+      {
+        title: "五周年王炸活动：万事达扣账卡消费最高 20% 现金回赠（打8折）",
+        desc: "新客填渠道码（如视频示例 mgmfal，以官方当期有效为准）首60天内刷万事达扣账卡直接享 10% 基础现金回赠；若开户14天内存入5万港币并维持60天，再叠加10%，合计高达 20% 现金回赠！"
+      },
+      {
+        title: "全港较优外汇点差 + 全球汇款 0 手续费实时到账 + 港币活期高达 4%",
+        desc: "非常适合作为港美股与海外资金调拨中转站，港币余额宝类活期活动利率高达4%（以App当期显示为准），享80万港币存款保障。"
+      },
+      {
+        title: "免港澳通行证验证！仅凭内地身份证 + 出入境记录 PDF 丝滑开户",
+        desc: "App开户清单明确提示“为使开立账户更便捷，往来港澳通行证验证现已不适用”，在港连Wi-Fi/漫游拍身份证+传出入境PDF即可。"
+      }
+    ],
+    applyConditions: [
+      { key: "硬性地理前提", val: "开户及同步开立投资账户全过程【本人必须身处香港境内】，开启GPS定位并连香港Wi-Fi或漫游流量（内地境内定位会被直接拦截）" },
+      { key: "精简材料清单", val: "内地二代居民身份证实体正本（从卡套取出拍正反面）+ 移民局小程序最近一次入境香港的出入境记录PDF + 开通漫游的+86手机号与邮箱" }
+    ],
+    openMethods: [
+      { key: "在港纯线上25屏申请（苹果切港服下WeLab Bank / 安卓官网下APK）", val: "点开立账户选内地居民身份证 → 授权香港定位 → 验+86手机 → 拍身份证正反面+眨眼自拍 → 上传出入境PDF → 填TIN身份证号 → 设用户名/登录密码/6位交易密码三套凭证 → 登记FPS提交，顺手完成第23-25屏风险问卷开通投资户" }
+    ],
+    cardAndFeeRules: [
+      { key: "管理费与存款保障", val: "零管理费、零最低存款要求；首批发牌数字银行，受香港存款保障计划最高 HK$800,000 保障" },
+      { key: "三套密码区分记牢", val: "至少8位含字母用户名 + 8-64位含大小写及数字登录密码 + 6位数字交易密码（勿用生日手机号）；未完成申请资料保留90天" }
+    ]
+  },
+  {
+    id: "paobank",
+    name: "平安数字银行 (PAObank)",
+    shortName: "平安数字银行",
+    logoText: "PAO",
+    logoGradient: "linear-gradient(135deg, #ea580c, #f59e0b)",
+    typeBadge: "平安系数字银行 · 1500+新客礼",
+    badgeStyle: "badge-amber",
+    categories: ["digital"],
+    openMode: "pure_online",
+    openModeBadge: "📱 纯线上在港App开户 · 次日极速批核",
+    openModeStyle: "badge-emerald",
+    friendlyScore: "⭐⭐⭐⭐⭐ 新客礼最厚·20万日限额",
+    accountTier: "个人数字储蓄+投资账户 (编号392)",
+    managementFeeShort: "永久 HK$0",
+    minBalanceShort: "HK$0 无境外资产证明要求",
+    debitCardShort: "无实体卡/无消费卡 (专攻高息与大额转账)",
+    speedShort: "在港10分钟提交 · 次日邮件获批",
+    summary: "中国平安集团旗下香港持牌数字银行！无需境外资产证明，新客填码存2万拿200港币+1个月20%定存券（合计约1500+港币全场最厚），且每日FPS转账限额最高可调至20万港币（注：无实体银行卡）。",
+    kpis: [
+      { label: "账户管理费", value: "永久 HK$0" },
+      { label: "全场最厚迎新", value: "现金+20%定存券约HK$1,500+" },
+      { label: "每日转账上限", value: "最高可调至 HK$200,000/日" },
+      { label: "专属福利", value: "已开通本站专属邀请码通道" }
+    ],
+    advantages: [
+      {
+        title: "全场最丰厚新客奖励（约1,500+港币）+ 高息定存HK$100起",
+        desc: "填推荐码入金达标享200港币现金奖+1个月20%年化港元定存券（上限8万港币约1,333港币利息），日常港元/美元定存利率亦稳居全港第一梯队。"
+      },
+      {
+        title: "20万港币/日高额转数快限额，完美补齐实体行线上低限额短板",
+        desc: "中银/建亚等实体行线上开户日限额仅1~5万港币，平安数字银行下户后可在App直接把日限额拉满到20万港币！"
+      },
+      {
+        title: "不查境外资产证明，10分钟在港纯线上次日批",
+        desc: "风控温和，中国平安集团背书 + 80万港币法定存款保障。"
+      }
+    ],
+    applyConditions: [
+      { key: "必备四件套", val: "人在香港境内 + 带NFC手机（提前查好背面NFC线圈位置压住桌面身份证读卡）+ 内地身份证与通行证 + 抵港半小时后【当天下载】的12367出入境记录PDF" }
+    ],
+    openMethods: [
+      { key: "在港纯线上21步申请", val: "打开平安数字银行App → 选内地居民身份证(访港旅客) → 验手机与邮箱 → 设严苛密码并填入本站专属邀请码 → 拍身份证+桌面NFC读卡+传当天出入境PDF → 顺手做完7题风险测评次日下户" }
+    ],
+    cardAndFeeRules: [
+      { key: "无卡属性说明", val: "永久 HK$0 管理费；无实体卡亦无虚拟消费卡号，不可ATM取现或刷卡，专用于高息定存、券商资金停泊与20万/日大额FPS免费调拨" }
     ]
   },
   {
@@ -662,45 +650,192 @@ export const BANKS_DATA = [
     shortName: "蚂蚁银行",
     logoText: "蚂蚁",
     logoGradient: "linear-gradient(135deg, #2563eb, #38bdf8)",
-    typeBadge: "阿里蚂蚁系数字银行",
-    badgeStyle: "badge-cyan",
-    categories: ["digital", "zero_fee"],
-    friendlyScore: "⭐⭐⭐⭐⭐ 下户极快·0管理费",
-    accountTier: "个人多币种数字账户 + 存款宝",
+    typeBadge: "阿里蚂蚁系 · 线上填表+赴港激活",
+    badgeStyle: "badge-amber",
+    categories: ["digital"],
+    openMode: "online_hk_activate",
+    openModeBadge: "⚠️ 纯线上填表申请 + 90天内赴港境内激活(无线下网点)",
+    openModeStyle: "badge-amber",
+    friendlyScore: "⭐⭐⭐⭐ 港/人/美三币+PayLater先享后付",
+    accountTier: "「餘額+」综合理财账户(含基金) / 存款账户 (编号393)",
     managementFeeShort: "永久 HK$0",
-    minBalanceShort: "HK$0 无门槛",
-    debitCardShort: "深度绑定 AlipayHK 扫码消费",
-    speedShort: "赴港App申请 最快数小时批核",
-    summary: "阿里巴巴蚂蚁集团旗下香港持牌数字银行，审批速度极快，永久0管理费，存款宝活期高息且无缝连接香港支付宝生态。",
+    minBalanceShort: "HK$0 无最低结余",
+    debitCardShort: "无实体卡 · 支持FPS与PayLater淘宝/跨境",
+    speedShort: "线上20屏即交 · 90天内抵港发邮件/上传激活",
+    summary: "蚂蚁集团旗下香港数字银行（ANT BANK）！⚠️特别注意它的独特模式：只有线上渠道无线下网点，可在App纯线上走完20屏填表提交，但必须在【90天内到达香港境内】转发/上传出入境证明完成激活！支持餘額+港/人/美三币储蓄、基金买卖与PayLater先享后付。",
     kpis: [
-      { label: "账户管理费", value: "永久 HK$0" },
-      { label: "股东背景", value: "蚂蚁集团 (阿里巴巴生态)" },
-      { label: "审批速度", value: "最快过关当天获批" },
-      { label: "特色产品", value: "eM+ / 存款宝高息活期" }
+      { label: "账户管理费", value: "永久 HK$0 · 无最低结余" },
+      { label: "核心业务板块", value: "餘額+三币 / 基金 / PayLater" },
+      { label: "默认转账限额", value: "同名3万 / 第三方1万(可手动调)" },
+      { label: "独特激活机制", value: "线上填表 → 90天内赴港激活" }
     ],
     advantages: [
       {
-        title: "审批极度丝滑，备用港卡0成本首选",
-        desc: "人在香港期间顺手花3分钟在手机上提交，经常当天或次日直接下户，多备一张0管理费香港银行账户防风控。"
+        title: "纯线上20屏极速填表免预约免面谈 + 90天宽裕赴港激活窗口",
+        desc: "无需境外资产证明，凭内地身份证即可在App选「餘額+综合理财账户」完成填表提交，之后90天内赴港按页面加密指引发送/上传最新出入境记录即可激活！"
       },
       {
-        title: "「存款宝」活期高息随存随取不锁定期",
-        desc: "类似港版余额宝体验，港币/美元活期即可享受高年化收益，随时通过 FPS 免费转出打新炒股。"
+        title: "「餘額+」港元/人民币/美金储蓄 + 基金买卖 + PayLater 先享后付",
+        desc: "一户打通三大主流币种储蓄、兑换、FPS转数快收款与基金投资；自带PayLater先享后付额度（本地、跨境及淘宝购物可用，常有HKD360优惠券活动）。"
       },
       {
-        title: "无缝打通香港消费生态",
-        desc: "与 AlipayHK 深度联动，在香港线下茶餐厅、便利店、乘车扫码直接扣港币余额。"
+        title: "永久 0 账户管理费，阿里生态无缝衔接 AlipayHK",
+        desc: "作为0成本备用港卡与香港扫码消费钱包极其实用。"
       }
     ],
     applyConditions: [
-      { key: "申请条件", val: "18岁+，人在香港境内开启定位，持内地身份证 + 港澳通行证 + 移民局出入境记录PDF + 内地实名银行卡验证" }
+      { key: "资料时效与激活红线", val: "存款账户申请60天内未完成、投资账户申请90天内未完成资料会被删除；提交申请后须在【90天内】到达香港境内完成出入境证明激活，超期须重申！" },
+      { key: "必备证件材料", val: "内地居民身份证实体正本（取出卡套扫描，拒收影印本/相片）+ 开通漫游的+86手机号与邮箱 + 抵港后微信/支付宝移民局小程序最新入境香港记录PDF" }
     ],
     openMethods: [
-      { key: "Ant Bank App 线上开户", val: "下载「Ant Bank (Hong Kong)」App，在香港本地网络下按引导自助提交" }
+      { key: "阶段一：App 线上20屏填表提交", val: "App Store搜“螞蟻銀行” → 选内地居民身份证(访港旅客) → 选「餘額+综合理财账户」(含基金买卖) → 验+86手机 → 拍身份证原件+除口罩自拍 → 填资产用途/内地地址/TIN身份证号 → 设6位银行密码(可点铅笔调高默认1万第三方限额) → 顺手填完投资户口补充资料提交" },
+      { key: "阶段二：90天内抵港转发/上传《出入境证明文件》激活", val: "到达香港境内后，从移民局小程序获取最近入境香港证明，按第20屏页面当次显示的指定邮箱（如 cdd@service.antbank.hk）与当次指定密码发送，或在港直接在App内上传提交激活" }
     ],
     cardAndFeeRules: [
-      { key: "账户管理费", val: "永久 HK$0，无最低结余门槛" },
-      { key: "存款保障", val: "香港存款保障计划成员，最高 HK$800,000 法定保障" }
+      { key: "默认转账限额提醒", val: "默认单日同名转账限额 HK$30,000、单日第三方转账限额仅 HK$10,000（可在第15屏密码设置页点铅笔图标主动调高）" },
+      { key: "管理费与退订推广", val: "永久 HK$0 管理费；开户勾选的市场推广资讯可随时在App设定或致电 +852 2325 0303 免费取消" }
+    ]
+  },
+  {
+    id: "airstar",
+    name: "天星银行 (Airstar Bank)",
+    shortName: "天星银行",
+    logoText: "天星",
+    logoGradient: "linear-gradient(135deg, #1e3a8a, #f59e0b)",
+    typeBadge: "小米+富途系 · 富途银证5分钟直连",
+    badgeStyle: "badge-cyan",
+    categories: ["digital"],
+    openMode: "pure_online",
+    openModeBadge: "📱 纯线上在港App开户 (出入境PDF可7天内补传)",
+    openModeStyle: "badge-emerald",
+    friendlyScore: "⭐⭐⭐⭐ 0管理费·富途独家银证互通",
+    accountTier: "个人多币种储蓄+证券投资户 + Visa白金卡",
+    managementFeeShort: "永久 HK$0",
+    minBalanceShort: "HK$0 不设最低结余",
+    debitCardShort: "Visa白金借记卡 (卡费HK$50 EMS包邮内地)",
+    speedShort: "在港17屏5分钟交 · 3~5工作日解限资户",
+    summary: "小米集团与富途集团联合控股的香港持牌数字银行（后续升级品牌为大象EleBank，本词条完整收录天星原版17屏开户流程、限资户规则与富途银证细则）！不收管理费、不设最低结余，富途证券同名银证转账免费最快5分钟到账，Visa白金卡香港ATM取现免费！",
+    kpis: [
+      { label: "账户管理费", value: "永久 HK$0 · 不设最低结余" },
+      { label: "富途独家银证", value: "免费互转 · 最快5分钟到账" },
+      { label: "Visa白金借记卡", value: "卡费HK$50包邮 · 港ATM免费" },
+      { label: "初期限资户限额", value: "正式批核前日限额HK$50,000" }
+    ],
+    advantages: [
+      {
+        title: "独家对接富途证券免费「银证转账」，入金提现最快 5 分钟到账",
+        desc: "港元、美元、人民币存入富途证券最快5分钟免费到账；交易日 9:00–15:55 发起从富途提现回银行同样最快5分钟到账！"
+      },
+      {
+        title: "0 账户管理费 + 0 最低结余 + 出入境 PDF 宽限 7 天内补交",
+        desc: "内地访客仅需在开户申请及提交时身处香港（内地身份证有效期>30日），出入境记录PDF支持当场App上传或离港后7天内发邮件（注明姓名+手机号后4位）补交。"
+      },
+      {
+        title: "Visa 白金借记卡香港本地 ATM 免手续费 + 支持汇款回内地",
+        desc: "实体卡费HK$50享EMS包邮内地，收到后贴手机NFC即可激活，香港ATM提现0手续费，并支持按笔（30港币/$4/¥30）跨境汇款至内地。"
+      }
+    ],
+    applyConditions: [
+      { key: "内地访客5项条件", val: "①年满18岁；②申请及提交时身处香港境内（开启精确位置）；③内地居民身份证原件（有效期>30日）；④开通香港漫游的+86手机号（或香港号）；⑤国家移民管理局出入境记录PDF（7天内提交）" },
+      { key: "香港居民通道", val: "持2018版智能香港永居/非永居身份证不要求人在香港，随时可开" }
+    ],
+    openMethods: [
+      { key: "在港纯线上17屏极速开户", val: "打开天星银行App点立即开户 → 验+86手机 → 授权香港定位 → 选内地居民身份证(访港旅客) → 同意声明(初期限资户日限5万) → 拍身份证正反面 → 简体填内地地址/用途/邮箱 → App上传(或7天内电邮)出入境PDF → 3-5工作日正式下户解除限资户" }
+    ],
+    cardAndFeeRules: [
+      { key: "限资户与12个月不动户规则", val: "初步开立至正式批核(3-5工作日)期间为「限资户」，日转账限额临时5万港币且投资受限，正式下户自动解除；⚠️连续12个月无主动金融交易会变「不动户」，记得每年至少登录做一笔交易" },
+      { key: "Visa白金卡与境外取现费", val: "卡费 HK$50（内地EMS包邮），每日提现限额2万港币、消费限额20万港币；香港ATM免费，非香港地区ATM提款收 3%/笔" }
+    ]
+  },
+  {
+    id: "elebank",
+    name: "大象银行 (EleBank · 天星新品牌)",
+    shortName: "大象银行",
+    logoText: "大象",
+    logoGradient: "linear-gradient(135deg, #0ea5e9, #6366f1)",
+    typeBadge: "富途控股数字银行 · 30港币汇微信",
+    badgeStyle: "badge-cyan",
+    categories: ["digital"],
+    openMode: "pure_online",
+    openModeBadge: "📱 纯线上在港App开户 · 2026.10起需10万境外资产",
+    openModeStyle: "badge-cyan",
+    friendlyScore: "⭐⭐⭐ 回内地最便宜·新增10万境外门槛",
+    accountTier: "个人多币种数字账户 (银行编号395)",
+    managementFeeShort: "永久 HK$0",
+    minBalanceShort: "需 ≥10万港币境外(非内地)资产证明",
+    debitCardShort: "Visa卡 (10款卡面 / 邮费HK$50)",
+    speedShort: "在港线上提交 · 实测约17小时~5工作日",
+    summary: "原天星/象象银行2026年8月全新定名品牌（富途控股持股约68.43%，编号395）！最值钱神技是30港币直汇内地微信钱包（首次免费，2小时到账）/支付宝；⚠️注意2026年10月起新增硬门槛：须上传近3个月≥10万港币境外（不含内地）资产证明！",
+    kpis: [
+      { label: "账户管理费", value: "永久 HK$0" },
+      { label: "汇款回国神技", value: "直汇微信/支付宝 HK$30(首笔免)" },
+      { label: "2026.10新门槛", value: "需≥10万港币境外非内地资产单" },
+      { label: "银行清算编号", value: "395 (同手机号互转搜395)" }
+    ],
+    advantages: [
+      {
+        title: "港币回内地省钱神器：直汇本人微信钱包（首笔免，约2小时达）",
+        desc: "App内置「内地汇款」直汇微信钱包（首次免HK$30手续费）或支付宝，单笔上限5万人民币、年上限80万人民币，比传统电汇省心太多。"
+      },
+      {
+        title: "富途大股东深度协同 + 永久 0 管理费 + 5种外币直扣",
+        desc: "支持港币及美元/欧元/日元/新币多币种直扣，虚拟Visa卡即绑Apple Pay与WeChat Pay HK。"
+      }
+    ],
+    applyConditions: [
+      { key: "2026.10硬门槛", val: "近3个月内【≥10万港币境外资产证明】（香港或海外银行/券商月结单，明确不含中国内地资产！）" },
+      { key: "基础证件", val: "身处香港境内 + 内地身份证(有效期>30日) + 当天12367出入境记录PDF + 漫游+86手机号" }
+    ],
+    openMethods: [
+      { key: "在港App线上开户（首屏必改国籍！）", val: "打开EleBank App → ⚠️证件所属地区默认“中国香港”务必手动改为“中国内地” → 拍身份证核对拼音一致性 → 上传出入境PDF与10万境外资产结单" }
+    ],
+    cardAndFeeRules: [
+      { key: "管理费与实体卡费", val: "永久 HK$0 管理费；虚拟Visa卡免费，申领10款卡面实体Visa卡收 HK$50 邮费（约10工作日）" }
+    ]
+  },
+  {
+    id: "mox",
+    name: "Mox Bank",
+    shortName: "Mox Bank",
+    logoText: "Mox",
+    logoGradient: "linear-gradient(135deg, #06b6d4, #0f172a)",
+    typeBadge: "渣打系数字银行 · 港人高才必开",
+    badgeStyle: "badge-cyan",
+    categories: ["digital"],
+    openMode: "pure_online",
+    openModeBadge: "📱 纯线上App 3分钟秒批 (仅限香港身份证)",
+    openModeStyle: "badge-cyan",
+    friendlyScore: "⭐⭐⭐ 需香港身份证 (纯内地游客暂未开)",
+    accountTier: "Mox 个人全功能数字账户 (编号389)",
+    managementFeeShort: "永久 HK$0",
+    minBalanceShort: "HK$0 无门槛",
+    debitCardShort: "Mox Card (无卡号海蓝磨砂万事达)",
+    speedShort: "持香港身份证 App 3分钟获批",
+    summary: "渣打银行联合电讯盈科、携程打造的高颜值数字银行，无卡号海蓝实体万事达卡支持一键切换扣账/信用模式！注：目前仅向持有香港居民身份证（含优才/高才/留学非永居）人士开放。",
+    kpis: [
+      { label: "账户管理费", value: "永久 HK$0" },
+      { label: "硬性身份门槛", value: "须持香港身份证 (含非永居)" },
+      { label: "招牌实体卡", value: "无卡号海蓝Mox Card免年费" },
+      { label: "股东背书", value: "渣打银行控股 + 携程 + PCCW" }
+    ],
+    advantages: [
+      {
+        title: "全港颜值天花板无卡号 Mox Card + 扣账/信用一键切换",
+        desc: "正面不印卡号与CVV极度安全，香港本地超市及Trip.com合作商户高达3%真现金实时回赠。"
+      },
+      {
+        title: "避坑提示：纯内地旅游签暂勿白折腾",
+        desc: "纯内地身份证访港游客请直接选众安、汇立、平安数字或蚂蚁银行；拿到高才/优才香港身份证后第一时间开Mox！"
+      }
+    ],
+    applyConditions: [
+      { key: "身份要求", val: "年满18岁，持有香港永久或非永久居民身份证 + 香港手机号 + 香港收卡地址" }
+    ],
+    openMethods: [
+      { key: "App 刷脸秒批", val: "下载 Mox Bank App 拍香港身份证与自拍，3分钟开通虚拟卡并寄出实体卡" }
+    ],
+    cardAndFeeRules: [
+      { key: "管理费与取现", val: "永久 HK$0 管理费与年费，全港 JETCO 银通ATM免费提款" }
     ]
   },
   {
@@ -709,16 +844,19 @@ export const BANKS_DATA = [
     shortName: "理慧银行",
     logoText: "livi",
     logoGradient: "linear-gradient(135deg, #8b5cf6, #ec4899)",
-    typeBadge: "中银香港+京东系数字银行",
+    typeBadge: "中银+京东系数字银行",
     badgeStyle: "badge-indigo",
-    categories: ["digital", "zero_fee", "debit_card"],
-    friendlyScore: "⭐⭐⭐⭐ 中银+京东股东强强联手",
-    accountTier: "liviSave 数字综合账户",
+    categories: ["digital"],
+    openMode: "pure_online",
+    openModeBadge: "📱 纯线上App开户 (港人直开 / 访客需受邀码)",
+    openModeStyle: "badge-indigo",
+    friendlyScore: "⭐⭐⭐ 访客通道收紧需专用邀请码",
+    accountTier: "liviSave 数字综合账户 (编号388)",
     managementFeeShort: "永久 HK$0",
     minBalanceShort: "HK$0 无门槛",
-    debitCardShort: "livi Debit Mastercard (虚拟卡)",
+    debitCardShort: "livi Debit Mastercard (虚拟万事达)",
     speedShort: "线上App极速核验",
-    summary: "由中银香港、京东数科与怡和集团三大巨头合资创立的数字银行，永久0管理费，自带虚拟万事达扣账卡支持 Apple Pay。",
+    summary: "中银香港、京东数科与怡和集团三大巨头合资创立的数字银行，永久0管理费，自带虚拟万事达卡支持Apple Pay；注：近期普通内地访客通道常要求专用受邀码（无码建议直开众安/汇立/平安）。",
     kpis: [
       { label: "账户管理费", value: "永久 HK$0" },
       { label: "三大股东", value: "中银香港 + 京东数科 + 怡和" },
@@ -727,20 +865,12 @@ export const BANKS_DATA = [
     ],
     advantages: [
       {
-        title: "中银香港第一大股东背书，资金安全性极高",
-        desc: "背靠发钞行中银香港与零售巨头怡和、京东，系统稳定性与合规度在数字银行中名列前茅。"
-      },
-      {
-        title: "livi Debit Mastercard 虚拟卡线上线下即刷",
-        desc: "开户即配虚拟万事达卡，支持加入 Apple Pay / Google Pay 在香港拍卡消费及海外电商网站海淘扣账。"
-      },
-      {
-        title: "永久 0 账户管理费 + 灵活定存",
-        desc: "无最低存款要求，FPS 转数快实时互通全港银行与券商。"
+        title: "中银香港第一大股东背书 + 虚拟万事达即绑 Apple Pay",
+        desc: "清算极稳，永久0管理费，香港居民凭香港身份证随时秒开。"
       }
     ],
     applyConditions: [
-      { key: "适用身份", val: "年满18岁，持有效香港居民身份证；或符合官方阶段性开放的内地访客在港 App 申请条件（身份证+通行证+出入境记录PDF）" }
+      { key: "适用身份", val: "持有效香港居民身份证；或持有官方阶段性受邀专用码的内地访港旅客" }
     ],
     openMethods: [
       { key: "livi App 线上办理", val: "在香港境内下载 livi bank App 完成身份识别" }

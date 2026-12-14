@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=4.0";
-import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=4.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=4.0";
-import { renderRealLogo } from "../components/ui.js?v=4.0";
+import { Icons } from "../components/icons.js?v=5.0";
+import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=5.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=5.0";
+import { renderRealLogo } from "../components/ui.js?v=5.0";
 
 export function renderBankCardsHtml(bankCategory, bankSearch) {
   const keyword = (bankSearch || "").trim().toLowerCase();
@@ -9,13 +9,13 @@ export function renderBankCardsHtml(bankCategory, bankSearch) {
     const matchCat = bankCategory === "all" || bank.categories.includes(bankCategory);
     if (!matchCat) return false;
     if (!keyword) return true;
-    const hay = `${bank.name} ${bank.typeBadge} ${bank.summary} ${bank.debitCardShort} ${bank.managementFeeShort}`.toLowerCase();
+    const hay = `${bank.name} ${bank.shortName} ${bank.typeBadge} ${bank.openModeBadge || ""} ${bank.summary} ${bank.debitCardShort} ${bank.managementFeeShort}`.toLowerCase();
     return hay.includes(keyword);
   });
 
   if (filtered.length === 0) {
     return `<div class="lg-surface section-card" style="text-align:center;color:var(--text-muted);">
-      未找到匹配的香港银行，请尝试切换分类或清空搜索词。
+      未找到匹配的港澳银行，请尝试切换「实体银行 / 数字银行」或清空搜索词。
     </div>`;
   }
   return filtered.map((bank) => renderBankCard(bank)).join("");
@@ -28,18 +28,18 @@ export function renderBanksView(state) {
     <main class="page-container">
       <!-- 居中大字资产风看板 + 4列薄荷绿圆底快捷金刚区 -->
       <section class="za-balance-hero">
-        <div class="za-balance-label">内地居民赴港办卡实拍严选库 (HKD / 多币种)</div>
-        <h2 class="za-balance-big">15 家主流港卡</h2>
-        <p class="za-balance-sub">优缺点直读 &nbsp;|&nbsp; 线上/线下步骤 &nbsp;|&nbsp; 实拍流程 PDF</p>
+        <div class="za-balance-label">内地居民港澳办卡实拍严选库 (实体银行 · 数字银行)</div>
+        <h2 class="za-balance-big">17 家主流港澳银行</h2>
+        <p class="za-balance-sub">优缺点直读 &nbsp;|&nbsp; 线上预审/线下激活分明 &nbsp;|&nbsp; 14份实拍PDF</p>
 
         <div class="za-quick-actions">
-          <button class="za-action-item" data-bank-cat="zero_fee">
-            <div class="za-action-circle">${Icons.shield}</div>
-            <span>0管理费卡</span>
+          <button class="za-action-item" data-bank-cat="physical">
+            <div class="za-action-circle">${Icons.bank}</div>
+            <span>实体银行</span>
           </button>
-          <button class="za-action-item" data-bank-cat="debit_card">
-            <div class="za-action-circle">${Icons.card}</div>
-            <span>万事达/Visa</span>
+          <button class="za-action-item" data-bank-cat="digital">
+            <div class="za-action-circle">${Icons.zap}</div>
+            <span>数字银行</span>
           </button>
           <button class="za-action-item" data-nav="#/promos">
             <div class="za-action-circle">${Icons.gift}</div>
@@ -54,18 +54,18 @@ export function renderBanksView(state) {
 
       <!-- 双拼并排实拍精选直达小白卡 -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="lg-surface lg-interactive" style="padding:12px 13px;display:flex;align-items:center;gap:10px;" data-nav="#/bank/hsbc">
+          ${renderRealLogo("hsbc", "汇丰香港", "", 36)}
+          <div style="min-width:0;flex:1;">
+            <strong style="font-size:13px;display:block;">汇丰香港 One/卓越</strong>
+            <span style="font-size:10.5px;color:var(--za-green-dark);font-weight:700;">官方26页PDF · 3路径</span>
+          </div>
+        </div>
         <div class="lg-surface lg-interactive" style="padding:12px 13px;display:flex;align-items:center;gap:10px;" data-nav="#/bank/zabank">
           ${renderRealLogo("zabank", "众安银行", "", 36)}
           <div style="min-width:0;flex:1;">
             <strong style="font-size:13px;display:block;">众安 ZA Bank</strong>
             <span style="font-size:10.5px;color:var(--za-green-dark);font-weight:700;">17屏实拍PDF · 邀请码</span>
-          </div>
-        </div>
-        <div class="lg-surface lg-interactive" style="padding:12px 13px;display:flex;align-items:center;gap:10px;" data-nav="#/bank/bochk">
-          ${renderRealLogo("bochk", "中银香港", "", 36)}
-          <div style="min-width:0;flex:1;">
-            <strong style="font-size:13px;display:block;">中银香港</strong>
-            <span style="font-size:10.5px;color:var(--text-muted);">线上+线下全攻略PDF</span>
           </div>
         </div>
       </div>
@@ -75,12 +75,12 @@ export function renderBanksView(state) {
         <input
           type="search"
           id="bank-search-input"
-          placeholder="搜索中银、众安、恒生、平安、大象、渣打..."
+          placeholder="搜索汇丰、中银、工银、建亚、永隆、信银、汇立、蚂蚁、天星..."
           value="${bankSearch.replace(/"/g, "&quot;")}"
         />
       </div>
 
-      <!-- 横向分类栏 + 像素级平滑滑动胶囊 -->
+      <!-- 横向分类栏（严格仅分：全部银行 / 实体银行 / 数字银行）+ 像素级平滑滑动胶囊 -->
       <div class="filter-pills" id="bank-filter-bar" role="tablist">
         ${BANK_CATEGORIES.map(
           (cat) => `
@@ -105,12 +105,28 @@ export function renderBanksView(state) {
   `;
 }
 
-const PDF_READY_BANKS = new Set(["bochk", "zabank", "hangseng", "elebank", "paobank", "sc"]);
+const PDF_READY_BANKS = new Set([
+  "hsbc",
+  "bochk",
+  "hangseng",
+  "icbca",
+  "ccba",
+  "cmbwl",
+  "sc",
+  "cncbi",
+  "zabank",
+  "welab",
+  "paobank",
+  "antbank",
+  "airstar",
+  "elebank"
+]);
 
 function renderBankCard(bank) {
   const promo = getPromoByTarget("bank", bank.id);
   const isZeroFee = bank.managementFeeShort.includes("HK$0");
   const hasPdf = PDF_READY_BANKS.has(bank.id);
+  const isDigital = bank.categories.includes("digital");
 
   return `
     <article class="lg-surface lg-interactive entity-card" data-nav="#/bank/${bank.id}">
@@ -119,13 +135,26 @@ function renderBankCard(bank) {
           ${renderRealLogo(bank.id, bank.name, bank.logoGradient, 44)}
           <div class="entity-title-box">
             <h3>${bank.name}</h3>
-            <p class="entity-subtitle">${bank.typeBadge} · ${bank.friendlyScore}</p>
+            <p class="entity-subtitle">${isDigital ? "数字银行" : "实体银行"} · ${bank.typeBadge}</p>
           </div>
         </div>
         <span class="tag-badge ${isZeroFee ? "badge-emerald" : "badge-indigo"}">
           ${isZeroFee ? "HK$0 管理费" : bank.managementFeeShort}
         </span>
       </div>
+
+      <!-- 醒目区分：纯线上直开 vs 线上预审+线下激活 vs 线上填表+赴港激活 vs 纯线下 -->
+      ${
+        bank.openModeBadge
+          ? `
+        <div style="margin:-2px 0 2px;">
+          <span class="tag-badge ${bank.openModeStyle || "badge-emerald"}" style="font-size:11px;padding:3px 9px;white-space:normal;max-width:100%;line-height:1.4;">
+            ${bank.openModeBadge}
+          </span>
+        </div>
+      `
+          : ""
+      }
 
       <p style="margin:0;font-size:12.5px;color:var(--text-secondary);line-height:1.52;">
         ${bank.summary}
@@ -147,7 +176,7 @@ function renderBankCard(bank) {
           promo
             ? `<span class="promo-hint">${Icons.gift} ${promo.shortPromoHint}${hasPdf ? " · 附实拍PDF" : ""}</span>`
             : hasPdf
-            ? `<span class="promo-hint">${Icons.fileText} 含优缺点 · 逐屏实拍流程 PDF</span>`
+            ? `<span class="promo-hint">${Icons.fileText} 含优缺点 · 逐屏流程 PDF</span>`
             : `<span style="font-size:11.5px;color:var(--text-muted);">含优缺点对比 & 开户申请步骤</span>`
         }
         <span class="detail-arrow">看攻略 ${Icons.chevronRight}</span>

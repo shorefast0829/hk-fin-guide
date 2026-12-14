@@ -1,7 +1,8 @@
-import { Icons } from "./components/icons.js?v=4.0";
-import { PROMO_LIST } from "./data/promos.config.js?v=4.0";
-import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=4.0";
-import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=4.0";
+import { Icons } from "./components/icons.js?v=5.0";
+import { PROMO_LIST } from "./data/promos.config.js?v=5.0";
+import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=5.0";
+import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=5.0";
+import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=5.0";
 import {
   DOCK_TABS,
   renderHeader,
@@ -11,19 +12,19 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=4.0";
+} from "./components/ui.js?v=5.0";
 import {
   syncFilterLiquidGlider,
   syncSegmentedGlider,
   syncDockGlider,
   applyDirectionalSlide
-} from "./components/liquidMorph.js?v=4.0";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=4.0";
-import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=4.0";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=4.0";
-import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=4.0";
-import { renderPromosView, renderPromoCoupon } from "./views/PromosView.js?v=4.0";
-import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=4.0";
+} from "./components/liquidMorph.js?v=5.0";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=5.0";
+import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=5.0";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=5.0";
+import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=5.0";
+import { renderPromosView, renderPromoCoupon } from "./views/PromosView.js?v=5.0";
+import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=5.0";
 
 const state = {
   theme: localStorage.getItem("hk_fin_theme_za") || "light",
@@ -203,9 +204,9 @@ function renderRouteView() {
   const stage = ensurePersistentShell(route.dockTab);
   if (!stage) return;
 
-  // 进入新的银行详情页时默认先展现「线上申请」
+  // 进入新的银行详情页时按该行推荐主路径定位（如信银国际线上已关、花旗纯线下、建亚推荐线下则默认定位至 offline，其余默认 online）
   if (route.view === "bankDetail" && state._lastBankId !== route.id) {
-    state.bankApplyTab = "online";
+    state.bankApplyTab = BANK_GUIDES_MAP[route.id]?.defaultApplyTab || "online";
     state._lastBankId = route.id;
   }
 
@@ -237,7 +238,7 @@ function renderRouteView() {
       break;
     case "banks":
     default:
-      updateHeaderTitle("香港银行");
+      updateHeaderTitle("港澳银行");
       html = renderBanksView(state);
       break;
   }

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-零依赖独立单文件打包器 v4.0 (100% 使用 D 盘存储与缓存)
-包含全部 34 个真实官方品牌 Logo Base64 内联、双主题 SF 标志与 6 份开户实拍攻略数据
+零依赖独立单文件打包器 v5.0 (100% 使用 D 盘存储与缓存)
+包含全部 36 个真实官方品牌 Logo Base64 内联、双主题 SF 标志与 17 家港澳银行开户实拍攻略数据
 """
 import base64
 import glob
@@ -99,7 +99,7 @@ def main():
     out_path = os.path.join(ROOT, "港卡港美股_独立离线运行版.html")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html)
-    print(f"Standalone v4.0 offline bundle built: {out_path} ({os.path.getsize(out_path) // 1024} KB)")
+    print(f"Standalone v5.0 offline bundle built: {out_path} ({os.path.getsize(out_path) // 1024} KB)")
 
 if __name__ == "__main__":
     main()

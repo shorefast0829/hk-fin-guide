@@ -1,9 +1,9 @@
-import { Icons } from "./icons.js?v=4.0";
-import { SITE_OWNER } from "../data/promos.config.js?v=4.0";
-import { syncDockGlider } from "./liquidMorph.js?v=4.0";
+import { Icons } from "./icons.js?v=5.0";
+import { SITE_OWNER } from "../data/promos.config.js?v=5.0";
+import { syncDockGlider } from "./liquidMorph.js?v=5.0";
 
 export const DOCK_TABS = [
-  { id: "banks", hash: "#/banks", label: "香港银行", title: "香港银行", icon: Icons.bank },
+  { id: "banks", hash: "#/banks", label: "港澳银行", title: "港澳银行", icon: Icons.bank },
   { id: "brokers", hash: "#/brokers", label: "香港券商", title: "香港券商", icon: Icons.broker },
   { id: "promos", hash: "#/promos", label: "优惠", title: "优惠", icon: Icons.gift, badgeKey: true },
   { id: "remit", hash: "#/remit", label: "出入金", title: "出入金", icon: Icons.exchange }
@@ -119,7 +119,7 @@ export function openContactModal(platformLabel = "") {
   });
 }
 
-export function renderHeader(theme, pageTitle = "香港银行") {
+export function renderHeader(theme, pageTitle = "港澳银行") {
   return `
     <header class="lg-header" id="persistent-header">
       <div class="header-bar">

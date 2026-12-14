@@ -1,10 +1,10 @@
-import { Icons } from "../components/icons.js?v=4.0";
-import { getBankById } from "../data/banks.data.js?v=4.0";
-import { BROKERS_DATA } from "../data/brokers.data.js?v=4.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=4.0";
-import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=4.0";
-import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=4.0";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=4.0";
+import { Icons } from "../components/icons.js?v=5.0";
+import { getBankById } from "../data/banks.data.js?v=5.0";
+import { BROKERS_DATA } from "../data/brokers.data.js?v=5.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=5.0";
+import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=5.0";
+import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=5.0";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=5.0";
 
 export function renderBankFeeResultBox(bankId, balanceHkd, spendHkd) {
   const res = calculateBankEmbeddedCost(bankId, balanceHkd, spendHkd);
@@ -19,7 +19,7 @@ export function renderBankFeeResultBox(bankId, balanceHkd, spendHkd) {
           </strong>
         </div>
         <div class="fx-stat-card">
-          <span>同名电汇回内地手续费</span>
+          <span>同名汇回内地手续费</span>
           <strong style="color:${res.wireFee === 0 ? "var(--za-green-dark)" : "var(--text-primary)"};">
             ${res.wireFee === 0 ? "HK$0 免汇费" : `约 HK$${res.wireFee} / 笔`}
           </strong>
@@ -28,13 +28,13 @@ export function renderBankFeeResultBox(bankId, balanceHkd, spendHkd) {
           res.depositAprEst > 0
             ? `
           <div class="fx-stat-card" style="grid-column:span 2;">
-            <span>💰 存 HK$${Number(balanceHkd || 0).toLocaleString()} 预计年度存款收益（参考日常年化 ${(res.depositAprEst * 100).toFixed(1)}%）</span>
+            <span>💰 存 HK$${Number(balanceHkd || 0).toLocaleString()} 预计年度存款收益（参考年化 ${(res.depositAprEst * 100).toFixed(1)}%）</span>
             <strong style="color:var(--accent-amber);">+ HK$${res.depositAnnualInterest.toFixed(0)} / 年</strong>
           </div>
         `
             : `
           <div class="fx-stat-card">
-            <span>扣账卡消费回赠估值</span>
+            <span>消费回赠估值</span>
             <strong style="color:var(--za-green-dark);">+ HK$${res.cashback.toFixed(1)}</strong>
           </div>
           <div class="fx-stat-card">
@@ -54,7 +54,7 @@ export function renderBankFeeResultBox(bankId, balanceHkd, spendHkd) {
 }
 
 /**
- * 渲染单侧开户申请面板（严格顺序：①必备材料勾选 → ②线上打开PDF图文入口 → ③分步操作流程）
+ * 渲染单侧开户申请面板（严格顺序：①必备材料勾选 → ②打开PDF图文入口 → ③分步操作流程）
  */
 function renderApplyChannelPane(channelData, checkedIds, channelKey) {
   if (!channelData) return "";
@@ -97,7 +97,7 @@ function renderApplyChannelPane(channelData, checkedIds, channelKey) {
           .join("")}
       </div>
 
-      <!-- 2. 线上申请专属：PDF 逐屏实拍图文文件打开入口（绝不在网页直接铺图片，点开 PDF 才能看见实拍图！） -->
+      <!-- 2. PDF 逐屏实拍图文文件打开入口（绝不在网页直接铺图片，点开 PDF 才能看见实拍图！） -->
       ${
         pdf
           ? `
@@ -105,7 +105,7 @@ function renderApplyChannelPane(channelData, checkedIds, channelKey) {
           <div style="display:flex;align-items:flex-start;gap:11px;margin-bottom:10px;">
             <div class="pdf-icon-badge">${Icons.fileText}</div>
             <div style="min-width:0;flex:1;">
-              <span class="tag-badge badge-emerald" style="margin-bottom:4px;">📄 官方App逐屏实拍图文 PDF</span>
+              <span class="tag-badge badge-emerald" style="margin-bottom:4px;">📄 官方/实拍逐屏图文 PDF</span>
               <strong style="display:block;font-size:14px;line-height:1.35;">${pdf.title}</strong>
               <p style="margin:3px 0 0;font-size:11.5px;color:var(--text-secondary);line-height:1.45;">
                 ${pdf.desc}
@@ -151,6 +151,29 @@ function renderApplyChannelPane(channelData, checkedIds, channelKey) {
   `;
 }
 
+function renderModeNoticeBanner(guide) {
+  if (!guide?.modeNotice) return "";
+  const isTwoStage = guide.openMode === "online_to_offline" || guide.openMode === "online_hk_activate";
+  const isClosed = guide.openMode === "offline_now" || guide.openMode === "offline_only";
+
+  const borderCol = isClosed
+    ? "rgba(244, 63, 94, 0.35)"
+    : isTwoStage
+    ? "rgba(245, 158, 11, 0.42)"
+    : "rgba(0, 196, 125, 0.32)";
+  const bgCol = isClosed
+    ? "rgba(244, 63, 94, 0.08)"
+    : isTwoStage
+    ? "rgba(245, 158, 11, 0.10)"
+    : "rgba(0, 196, 125, 0.08)";
+
+  return `
+    <div style="padding:11px 13px;border-radius:14px;border:1px solid ${borderCol};background:${bgCol};font-size:12px;line-height:1.55;color:var(--text-primary);margin-bottom:13px;">
+      ${guide.modeNotice}
+    </div>
+  `;
+}
+
 export function renderBankDetailView(bankId, state) {
   const bank = getBankById(bankId);
   if (!bank) {
@@ -158,7 +181,7 @@ export function renderBankDetailView(bankId, state) {
       <main class="page-container">
         <div class="lg-surface section-card" style="text-align:center;">
           <h3>未找到该银行信息</h3>
-          <button class="lg-btn lg-btn-primary" data-nav="#/banks">返回香港银行列表</button>
+          <button class="lg-btn lg-btn-primary" data-nav="#/banks">返回港澳银行列表</button>
         </div>
       </main>
     `;
@@ -169,9 +192,18 @@ export function renderBankDetailView(bankId, state) {
   const supportedBrokers = BROKERS_DATA.filter((br) => br.eddaBanks.includes(bank.id));
 
   const isDigital = guide ? guide.isDigital : bank.categories.includes("digital");
-  // 当前选中的申请通道：数字银行恒为 online；传统银行支持 online <-> offline 丝滑左右滑动
-  const applyTab = isDigital ? "online" : state.bankApplyTab || "online";
+  // 当前选中的申请通道：数字银行恒为 online；实体银行支持 online <-> offline 丝滑左右滑动
+  const applyTab = isDigital ? "online" : state.bankApplyTab || guide?.defaultApplyTab || "online";
   const slideOffset = applyTab === "offline" ? "-50%" : "0%";
+
+  const onlineTabText =
+    guide?.onlineTabLabel || `📱 线上申请${guide?.onlineApply?.pdfGuide ? " (含实拍PDF)" : ""}`;
+  const offlineTabText = guide?.offlineTabLabel || "🏦 线下网点申请";
+
+  const digitalModeBadge =
+    guide?.openMode === "online_hk_activate"
+      ? `<span class="tag-badge badge-amber">线上填表 + 90天赴港激活 · 无线下网点</span>`
+      : `<span class="tag-badge badge-emerald">纯线上数字银行 · 无线下网点</span>`;
 
   const balVal = state.bankCalcBalance ?? 10000;
   const spendVal = state.bankCalcSpend ?? 5000;
@@ -182,7 +214,7 @@ export function renderBankDetailView(bankId, state) {
       <!-- 顶部返回与分享栏 -->
       <div class="detail-nav-bar">
         <button class="lg-btn" data-nav="#/banks">
-          ${Icons.arrowLeft} 香港银行列表
+          ${Icons.arrowLeft} 港澳银行列表
         </button>
         <button class="lg-btn" data-share-title="${bank.name}优缺点与线上线下开户全攻略">
           ${Icons.share} 分享攻略
@@ -196,14 +228,27 @@ export function renderBankDetailView(bankId, state) {
             ${renderRealLogo(bank.id, bank.logoText, bank.logoGradient, 54)}
             <div class="entity-title-box">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="tag-badge ${isDigital ? "badge-emerald" : "badge-indigo"}">${isDigital ? "数字银行" : "实体银行"}</span>
                 <span class="tag-badge ${bank.badgeStyle}">${bank.typeBadge}</span>
-                ${guide?.bankCode ? `<span class="tag-badge badge-indigo">银行编号 ${guide.bankCode}</span>` : ""}
+                ${guide?.bankCode ? `<span class="tag-badge badge-indigo">编号 ${guide.bankCode}</span>` : ""}
               </div>
               <h2 style="margin:0;font-size:19px;">${bank.name}</h2>
               <p class="entity-subtitle">${bank.friendlyScore} · ${bank.accountTier}</p>
             </div>
           </div>
         </div>
+
+        ${
+          bank.openModeBadge
+            ? `
+          <div style="margin-bottom:8px;">
+            <span class="tag-badge ${bank.openModeStyle || "badge-emerald"}" style="font-size:11.5px;padding:4px 10px;white-space:normal;max-width:100%;line-height:1.4;">
+              ${bank.openModeBadge}
+            </span>
+          </div>
+        `
+            : ""
+        }
 
         <p style="margin:0;font-size:12.5px;color:var(--text-secondary);line-height:1.58;">
           ${guide?.strategySummary || bank.summary}
@@ -251,40 +296,44 @@ export function renderBankDetailView(bankId, state) {
       }
 
       <!-- ====================================================================
-           第二核心模块：【开户申请】（传统行分线上/线下真滑动切换，数字行仅线上）
-           内部严格顺序：必备材料 → PDF图文入口(线上) → 详细步骤
+           第二核心模块：【开户申请】
+           - 实体银行分线上/线下（明确区分“双独立路径” vs “①线上申请预审 + ②线下网点激活” vs “线上已关/纯线下”）
+           - 数字银行仅线上（明确标注“纯线上在港直开” vs “线上填表 + 90天内赴港境内激活”）
+           内部严格顺序：必备材料 → PDF图文入口 → 详细步骤
            ==================================================================== -->
       ${
         guide
           ? `
         <section class="lg-surface section-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-            <h3 class="section-title" style="margin:0;">${Icons.fileText} 二、开户申请指南</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 class="section-title" style="margin:0;">${Icons.fileText} 二、开户申请与激活指南</h3>
             ${
               isDigital
-                ? `<span class="tag-badge badge-emerald">纯线上数字银行 · 无线下网点</span>`
-                : `<span style="font-size:11px;color:var(--text-muted);">支持左右滑动切换</span>`
+                ? digitalModeBadge
+                : `<span style="font-size:11px;color:var(--text-muted);">点击或滑动切换阶段/渠道</span>`
             }
           </div>
+
+          ${renderModeNoticeBanner(guide)}
 
           ${
             isDigital
               ? renderApplyChannelPane(guide.onlineApply, checkedIds, "online")
               : `
-            <!-- 传统银行：线上申请 <-> 线下申请 真·滑动分段开关 + 双轨横向滑动面板 -->
+            <!-- 实体银行：线上申请/预审 <-> 线下网点申请/激活 真·滑动分段开关 + 双轨横向滑动面板 -->
             <div class="lg-segmented" id="bank-apply-seg" style="margin-bottom:14px;">
               <div class="lg-seg-glider" id="bank-apply-glider"></div>
               <button
                 class="lg-seg-btn ${applyTab === "online" ? "active" : ""}"
                 data-bank-apply-tab="online"
               >
-                📱 线上申请${guide.onlineApply?.pdfGuide ? " (含实拍PDF)" : ""}
+                ${onlineTabText}
               </button>
               <button
                 class="lg-seg-btn ${applyTab === "offline" ? "active" : ""}"
                 data-bank-apply-tab="offline"
               >
-                🏦 线下网点申请
+                ${offlineTabText}
               </button>
             </div>
 

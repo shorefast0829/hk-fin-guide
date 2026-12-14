@@ -14,7 +14,7 @@ export const BANK_PRACTICAL_MAP = {
       wireLabel: "汇丰电汇内地约 HK$115/笔（小额推荐蓝狮子刷卡或转中银）",
       debitCashbackRate: 0.004,
       debitFtfRate: 0,
-      debitNote: "蓝狮子万事达卡内地绑微信/支付宝(≤¥200免3%)：0货转费 + 倒赚 0.4% 无上限现金回赠！"
+      debitNote: "蓝狮子万事达卡可绑微信/支付宝/Apple Pay，且内地汇丰 ATM 取人民币免手续费！"
     },
     materials: [
       { id: "hsbc-1", title: "带 NFC 功能的智能手机 + 提前下好 HSBC HK App", desc: "支持过关前预填或抵港连香港网络直接 NFC 感应证件芯片开户" },
@@ -108,13 +108,13 @@ export const BANK_PRACTICAL_MAP = {
     difficulty: "⭐⭐⭐ 中等（与汇丰同集团标准，需合理理财用途证明）",
     xhsTip: "小红书实操避坑：恒生与汇丰风控互通，已有汇丰户开恒生时会被问为什么还要开恒生，回答「看重恒生地铁网点便利及港股打新资金分仓管理」即可顺利通过。",
     calcConfig: {
-      minFreeBalance: 10000,
-      monthlyFeeBelow: 100,
+      minFreeBalance: 0,
+      monthlyFeeBelow: 0,
       wireToMainlandHkFee: 110,
-      wireLabel: "跨境电汇约 HK$110/笔；本地 FPS 互转完全免费",
+      wireLabel: "优进理财 HK$0 无低额结存服务费；支持跨境支付通免费入金",
       debitCashbackRate: 0.004,
       debitFtfRate: 0,
-      debitNote: "恒生多币种万事达扣账卡 12 币种直扣 0 外币转换费"
+      debitNote: "恒生多币种万事达扣账卡 12 币种直扣 0 外币转换费（注：暂不支持绑Apple Pay）"
     },
     materials: [
       { id: "hs-1", title: "提前在线预约恒生分行开户号", desc: "带好预约确认编号按时到店" },
@@ -147,12 +147,12 @@ export const BANK_PRACTICAL_MAP = {
     xhsTip: "小红书实操提示：纯内地身份目前基本只批 150 万港币门槛的 Citigold；如果你拿到了香港优才/高才身份证，直接手机下 App 开 Citi Plus 即可 0 门槛 0 管理费！",
     calcConfig: {
       minFreeBalance: 1500000,
-      monthlyFeeBelow: 300,
+      monthlyFeeBelow: 500,
       wireToMainlandHkFee: 0,
-      wireLabel: "Citigold 全球花旗同名电汇秒到 HK$0 免手续费",
+      wireLabel: "Citigold 18+国家海外花旗同名实时划转 HK$0 免手续费（国际客未满150万收HK$500/月）",
       debitCashbackRate: 0.004,
       debitFtfRate: 0,
-      debitNote: "Citigold 万事达卡全球花旗 ATM 取现免手续费"
+      debitNote: "Global Wallet 多币种钱包，全球花旗及万事达 ATM 取现免花旗手续费"
     },
     materials: [
       { id: "citi-1", title: "官网预约 Citigold 专属财富经理确认邮件/短信", desc: "花旗香港已精简零售网点，务必预约财富管理中心" },
@@ -202,13 +202,13 @@ export const BANK_PRACTICAL_MAP = {
     difficulty: "⭐⭐⭐ 中等（工银速汇口碑王，预约网点或内地50万见证）",
     xhsTip: "小红书实操避坑：柜台开户时一定看清申请表勾选的是「综合账户」（满1万免月费），不要误开成高门槛「理财金账户」！",
     calcConfig: {
-      minFreeBalance: 10000,
-      monthlyFeeBelow: 50,
+      minFreeBalance: 0,
+      monthlyFeeBelow: 0,
       wireToMainlandHkFee: 0,
-      wireLabel: "工银速汇陆港同名调拨免电报费，到账极快！",
+      wireLabel: "一般综合账户 HK$0 无管理费 · e账通关联内地工行两地互转免手续费！",
       debitCashbackRate: 0,
       debitFtfRate: 0,
-      debitNote: "港币+人民币双币银联提款卡 0 年费，券商银证转账老牌全覆盖"
+      debitNote: "内地工行 ATM 取现免手续费（汇率近银联），支持 ICBC Pay 扫银联码消费"
     },
     materials: [
       { id: "icbc-1", title: "工银亚洲 App / 官网提前提交「预约开户预填表」", desc: "拿到预审编号后按预约时段到分行柜台" },
@@ -243,10 +243,10 @@ export const BANK_PRACTICAL_MAP = {
       minFreeBalance: 0,
       monthlyFeeBelow: 0,
       wireToMainlandHkFee: 80,
-      wireLabel: "inMotion 基础户 HK$0 免管理费；电汇费透明",
-      debitCashbackRate: 0.005,
-      debitFtfRate: 0,
-      debitNote: "蓝色 inMotion 多币种万事达扣账卡免费寄内地，外币直扣免货转"
+      wireLabel: "账户 HK$0 免管理费；多币扣账卡全球万事达 ATM 取现免本行手续费",
+      debitCashbackRate: 0.04,
+      debitFtfRate: 0.0195,
+      debitNote: "多币扣账卡外币消费收1.95%转换费；GBA大湾区信用卡免外币签账费且返现4%~10%"
     },
     materials: [
       { id: "cnc-1", title: "人在香港境内开启 GPS + 下载「inMotion 动感银行」App", desc: "全程纯线上提交（除非名字与敏感名单重名才需去网点补签）" },
@@ -291,6 +291,36 @@ export const BANK_PRACTICAL_MAP = {
       { id: "livi-2", title: "香港居民身份证（或符合阶段性访港开放的内地身份证+通行证+出入境PDF）", desc: "以 App 首页当前开放证件选项为准" },
       { id: "livi-3", title: "实名手机号 + 电子邮箱", desc: "接收开户动态码" }
     ]
+  },
+  welab: {
+    difficulty: "⭐ 极易（人在香港纯线上 25 屏提交 · 免通行证验证）",
+    xhsTip: "实操亮点：汇立银行外汇汇率极优且全球汇款 0 手续费实时到账，五周年新客填渠道码刷万事达扣账卡享 10%~20% 现金回赠！",
+    calcConfig: {
+      minFreeBalance: 0,
+      monthlyFeeBelow: 0,
+      wireToMainlandHkFee: 0,
+      wireLabel: "永久 0 管理费 · 全球汇款 0 手续费实时到账，外汇点差极优",
+      debitCashbackRate: 0.1,
+      debitFtfRate: 0,
+      depositAprEst: 0.04,
+      debitNote: "港币活期活动高达 4%；新客万事达扣账卡消费基础 10% 回赠（存5万维持60天叠至20%）"
+    },
+    materials: []
+  },
+  airstar: {
+    difficulty: "⭐ 极易（小米+富途系数字银行 · 在港 5 分钟纯线上提交）",
+    xhsTip: "实操亮点：天星银行与同名富途证券银证转账完全免费且最快 5 分钟到账，出入境记录 PDF 支持 7 天内补交！",
+    calcConfig: {
+      minFreeBalance: 0,
+      monthlyFeeBelow: 0,
+      wireToMainlandHkFee: 30,
+      wireLabel: "永久 0 管理费 · 跨境汇款至内地每笔 30 港币 / 4 美元 / 30 人民币",
+      debitCashbackRate: 0,
+      debitFtfRate: 0,
+      depositAprEst: 0.035,
+      debitNote: "富途证券独家银证转账免费 5 分钟到账；Visa 白金卡香港 ATM 免费（非港 ATM 3%）"
+    },
+    materials: []
   }
 };
 
@@ -369,7 +399,7 @@ export const BROKER_PRACTICAL_MAP = {
   },
   elephantsec: {
     difficulty: "⭐⭐⭐ 中等（光大系中资稳健背景，需同名港卡与地址证明）",
-    xhsTip: "小红书区分贴士：这家是光大证券数码金融旗下的「大象证券」；如果你想找的是小米+富途旗下的 0 管理费银行，请看【香港银行 - 大象银行 EleBank】！",
+    xhsTip: "小红书区分贴士：这家是光大证券数码金融旗下的「大象证券」；如果你想找的是小米+富途旗下的 0 管理费银行，请看【港澳银行 - 大象银行 EleBank / 天星银行】！",
     materials: [
       { id: "es-1", title: "有效身份证件 + 近 3 个月地址证明（信用卡单/水电单）", desc: "传统中资券商数码平台标准合规 KYC 文件" },
       { id: "es-2", title: "本人同名香港银行卡首笔入金 ≥ HK$10,000 认证", desc: "用于完成香港证监会要求的非面对面银行同名见证" }
