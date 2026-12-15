@@ -1,9 +1,9 @@
-import { Icons } from "./components/icons.js?v=8.2";
-import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=8.2";
-import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=8.2";
-import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=8.2";
-import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=8.2";
-import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=8.2";
+import { Icons } from "./components/icons.js?v=8.6";
+import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=8.6";
+import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=8.6";
+import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=8.6";
+import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=8.6";
+import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=8.6";
 import {
   DOCK_TABS,
   renderHeader,
@@ -13,25 +13,25 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=8.2";
+} from "./components/ui.js?v=8.6";
 import {
   syncFilterLiquidGlider,
   syncSegmentedGlider,
   syncDockGlider,
   applyDirectionalSlide
-} from "./components/liquidMorph.js?v=8.2";
+} from "./components/liquidMorph.js?v=8.6";
 import {
   initSmartIngestStore,
   openSmartIngestModal,
   deleteIngestionById,
   launchDoubaoWithLink
-} from "./components/smartIngest.js?v=8.2";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.5";
-import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=8.2";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.5";
-import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=8.2";
-import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=8.2";
-import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=8.2";
+} from "./components/smartIngest.js?v=8.6";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.6";
+import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=8.6";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.6";
+import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=8.6";
+import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=8.6";
+import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=8.6";
 
 // 启动即激活防点击劫持（Anti-Clickjacking）
 enforceAntiFraming();

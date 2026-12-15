@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=8.2";
-import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=8.2";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.2";
-import { renderRealLogo } from "../components/ui.js?v=8.2";
+import { Icons } from "../components/icons.js?v=8.6";
+import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=8.6";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.6";
+import { renderRealLogo } from "../components/ui.js?v=8.6";
 
 export function renderBrokerCardsHtml(brokerCategory, brokerSearch) {
   const keyword = (brokerSearch || "").trim().toLowerCase();
@@ -32,7 +32,7 @@ export function renderBrokersView(state) {
           <span style="font-size:12px;color:var(--za-green-dark);font-weight:700;">最高 HK$50万 ICF赔偿保障</span>
         </div>
         <div style="font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:10px;">
-          11 大主流港美券商
+          14 大主流港美券商
         </div>
 
         <div class="za-quick-actions" style="padding-top:4px;">
@@ -60,7 +60,7 @@ export function renderBrokersView(state) {
         <input
           type="search"
           id="broker-search-input"
-          placeholder="搜索盈立、长桥、富途、复星、无需存量、美债..."
+          placeholder="搜索盈立、腾达、复星、致富、贝塔、长桥、富途..."
           value="${brokerSearch.replace(/"/g, "&quot;")}"
         />
       </div>
@@ -92,7 +92,7 @@ function renderBrokerCard(br) {
   return `
     <article class="lg-surface lg-interactive entity-card has-promo-banner" data-nav="#/broker/${br.id}">
       <div class="entity-banner-backdrop" aria-hidden="true">
-        <img class="entity-banner-img" src="./public/banners/${br.id}.jpg?v=8.5" alt="" loading="lazy" />
+        <img class="entity-banner-img" src="./public/banners/${br.id}.jpg?v=8.6" alt="" loading="lazy" />
       </div>
       <div class="entity-card-top">
         <div class="entity-identity">

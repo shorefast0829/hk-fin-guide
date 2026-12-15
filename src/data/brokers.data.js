@@ -4,7 +4,7 @@
  */
 
 export const BROKER_CATEGORIES = [
-  { id: "all", label: "全部券商 (11)" },
+  { id: "all", label: "全部券商 (14)" },
   { id: "zero_comm", label: "港美终生免佣" },
   { id: "top_tech", label: "互联网顶流" },
   { id: "low_platform", label: "低平台费/包月" },
@@ -77,6 +77,68 @@ export const BROKERS_DATA = [
     eddaBanks: ["hsbc", "bochk", "hangseng", "sc", "ccba", "icbca", "cmbwl", "cncbi", "zabank"]
   },
   {
+    id: "tengda",
+    name: "腾达证券 (GigaMoney)",
+    shortName: "腾达证券",
+    logoText: "腾达",
+    logoGradient: "linear-gradient(135deg, #0284c7, #06b6d4)",
+    licenseBadge: "香港持牌法团 · SFC 中央编号 AAB856",
+    badgeStyle: "badge-cyan",
+    categories: ["zero_comm", "top_tech"],
+    recommendScore: "9.6 / 10",
+    hkCommShort: "终生 HK$0 免佣",
+    hkPlatformShort: "HK$15 / 笔",
+    usCommShort: "终生 US$0 免佣",
+    usPlatformShort: "US$0.005/股 (最低$1)",
+    minDepositShort: "HK$10,000 激活账户",
+    summary: "香港证监会正规持牌互联网券商（中央编号 AAB856，官方 App：GigaMoney），目前仍支持中国内地居民凭有效身份证纯线上直开！主打港美股终身 0 佣金，eDDA 与 FPS 出入金极速流畅。",
+    calcModel: {
+      hkCommRate: 0,
+      hkCommMin: 0,
+      hkPlatformFixed: 15,
+      usCommPerShare: 0,
+      usCommMin: 0,
+      usPlatformPerShare: 0.005,
+      usPlatformMin: 1,
+      note: "港股与美股均享终身 0 佣金，港股平台费 HK$15/笔、美股 $0.005/股（最低 $1/笔）"
+    },
+    kpis: [
+      { label: "港股佣金+平台费", value: "终身 0 佣 + HK$15/笔" },
+      { label: "美股佣金+平台费", value: "终身 0 佣 + US$0.005/股" },
+      { label: "香港证监会牌照", value: "中央编号 AAB856" },
+      { label: "内地居民开户", value: "支持身份证纯线上极速开户" }
+    ],
+    advantages: [
+      {
+        title: "内地居民线上直开友好：无需亲临香港柜台",
+        desc: "在多家大券商收紧内地新客背景下，腾达证券（GigaMoney）支持中国内地居民凭有效二代身份证与内地银行卡辅助核验在线提交，1–3 个工作日即可批复。"
+      },
+      {
+        title: "港美股双市场终身 0 佣金 + 透明平台费",
+        desc: "港股终身免佣仅收 HK$15/笔平台费，美股终身免佣仅收 US$0.005/股（最低 US$1/笔），同时支持美股期权交易（约 $0.3 佣金 + $0.1 平台费/张）。"
+      },
+      {
+        title: "香港证监会隔离托管 + 港卡 eDDA / FPS 无损充提",
+        desc: "客户资产严格隔离托管于持牌银行账户，支持绑定众安银行、汇丰、中银香港等本人同名港卡通过 FPS 转数快或 eDDA 免费极速出入金。"
+      }
+    ],
+    openConditions: [
+      { key: "年龄与身份", val: "年满 18 周岁，持有效期内中国内地居民身份证" },
+      { key: "实名核验材料", val: "内地身份证正反面拍摄 + 人脸活体识别 + 本人内地银行卡（仅作身份核验用）" },
+      { key: "开户审核时效", val: "在线填写个人资料与 KYC 风险问卷，通常 1 ~ 3 个工作日完成审核" },
+      { key: "同名港卡要求", val: "后续出入金须绑定本人同名香港银行账户（推荐中银、汇丰、众安等走 FPS / eDDA）" }
+    ],
+    feeDetails: [
+      { key: "港股交易佣金", val: "终身 HK$0 免佣" },
+      { key: "港股平台使用费", val: "固定 HK$15 / 笔（另含香港印花税 0.1% 等交易所刚性规费）" },
+      { key: "美股交易佣金", val: "终身 US$0 免佣" },
+      { key: "美股平台使用费", val: "US$0.005 / 股，最低 US$1.00 / 笔" },
+      { key: "美股期权费率", val: "参考约 US$0.30/张佣金 + US$0.10/张平台费（以 App 公示为准）" },
+      { key: "出入金手续费", val: "同名香港银行卡 FPS 转数快 / eDDA 入金 HK$0 免费" }
+    ],
+    eddaBanks: ["hsbc", "bochk", "hangseng", "sc", "ccba", "icbca", "cmbwl", "zabank"]
+  },
+  {
     id: "fosun",
     name: "复星国际证券 (星财富)",
     shortName: "复星国际证券",
@@ -134,6 +196,129 @@ export const BROKERS_DATA = [
       { key: "闲钱理财（星现金）", val: "支持0申赎费自动认购高息港元/美元货币基金，买股时直接当购买力使用" }
     ],
     eddaBanks: ["hsbc", "bochk", "hangseng", "sc", "ccba", "icbca", "cmbwl", "cncbi"]
+  },
+  {
+    id: "chief",
+    name: "致富证券 (Chief 致富通)",
+    shortName: "致富证券",
+    logoText: "致富",
+    logoGradient: "linear-gradient(135deg, #047857, #d97706)",
+    licenseBadge: "1979年香港老牌 · SFC 中央编号 AAE216",
+    badgeStyle: "badge-emerald",
+    categories: ["zero_comm", "low_platform"],
+    recommendScore: "9.6 / 10",
+    hkCommShort: "0.0288% (免最低佣)",
+    hkPlatformShort: "HK$15 / 笔",
+    usCommShort: "终生 US$0 免佣",
+    usPlatformShort: "US$0.008/股 (最低$0.99)",
+    minDepositShort: "HK$10,000 或绑定港卡 eDDA",
+    summary: "创立于 1979 年的香港 45 年本土老牌实力券商（中央编号 AAE216，官方 App：致富通），支持内地居民身份证+同名港卡合规开户！港股免最低佣金限制、美股终生0佣，月供股票与现金打新口碑极佳。",
+    calcModel: {
+      hkCommRate: 0.000288,
+      hkCommMin: 0,
+      hkPlatformFixed: 15,
+      usCommPerShare: 0,
+      usCommMin: 0,
+      usPlatformPerShare: 0.008,
+      usPlatformMin: 0.99,
+      note: "港股 0.0288% 且全免最低佣金 + HK$15/笔平台费；美股终生 0 佣 + $0.008/股（最低 $0.99）"
+    },
+    kpis: [
+      { label: "港股佣金+平台费", value: "0.0288%免低佣 + HK$15/笔" },
+      { label: "美股佣金+平台费", value: "终生 0 佣 + 最低 US$0.99" },
+      { label: "香港证监会牌照", value: "1979年成立 · 编号 AAE216" },
+      { label: "存仓/不动户费", value: "HK$0 全免 · 免费LV1行情" }
+    ],
+    advantages: [
+      {
+        title: "香港 45 年本土老牌券商：安全稳健 + 零存仓/零不动户费",
+        desc: "成立于 1979 年，全港拥有多家实体分行网点，财务实力雄厚；免收存仓费与账户闲置管理费，赠送免费港美股 LV1 实时行情报价。"
+      },
+      {
+        title: "港股全免最低佣金限制 + 美股终生 0 佣金",
+        desc: "港股网上交易佣金仅 0.0288% 且不设最低佣金门槛（小额买卖超友好），美股终生 0 佣金、平台费每笔低至 US$0.99，同时支持港美股月供定投优惠。"
+      },
+      {
+        title: "支持暗盘交易与 IPO 现金免手续费打新",
+        desc: "支持自有暗盘交易（佣金 0.0588% + 平台费 HK$15/笔），新股现金认购常免手续费，融资（孖展）认购支持最高 10 倍杠杆。"
+      }
+    ],
+    openConditions: [
+      { key: "身份与证件", val: "年满 18 周岁，持有效中国内地居民身份证" },
+      { key: "网络环境提示", val: "在「致富通」App 在线注册申请时需使用香港或海外网络环境（下户后日常交易无限制）" },
+      { key: "同名港卡与激活", val: "须绑定本人同名香港银行卡（如中银、汇丰、众安）完成 eDDA 授权，或满足 HK$10,000 入金要求激活账户" },
+      { key: "App 下载方式", val: "通过港/美区 Apple App Store 或致富官网下载「致富通 (Chief Trade)」" }
+    ],
+    feeDetails: [
+      { key: "港股网上交易佣金", val: "0.0288%（全免最低佣金限制）" },
+      { key: "港股及暗盘平台费", val: "HK$15 / 笔（暗盘交易佣金 0.0588%）" },
+      { key: "美股交易佣金", val: "终生 US$0 免佣" },
+      { key: "美股平台使用费", val: "US$0.008 / 股，每笔最低 US$0.99（上限成交额 3%，另含清算费 $0.003/股）" },
+      { key: "IPO 打新与月供", val: "现金认购常免手续费，最高 10 倍孖展；港美股月供享免佣免平台费优惠" },
+      { key: "存仓费与不动户费", val: "HK$0 全免" }
+    ],
+    eddaBanks: ["hsbc", "bochk", "hangseng", "sc", "ccba", "icbca", "cmbwl", "cncbi", "zabank"]
+  },
+  {
+    id: "beta",
+    name: "贝塔国际证券 (Beta Int'l)",
+    shortName: "贝塔证券",
+    logoText: "贝塔",
+    logoGradient: "linear-gradient(135deg, #4338ca, #6366f1)",
+    licenseBadge: "1992年持牌 · SFC 1/4号牌 (ABN652)",
+    badgeStyle: "badge-indigo",
+    categories: ["zero_comm", "top_tech"],
+    recommendScore: "9.4 / 10",
+    hkCommShort: "活动期 HK$0 免佣",
+    hkPlatformShort: "HK$15 / 笔",
+    usCommShort: "活动期 US$0 免佣",
+    usPlatformShort: "US$0.005/股 (最低$1)",
+    minDepositShort: "首笔入金 ≥ HK$10,000 激活",
+    summary: "成立于 1992 年的香港证监会持牌老牌券商（中央编号 ABN652，持 1/4 号牌，官方 App：贝塔国际），支持中国内地居民凭身份证免地址证明线上极速开户，港美股常享终身免佣与低门槛入金体验。",
+    calcModel: {
+      hkCommRate: 0,
+      hkCommMin: 0,
+      hkPlatformFixed: 15,
+      usCommPerShare: 0,
+      usCommMin: 0,
+      usPlatformPerShare: 0.005,
+      usPlatformMin: 1,
+      note: "港美股新客活动期享终身免佣，仅按标准收取平台费及交易所第三方规费"
+    },
+    kpis: [
+      { label: "港股佣金+平台费", value: "新客免佣 + HK$15/笔" },
+      { label: "美股佣金+平台费", value: "新客免佣 + US$0.005/股" },
+      { label: "香港证监会牌照", value: "1992年成立 · 编号 ABN652" },
+      { label: "内地线上开户", value: "身份证免地址证明极速批" }
+    ],
+    advantages: [
+      {
+        title: "30 余年香港持牌底蕴 + 互联网极速开户体验",
+        desc: "创立于 1992 年，持有香港证监会 1 号（证券交易）与 4 号（就证券提供意见）牌照，兼具老牌机构稳健度与「贝塔国际」App 现代交易体验。"
+      },
+      {
+        title: "支持内地身份证免地址证明线上直申",
+        desc: "中国内地居民凭有效身份证即可在线完成开户资料填写与审核，流程简洁，免去繁琐的纸质地址证明。"
+      },
+      {
+        title: "支持同名香港银行卡 FPS 转数快极速出入金",
+        desc: "对接主流香港实体银行及数字银行，支持通过 FPS 转数快或本地银行转账快捷入金，首次一次性转入 ≥ HK$10,000 即可激活账户与新客迎新礼。"
+      }
+    ],
+    openConditions: [
+      { key: "身份与证件", val: "年满 18 周岁，持有效中国内地居民身份证" },
+      { key: "地址证明要求", val: "通常免地址证明，凭身份证在线填写资料即可提交审核" },
+      { key: "首次入金激活", val: "须通过本人同名香港银行账户或其他境外银行账户，首次一次性转账 ≥ HK$10,000（或等值外币）激活账户" },
+      { key: "转账方式", val: "支持香港本地银行转账与转数快 FPS" }
+    ],
+    feeDetails: [
+      { key: "港股交易佣金", val: "新客活动常享终身 HK$0 免佣（以 App 最新公示为准）" },
+      { key: "港股平台使用费", val: "参考 HK$15 / 笔（另含印花税 0.1%、联交所交易费 0.00565%、证监会征费 0.0027% 等刚性规费）" },
+      { key: "美股交易佣金", val: "新客活动常享终身 US$0 免佣" },
+      { key: "美股平台使用费", val: "参考 US$0.005 / 股（最低 US$1.00 / 笔）" },
+      { key: "出入金手续费", val: "本人同名港卡 FPS 转数快免费入金" }
+    ],
+    eddaBanks: ["hsbc", "bochk", "hangseng", "sc", "ccba", "icbca", "cmbwl", "zabank"]
   },
   {
     id: "longbridge",
