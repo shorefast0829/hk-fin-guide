@@ -1,0 +1,37 @@
+name: Sync Official China Bank FX Rates
+
+on:
+  schedule:
+    # 北京时间 07:00 - 23:00（跨境支付通服务时段）工作日每 15 分钟同步一次银行官网实时牌价
+    - cron: '*/15 23,0-15 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-fx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch official BOC/CMB/ABC/CCB spot selling rates
+        run: python scripts/fetch_live_fx.py
+
+      - name: Commit updated live_fx.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet public/live_fx.json; then
+            git add public/live_fx.json
+            git commit -m "chore(fx): auto-sync official bank spot selling rates"
+            git push
+          else
+            echo "No FX rate change detected."
+          fi

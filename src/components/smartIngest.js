@@ -1,7 +1,8 @@
-import { Icons } from "./icons.js?v=7.0";
-import { BANKS_DATA } from "../data/banks.data.js?v=7.0";
-import { BROKERS_DATA } from "../data/brokers.data.js?v=7.0";
-import { showToast, copyText } from "./ui.js?v=7.0";
+import { Icons } from "./icons.js?v=8.0";
+import { BANKS_DATA } from "../data/banks.data.js?v=8.0";
+import { BROKERS_DATA } from "../data/brokers.data.js?v=8.0";
+import { showToast, copyText } from "./ui.js?v=8.0";
+import { escapeHtml, sanitizeSafeUrl } from "./securityGuard.js?v=8.0";
 
 const LOCAL_STORAGE_KEY = "hk_fin_smart_ingestions_v6";
 const DOUBAO_CHAT_URL = "https://www.doubao.com/chat/";
@@ -280,22 +281,23 @@ export function renderIngestedUpdatesSection(targetType, targetId) {
 
       <div style="display:flex;flex-direction:column;gap:10px;">
         ${list
-          .map(
-            (item) => `
+          .map((item) => {
+            const safeUrl = sanitizeSafeUrl(item.sourceUrl);
+            return `
           <div style="padding:12px;border-radius:14px;background:var(--za-green-soft);position:relative;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-              <span class="tag-badge badge-emerald">${item.platformLabel} · ${item.dateStr || "最新"}</span>
+              <span class="tag-badge badge-emerald">${escapeHtml(item.platformLabel)} · ${escapeHtml(item.dateStr || "最新")}</span>
               <div style="display:flex;align-items:center;gap:8px;">
                 ${
-                  item.sourceUrl
-                    ? `<a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" style="font-size:11px;color:var(--za-green-dark);font-weight:700;text-decoration:none;">原链接 ↗</a>`
+                  safeUrl
+                    ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:11px;color:var(--za-green-dark);font-weight:700;text-decoration:none;">原链接 ↗</a>`
                     : ""
                 }
                 <button
                   class="icon-pill"
                   style="width:24px;height:24px;font-size:11px;"
                   title="删除该条补充"
-                  data-delete-ingestion="${item.id}"
+                  data-delete-ingestion="${escapeHtml(item.id)}"
                 >✕</button>
               </div>
             </div>
@@ -303,7 +305,7 @@ export function renderIngestedUpdatesSection(targetType, targetId) {
             ${
               item.openModeHint
                 ? `<div style="padding:7px 10px;border-radius:10px;background:rgba(245,158,11,0.14);font-size:12px;font-weight:700;margin-bottom:6px;">
-                    🔔 开户渠道动态：${item.openModeHint}
+                    🔔 开户渠道动态：${escapeHtml(item.openModeHint)}
                    </div>`
                 : ""
             }
@@ -311,7 +313,7 @@ export function renderIngestedUpdatesSection(targetType, targetId) {
               item.pros?.length
                 ? `<div style="font-size:12px;line-height:1.52;margin-bottom:5px;">
                     <strong style="color:var(--za-green-dark);">✅ 新增亮点：</strong>
-                    <ul style="margin:3px 0 0;padding-left:17px;">${item.pros.map((p) => `<li>${p}</li>`).join("")}</ul>
+                    <ul style="margin:3px 0 0;padding-left:17px;">${item.pros.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
                    </div>`
                 : ""
             }
@@ -319,7 +321,7 @@ export function renderIngestedUpdatesSection(targetType, targetId) {
               item.cons?.length
                 ? `<div style="font-size:12px;line-height:1.52;margin-bottom:5px;">
                     <strong style="color:var(--accent-rose);">⚠️ 最新避坑：</strong>
-                    <ul style="margin:3px 0 0;padding-left:17px;">${item.cons.map((c) => `<li>${c}</li>`).join("")}</ul>
+                    <ul style="margin:3px 0 0;padding-left:17px;">${item.cons.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
                    </div>`
                 : ""
             }
@@ -327,7 +329,7 @@ export function renderIngestedUpdatesSection(targetType, targetId) {
               item.materials?.length
                 ? `<div style="font-size:12px;line-height:1.52;margin-bottom:5px;">
                     <strong>📋 材料补充：</strong>
-                    <ul style="margin:3px 0 0;padding-left:17px;">${item.materials.map((m) => `<li>${m}</li>`).join("")}</ul>
+                    <ul style="margin:3px 0 0;padding-left:17px;">${item.materials.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}</ul>
                    </div>`
                 : ""
             }
@@ -335,13 +337,13 @@ export function renderIngestedUpdatesSection(targetType, targetId) {
               item.steps?.length
                 ? `<div style="font-size:12px;line-height:1.52;">
                     <strong>⚡ 实操要点：</strong>
-                    <ul style="margin:3px 0 0;padding-left:17px;">${item.steps.map((s) => `<li>${s}</li>`).join("")}</ul>
+                    <ul style="margin:3px 0 0;padding-left:17px;">${item.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
                    </div>`
                 : ""
             }
           </div>
-        `
-          )
+        `;
+          })
           .join("")}
       </div>
     </section>

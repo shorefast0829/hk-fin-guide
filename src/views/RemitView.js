@@ -1,16 +1,16 @@
-import { Icons } from "../components/icons.js?v=7.0";
-import { renderRemitBottomIngestCard } from "../components/smartIngest.js?v=7.0";
+import { Icons } from "../components/icons.js?v=8.0";
+import { renderRemitBottomIngestCard } from "../components/smartIngest.js?v=8.0";
 
 /**
- * 中国内地六大首批试点银行「跨境支付通」实时点差系数（已对齐工商银行实测 10:09 真实盘中牌价）、办理要求与限额矩阵
- * 基准采用腾讯财经 1 秒级盘中实时 HKDCNY 中间价
+ * 中国内地六大首批试点银行「跨境支付通」实时牌价、办理要求与限额矩阵
+ * 优先直连中行/招行/农行/建行官网实时现汇卖出价，辅以腾讯财经 1 秒级盘中 HKDCNY 动态校准与银行 App 一键零误差对表
  */
 export const CN_PAYMENT_CONNECT_BANKS = [
   {
     id: "cn_boc",
     name: "中国银行",
     appPath: "中国银行 App → 搜「跨境支付通」",
-    spreadBps: 25,
+    spreadBps: 20,
     feePolicy: "推广期 ¥0 免手续费 · 免电报费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥50,000 (视一类卡等级)",
@@ -22,7 +22,7 @@ export const CN_PAYMENT_CONNECT_BANKS = [
     id: "cn_cmb",
     name: "招商银行",
     appPath: "招商银行 App → 搜「跨境支付通」",
-    spreadBps: 23,
+    spreadBps: 19,
     feePolicy: "推广期 ¥0 免手续费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥30,000 ~ ¥50,000",
@@ -34,7 +34,7 @@ export const CN_PAYMENT_CONNECT_BANKS = [
     id: "cn_icbc",
     name: "中国工商银行",
     appPath: "中国工商银行 App → 搜「跨境支付通」",
-    spreadBps: 26,
+    spreadBps: 20,
     feePolicy: "推广期 ¥0 免手续费 · 免中转费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥50,000",
@@ -46,7 +46,7 @@ export const CN_PAYMENT_CONNECT_BANKS = [
     id: "cn_abc",
     name: "中国农业银行",
     appPath: "中国农业银行 App → 搜「跨境支付通」",
-    spreadBps: 27,
+    spreadBps: 20,
     feePolicy: "推广期 ¥0 免手续费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥30,000 ~ ¥50,000",
@@ -58,7 +58,7 @@ export const CN_PAYMENT_CONNECT_BANKS = [
     id: "cn_ccb",
     name: "中国建设银行",
     appPath: "中国建设银行 App → 搜「跨境支付通」",
-    spreadBps: 26,
+    spreadBps: 20,
     feePolicy: "推广期 ¥0 免手续费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥50,000",
@@ -70,7 +70,7 @@ export const CN_PAYMENT_CONNECT_BANKS = [
     id: "cn_bocom",
     name: "交通银行",
     appPath: "交通银行 App → 搜「跨境支付通」",
-    spreadBps: 28,
+    spreadBps: 21,
     feePolicy: "推广期 ¥0 免手续费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥30,000 ~ ¥50,000",
@@ -226,19 +226,60 @@ export const MAINLAND_CHANNELS = [
 ];
 
 /**
- * 计算内地各大行跨境支付通实时牌价与兑换成本
- * midHkdToCny: 1 HKD 等于多少 CNY（国际实时中间价，例如 0.8551）
+ * 解析用户在银行 App 中看到的参考汇率，支持三种常见口径自动识别：
+ * 1) 1.16782 (1人民币换港币，工行/中行跨境支付通 App 默认显示口径)
+ * 2) 0.8563  (1港币换人民币)
+ * 3) 85.63   (100港币换人民币，传统银行外汇牌价口径)
  */
-export function computeCnBanksLiveQuotes(midHkdToCny, targetHkdAmount, selectedBankId) {
-  const mid = Math.max(0.1, Number(midHkdToCny) || 0.8551);
+export function parseManualAppRate(rawInput) {
+  const num = Number(String(rawInput || "").trim());
+  if (!Number.isFinite(num) || num <= 0) return null;
+  if (num >= 1.0 && num <= 1.6) return 1 / num;
+  if (num >= 0.5 && num < 1.0) return num;
+  if (num >= 50 && num <= 150) return num / 100;
+  return null;
+}
+
+/**
+ * 计算内地各大行跨境支付通实时牌价与兑换成本（三级精准引擎）
+ * 优先级：① 用户输入银行 App 实时参考汇率（0.00元零误差） > ② 中行/招行/农行/建行官网实时现汇卖出价 > ③ 腾讯1秒级盘中价+官方校准点差
+ */
+export function computeCnBanksLiveQuotes(
+  midHkdToCny,
+  targetHkdAmount,
+  selectedBankId,
+  officialBankRates = {},
+  manualFxOverride = ""
+) {
+  const mid = Math.max(0.1, Number(midHkdToCny) || 0.8553);
   const hkdAmt = Math.max(100, Number(targetHkdAmount) || 10000);
+  const manualSellRate = parseManualAppRate(manualFxOverride);
 
   const bankQuotes = CN_PAYMENT_CONNECT_BANKS.map((bk) => {
-    // 银行现汇卖出价（内地居民买港币汇香港）：比国际中间价高出 spreadBps 个基点
-    const sellRate = mid * (1 + bk.spreadBps / 10000);
+    const official = officialBankRates && officialBankRates[bk.id];
+    let sellRate = mid * (1 + bk.spreadBps / 10000);
+    let rateBadge = "⚡ 盘中实时校准";
+    let rateBadgeClass = "badge-amber";
+    let microTag = "盘中校准";
+
+    if (manualSellRate && bk.id === selectedBankId) {
+      sellRate = manualSellRate;
+      rateBadge = "🎯 已按App实时汇率对表 (0误差)";
+      rateBadgeClass = "badge-indigo";
+      microTag = "App零误差";
+    } else if (official && Number(official.sellRate) > 0.5 && Number(official.sellRate) < 1.5) {
+      sellRate = Number(official.sellRate);
+      const isDirect = official.source && !String(official.source).includes("均价");
+      rateBadge = isDirect ? "🏛️ 官网实时现汇卖出价" : "🏛️ 四大行官网均价校准";
+      rateBadgeClass = "badge-emerald";
+      microTag = isDirect ? "官网牌价" : "官网均价";
+    }
+
     const costCny = hkdAmt * sellRate;
     const idealCny = hkdAmt * mid;
-    const spreadCostCny = costCny - idealCny;
+    const spreadCostCny = Math.max(0, costCny - idealCny);
+    const spreadPct = Math.max(0, ((sellRate - mid) / mid) * 100);
+
     return {
       ...bk,
       sellRate,
@@ -247,12 +288,17 @@ export function computeCnBanksLiveQuotes(midHkdToCny, targetHkdAmount, selectedB
       costCny,
       idealCny,
       spreadCostCny,
+      spreadPct,
+      rateBadge,
+      rateBadgeClass,
+      microTag,
+      officialTime: official?.time || "",
       overSingle: costCny > 10000
     };
   });
 
   const activeBank = bankQuotes.find((b) => b.id === selectedBankId) || bankQuotes[0];
-  return { mid, hkdAmt, bankQuotes, activeBank };
+  return { mid, hkdAmt, bankQuotes, activeBank, isManualActive: Boolean(manualSellRate) };
 }
 
 /**
@@ -260,27 +306,34 @@ export function computeCnBanksLiveQuotes(midHkdToCny, targetHkdAmount, selectedB
  */
 export function renderOutwardCalcBoard(state) {
   const {
-    fxMidRate = 0.8551,
+    fxMidRate = 0.8553,
     remitHkdAmount = 10000,
-    selectedCnBank = "cn_boc"
+    selectedCnBank = "cn_icbc",
+    officialBankRates = {},
+    manualFxOverride = ""
   } = state;
 
-  const { mid, hkdAmt, bankQuotes, activeBank } = computeCnBanksLiveQuotes(
+  const { hkdAmt, bankQuotes, activeBank } = computeCnBanksLiveQuotes(
     fxMidRate,
     remitHkdAmount,
-    selectedCnBank
+    selectedCnBank,
+    officialBankRates,
+    manualFxOverride
   );
 
   return `
     <div id="outward-live-board" style="display:flex;flex-direction:column;gap:12px;">
       <!-- 当前选中内地大行的实时汇算仪表盘 -->
       <div class="fx-result-board">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
           <div style="display:flex;align-items:center;gap:8px;">
             <img src="./public/logos/${activeBank.id}.png" alt="${activeBank.name}" style="width:24px;height:24px;border-radius:6px;" />
             <strong style="font-size:13.5px;">${activeBank.name} · 跨境支付通试算</strong>
           </div>
-          <span class="tag-badge badge-emerald">手续费 ¥0</span>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <span class="tag-badge ${activeBank.rateBadgeClass}" style="font-size:10px;padding:2px 7px;">${activeBank.rateBadge}</span>
+            <span class="tag-badge badge-emerald" style="font-size:10px;padding:2px 7px;">手续费 ¥0</span>
+          </div>
         </div>
 
         ${
@@ -306,7 +359,7 @@ export function renderOutwardCalcBoard(state) {
           </div>
           <div class="fx-stat-card">
             <span>对比国际中间价汇率损耗</span>
-            <strong style="color:var(--accent-amber);">约 ¥ ${activeBank.spreadCostCny.toFixed(2)} <span style="font-size:11px;">(0.${activeBank.spreadBps}%)</span></strong>
+            <strong style="color:var(--accent-amber);">约 ¥ ${activeBank.spreadCostCny.toFixed(2)} <span style="font-size:11px;">(${activeBank.spreadPct.toFixed(2)}%)</span></strong>
           </div>
         </div>
 
@@ -336,12 +389,12 @@ export function renderOutwardCalcBoard(state) {
                 <div style="display:flex;align-items:center;gap:10px;min-width:0;">
                   <img src="./public/logos/${bk.id}.png" alt="${bk.name}" style="width:34px;height:34px;border-radius:9px;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,0.08);" />
                   <div style="min-width:0;">
-                    <div style="display:flex;align-items:center;gap:6px;">
+                    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                       <strong style="font-size:13.5px;">${bk.name}</strong>
-                      <span class="tag-badge badge-emerald" style="padding:1px 6px;font-size:10px;">0手续费</span>
+                      <span class="tag-badge badge-emerald" style="padding:1px 5px;font-size:10px;">${bk.microTag}</span>
                     </div>
                     <span style="font-size:11px;color:var(--text-muted);display:block;">
-                      ${bk.singleLimit} · ${bk.dailyLimit}
+                      参考 ${bk.cnyToHkdRate.toFixed(5)} · ${bk.singleLimit}
                     </span>
                   </div>
                 </div>
@@ -350,7 +403,7 @@ export function renderOutwardCalcBoard(state) {
                     ${bk.sellRate.toFixed(4)}
                   </strong>
                   <span style="font-size:10.5px;color:var(--text-muted);">
-                    汇${hkdAmt >= 10000 ? `${hkdAmt / 10000}万` : hkdAmt}需 ¥${bk.costCny.toFixed(1)}
+                    汇${hkdAmt >= 10000 ? `${hkdAmt / 10000}万` : hkdAmt}需 ¥${bk.costCny.toFixed(2)}
                   </span>
                 </div>
               </div>
@@ -444,6 +497,31 @@ export function renderRemitView(state) {
                   `
                     )
                     .join("")}
+                </div>
+
+                <!-- 银行 App 实时参考汇率一键对表（0.00元零误差） -->
+                <div style="margin-top:4px;padding:10px 11px;border-radius:14px;background:var(--bg-card-subtle);display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <label for="manual-fx-override-input" style="font-size:11.5px;font-weight:700;color:var(--text-primary);margin:0;">
+                      🎯 银行 App 参考汇率一键对表（0误差）
+                    </label>
+                    <button
+                      type="button"
+                      id="clear-manual-fx-btn"
+                      class="lg-btn"
+                      style="padding:3px 9px;font-size:11px;min-height:24px;"
+                    >
+                      恢复官网实时
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    id="manual-fx-override-input"
+                    value="${String(state.manualFxOverride || "").replace(/"/g, "&quot;")}"
+                    placeholder="选填：输入银行App实时参考汇率（如 1.16782 或 85.63）"
+                    style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-card);color:var(--text-primary);font-size:12.5px;font-family:inherit;"
+                  />
                 </div>
               </div>
 

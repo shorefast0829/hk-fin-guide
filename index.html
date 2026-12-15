@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://qt.gtimg.cn https://hexarate.paikama.co https://open.er-api.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+  />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#f4f5f7" />
@@ -10,7 +15,6 @@
   <link id="dynamic-favicon" rel="icon" type="image/png" href="./public/favicon-light.png" />
   <link rel="apple-touch-icon" href="./public/logo-for-light.png" />
   <script>
-    // 默认云白薄荷亮色主题 ("light"，白用黑 SF Logo)，支持手动切换暗夜薄荷 ("dark"，黑用白)
     (function () {
       try {
         var saved = localStorage.getItem("hk_fin_theme_za") || "light";
@@ -22,24 +26,16 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./src/styles/liquid-glass.css?v=7.0" />
+  <link rel="stylesheet" href="./src/styles/liquid-glass.css?v=8.0" />
 </head>
 <body>
-  <!-- 极简纯净顶部薄荷微光环境层 -->
   <div class="ambient-top-glow" aria-hidden="true"></div>
-
-  <!-- 桌面端视口辅助切换器（仅大屏显示） -->
   <div id="desktop-toolbar" class="desktop-toolbar"></div>
-
-  <!-- 移动端应用主壳体（零启动动画，打开直显 SF Logo 与 shorefast） -->
   <div id="phone-stage" class="phone-stage">
     <div id="app" class="app-shell"></div>
   </div>
-
-  <!-- 全局液态吐司通知 & 模态框挂载点 -->
   <div id="toast-root" class="toast-root"></div>
   <div id="modal-root"></div>
-
-  <script type="module" src="./src/app.js?v=7.0"></script>
+  <script type="module" src="./src/app.js?v=8.0"></script>
 </body>
 </html>

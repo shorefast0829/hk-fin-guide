@@ -1,8 +1,9 @@
-import { Icons } from "./components/icons.js?v=7.0";
-import { PROMO_LIST } from "./data/promos.config.js?v=7.0";
-import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=7.0";
-import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=7.0";
-import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=7.0";
+import { Icons } from "./components/icons.js?v=8.0";
+import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=8.0";
+import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=8.0";
+import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=8.0";
+import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=8.0";
+import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=8.0";
 import {
   DOCK_TABS,
   renderHeader,
@@ -12,25 +13,28 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=7.0";
+} from "./components/ui.js?v=8.0";
 import {
   syncFilterLiquidGlider,
   syncSegmentedGlider,
   syncDockGlider,
   applyDirectionalSlide
-} from "./components/liquidMorph.js?v=7.0";
+} from "./components/liquidMorph.js?v=8.0";
 import {
   initSmartIngestStore,
   openSmartIngestModal,
   deleteIngestionById,
   launchDoubaoWithLink
-} from "./components/smartIngest.js?v=7.0";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=7.0";
-import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=7.0";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=7.0";
-import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=7.0";
-import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=7.0";
-import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=7.0";
+} from "./components/smartIngest.js?v=8.0";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.0";
+import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=8.0";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.0";
+import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=8.0";
+import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=8.0";
+import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=8.0";
+
+// 启动即激活防点击劫持（Anti-Clickjacking）
+enforceAntiFraming();
 
 const state = {
   theme: localStorage.getItem("hk_fin_theme_za") || "light",
@@ -56,8 +60,10 @@ const state = {
   ioTab: "outward",
   selectedCnBank: "cn_icbc",
   remitHkdAmount: 10000,
-  fxMidRate: 0.8541,
-  fxRateSource: "盘中秒级实时",
+  fxMidRate: 0.8553,
+  fxRateSource: "银行官网牌价",
+  officialBankRates: {},
+  manualFxOverride: "",
 
   checkedIds: JSON.parse(localStorage.getItem("hk_fin_checklist_v3") || "[]")
 };
@@ -72,36 +78,89 @@ function syncThemeFavicon(theme) {
 }
 
 /**
- * 多源秒级盘中实时外汇同步引擎：
- * 1. 首选腾讯财经 1 秒级盘中实时 HKDCNY (qt.gtimg.cn/q=whHKDCNY，支持 CORS，精准对齐工商/中行跨境支付通实时盘口！)
- * 2. 备源 Hexarate (hexarate.paikama.co)
- * 3. 备源 open.er-api.com
+ * 三级精准实时外汇同步引擎：
+ * 1. 本地后端直连：GET ./api/live-fx（实时聚合中行/招行/农行/建行四大行官网现汇卖出价 + 腾讯 1 秒级盘中 HKDCNY）
+ * 2. 公网 GitHub Pages：读取 GitHub Actions 每 15 分钟更新的 ./public/live_fx.json 官网牌价，并叠加腾讯 1 秒级盘中 HKDCNY 动态微调
+ * 3. 备源：Hexarate / open.er-api.com
  */
 async function fetchLiveHkdCnyRate(manualNotify = false) {
   const labelEl = document.getElementById("fx-source-label");
-  if (labelEl) labelEl.textContent = "同步盘中汇率...";
+  if (labelEl) labelEl.textContent = "同步官网牌价...";
 
   let mid = null;
   let timeTag = "";
+  let officialBanks = null;
+  let sourceLabel = "";
 
-  // 源 1：腾讯财经 1 秒级实时盘中 HKDCNY 外汇行情（CORS='*'）
+  // 层级 1：优先尝试本地/自建后端直连四大行官网实时接口 (/api/live-fx)
   try {
-    const res0 = await fetch(`https://qt.gtimg.cn/q=whHKDCNY&_=${Date.now()}`);
-    if (res0.ok) {
-      const txt = await res0.text();
-      const parts = txt.split("~");
-      const liveVal = Number(parts[3]);
-      if (liveVal > 0.5 && liveVal < 1.5) {
-        mid = Number(liveVal.toFixed(4));
-        const ts = parts[5] || "";
-        if (ts.length >= 14) {
-          timeTag = `${ts.slice(8, 10)}:${ts.slice(10, 12)}:${ts.slice(12, 14)}`;
-        }
+    const resApi = await fetch(`./api/live-fx?_=${Date.now()}`, { cache: "no-store" });
+    if (resApi.ok) {
+      const apiData = await resApi.json();
+      const bankMap = apiData?.officialBanks || apiData?.banks;
+      const apiMid = apiData?.midRate ?? apiData?.mid;
+      if (apiData?.ok && bankMap && Object.keys(bankMap).length > 0) {
+        officialBanks = bankMap;
+        if (apiMid > 0.5 && apiMid < 1.5) mid = Number(Number(apiMid).toFixed(4));
+        timeTag = apiData.time || apiData.updatedAt || "";
+        sourceLabel = `官网牌价 ${timeTag}`.trim();
       }
     }
   } catch {}
 
-  // 源 2：Hexarate 实时汇率
+  // 层级 2：静态部署环境（如 GitHub Pages）加载定时同步的官网牌价快照 + 腾讯 1 秒级盘中价动态对齐
+  if (!officialBanks) {
+    let snapMid = null;
+    try {
+      const resSnap = await fetch(`./public/live_fx.json?_=${Date.now()}`, { cache: "no-store" });
+      if (resSnap.ok) {
+        const snap = await resSnap.json();
+        const bankMap = snap?.officialBanks || snap?.banks;
+        const rawMid = snap?.midRate ?? snap?.mid;
+        if (bankMap && Object.keys(bankMap).length > 0) {
+          officialBanks = bankMap;
+          if (rawMid > 0.5 && rawMid < 1.5) snapMid = Number(rawMid);
+          if (snap.time || snap.updatedAt) timeTag = snap.time || snap.updatedAt;
+        }
+      }
+    } catch {}
+
+    // 同时拉取腾讯财经 1 秒级实时盘中 HKDCNY 外汇行情（CORS='*'）
+    try {
+      const res0 = await fetch(`https://qt.gtimg.cn/q=whHKDCNY&_=${Date.now()}`);
+      if (res0.ok) {
+        const txt = await res0.text();
+        const parts = txt.split("~");
+        const liveVal = Number(parts[3]);
+        if (liveVal > 0.5 && liveVal < 1.5) {
+          mid = Number(liveVal.toFixed(4));
+          const ts = parts[5] || "";
+          if (ts.length >= 14) {
+            timeTag = `${ts.slice(8, 10)}:${ts.slice(10, 12)}:${ts.slice(12, 14)}`;
+          }
+        }
+      }
+    } catch {}
+
+    // 若同时拿到官网快照和 1 秒级实时盘中价，按实时盘中波动比率动态校准各行牌价，确保零延迟
+    if (officialBanks && mid && snapMid && Math.abs(mid - snapMid) / snapMid < 0.02) {
+      const ratio = mid / snapMid;
+      const adjusted = {};
+      for (const [k, v] of Object.entries(officialBanks)) {
+        adjusted[k] = {
+          ...v,
+          sellRate: Number((Number(v.sellRate) * ratio).toFixed(5))
+        };
+      }
+      officialBanks = adjusted;
+      sourceLabel = `官网+盘中 ${timeTag}`.trim();
+    } else if (officialBanks) {
+      if (!mid && snapMid) mid = Number(snapMid.toFixed(4));
+      sourceLabel = `官网牌价 ${timeTag}`.trim();
+    }
+  }
+
+  // 层级 3：国际汇率兜底源
   if (!mid) {
     try {
       const res1 = await fetch("https://hexarate.paikama.co/api/rates/latest/HKD?target=CNY");
@@ -111,8 +170,6 @@ async function fetchLiveHkdCnyRate(manualNotify = false) {
       }
     } catch {}
   }
-
-  // 源 3：open.er-api.com
   if (!mid) {
     try {
       const res2 = await fetch("https://open.er-api.com/v6/latest/HKD");
@@ -123,13 +180,24 @@ async function fetchLiveHkdCnyRate(manualNotify = false) {
     } catch {}
   }
 
+  if (officialBanks) {
+    state.officialBankRates = officialBanks;
+  }
+
   if (mid) {
     state.fxMidRate = mid;
-    state.fxRateSource = timeTag ? `盘中 ${timeTag}` : "实时";
+    state.fxRateSource = sourceLabel || (timeTag ? `盘中 ${timeTag}` : "实时");
     if (labelEl) labelEl.textContent = `${state.fxRateSource} · ${mid.toFixed(4)}`;
     const board = document.getElementById("outward-live-board");
     if (board) board.outerHTML = renderOutwardCalcBoard(state);
-    if (manualNotify) showToast(`已同步最新盘中实时汇率：1 HKD = ¥${mid.toFixed(4)}${timeTag ? ` (${timeTag})` : ""}`);
+    if (manualNotify) {
+      const bankCount = officialBanks ? Object.keys(officialBanks).length : 0;
+      showToast(
+        bankCount > 0
+          ? `已同步银行官网实时现汇卖出价（${state.fxRateSource}）`
+          : `已同步最新盘中实时汇率：1 HKD = ¥${mid.toFixed(4)}`
+      );
+    }
   } else {
     state.fxRateSource = "参考基准汇率";
     if (labelEl) labelEl.textContent = `${state.fxRateSource} (${state.fxMidRate.toFixed(4)})`;
@@ -184,7 +252,15 @@ function ensurePersistentShell(activeDockTab) {
   if (!app) return null;
 
   if (!shellMounted) {
+    const integrity = verifyCorePromoIntegrity(SITE_OWNER, PROMO_LIST);
+    const tamperBanner = integrity.ok
+      ? ""
+      : `<div id="security-tamper-banner" style="background:#dc2626;color:#fff;padding:10px 14px;font-size:12px;font-weight:700;text-align:center;line-height:1.45;">
+           ⚠️ 安全完整性警报：检测到本站邀请码或站长联系方式配置签名异常（${integrity.actual}），请勿转账并立即核对官方网址 shorefast0829.github.io！
+         </div>`;
+
     app.innerHTML = `
+      ${tamperBanner}
       ${renderHeader(state.theme)}
       <div id="view-stage"></div>
       ${renderFloatingDock(activeDockTab, PROMO_LIST.length)}
@@ -327,6 +403,14 @@ document.addEventListener("input", (e) => {
     document.querySelectorAll("[data-set-remit-amt]").forEach((btn) => {
       btn.classList.toggle("active", Number(btn.getAttribute("data-set-remit-amt")) === Number(state.remitHkdAmount));
     });
+    return;
+  }
+
+  if (t.id === "manual-fx-override-input") {
+    state.manualFxOverride = t.value;
+    const board = document.getElementById("outward-live-board");
+    if (board) board.outerHTML = renderOutwardCalcBoard(state);
+    return;
   }
 });
 
@@ -346,6 +430,16 @@ document.addEventListener("click", (e) => {
 
   if (e.target.closest("#refresh-fx-rate-btn")) {
     fetchLiveHkdCnyRate(true);
+    return;
+  }
+
+  if (e.target.closest("#clear-manual-fx-btn")) {
+    state.manualFxOverride = "";
+    const inp = document.getElementById("manual-fx-override-input");
+    if (inp) inp.value = "";
+    const board = document.getElementById("outward-live-board");
+    if (board) board.outerHTML = renderOutwardCalcBoard(state);
+    showToast("已恢复银行官网实时牌价");
     return;
   }
 
@@ -448,6 +542,11 @@ document.addEventListener("click", (e) => {
     const bid = cnBankRow.getAttribute("data-select-cn-bank");
     if (state.selectedCnBank !== bid) {
       state.selectedCnBank = bid;
+      if (state.manualFxOverride) {
+        state.manualFxOverride = "";
+        const inp = document.getElementById("manual-fx-override-input");
+        if (inp) inp.value = "";
+      }
       const board = document.getElementById("outward-live-board");
       if (board) board.outerHTML = renderOutwardCalcBoard(state);
     }

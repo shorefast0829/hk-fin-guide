@@ -35,6 +35,7 @@ def main():
 
     module_order = [
         "src/components/icons.js",
+        "src/components/securityGuard.js",
         "src/components/liquidMorph.js",
         "src/data/promos.config.js",
         "src/data/banks.data.js",
@@ -100,7 +101,7 @@ def main():
     out_path = os.path.join(ROOT, "港卡港美股_独立离线运行版.html")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html)
-    print(f"Standalone v7.0 offline bundle built: {out_path} ({os.path.getsize(out_path) // 1024} KB)")
+    print(f"Standalone v8.0 offline bundle built: {out_path} ({os.path.getsize(out_path) // 1024} KB)")
 
 if __name__ == "__main__":
     main()

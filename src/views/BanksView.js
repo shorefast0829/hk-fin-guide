@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=7.0";
-import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=7.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=7.0";
-import { renderRealLogo } from "../components/ui.js?v=7.0";
+import { Icons } from "../components/icons.js?v=8.0";
+import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=8.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.0";
+import { renderRealLogo } from "../components/ui.js?v=8.0";
 
 export function renderBankCardsHtml(bankCategory, bankSearch) {
   const keyword = (bankSearch || "").trim().toLowerCase();

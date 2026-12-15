@@ -1,9 +1,9 @@
 # 港澳银行 & 港美券商移动端平台 — 全量进度与无缝接力档案 (`PROGRESS_HANDOFF.md`)
 
-最后更新时间：2026-12-14
+最后更新时间：2026-12-15
 项目根目录：`D:\手机端`
 线上公网网址：https://shorefast0829.github.io/hk-fin-guide/
-GitHub 仓库：https://github.com/shorefast0829/hk-fin-guide （分支：`main`，最新提交版本：`v6.0`）
+GitHub 仓库：https://github.com/shorefast0829/hk-fin-guide （分支：`main`，最新提交版本：`v8.0`）
 本地智能服务地址：http://localhost:8799 （启动脚本：`D:\手机端\start_preview.bat` -> `python server.py 8799`）
 
 ---
@@ -28,8 +28,13 @@ GitHub 仓库：https://github.com/shorefast0829/hk-fin-guide （分支：`main`
      - 站长微信：`Lzl17285712750`（仅用来交流，不涉及金钱交易）；闲鱼用户名：`shorefast`（交易全程在闲鱼平台上进行）。
      - 全局及每张卡片醒目标注：**所有返利活动请先联系站长再进行操作**；**个人返利平台结算，不包含系统自动发放的奖励，详情请联系站长**。
      - 开通明细：① **众安银行**（码 `V8YS69`，个人返利 560 港币）；② **平安数字银行**（码 `P4RISR`，个人返利 277 港币）；③ **澳门蚂蚁银行**（码 `LP4EUJ6H`，个人返利 400 港币）；④ **盈立证券**（先走链接 `https://hk.usmarttrade.com/u/1-0200C0c12n` + 再填码 `vfize`，个人返利 350 港币）；⑤ **复星国际证券**（先走链接 `https://h5.fotechwealth.com/pages/login.html#/inviteActivityList` + 再填码 `QWGRDJ`，个人返利 350 港币）。
-   - **板块 4：出入金（针对内地居民，`#/remit`）**。
-   - **模块 5：小红书 / 抖音链接智能识别改进器（`✨ 链接识别` -> `src/components/smartIngest.js` + `D:\手机端\server.py`）**：粘贴小红书或抖音分享链接/口令即可自动识别对应银行或券商、拆解优缺点/材料/步骤并一键写入改进网站（本地 `server.py` 自动持久化至 `src/data/custom_ingestions.json` 并重编离线版）。
+   - **板块 4：出入金（针对内地居民，`#/remit`）**：
+     - **三级精准汇率引擎（v8.0）**：① 本地后端 `/api/live-fx` 实时直连中国银行、招商银行、农业银行、建设银行官方现汇卖出价（工行/交行按四大行官方均价锚定）；② GitHub Pages 公网版通过 `.github/workflows/update-fx.yml`（每 15 分钟自动更新 `public/live_fx.json`）+ 腾讯 1 秒级盘中 `HKDCNY` 动态微调；③ 内置「🎯 银行 App 参考汇率一键对表」输入框（支持 `1.16782` / `0.8563` / `85.63` 三种口径自动识别，实现 `¥0.00` 零误差）。
+   - **模块 5：小红书 / 抖音链接智能识别 + 豆包 AI 联动（固定位于出入金最底部）**。
+   - **模块 6：全栈安全防攻击与防篡改体系（v8.0）**：
+     - `src/components/securityGuard.js`：前端 FNV-1a 完整性签名自检（锁定站长微信 `Lzl17285712750`、闲鱼 `shorefast` 与全部 5 家返利邀请码/链接，一旦遭篡改顶部弹出红色警报）、防点击劫持 `enforceAntiFraming()`、全量 `escapeHtml()` XSS 转义与 `sanitizeSafeUrl()` 协议白名单。
+     - `index.html`：严格 `Content-Security-Policy`（CSP）与 `Referrer-Policy`。
+     - `server.py`：POST 写接口严格限本机 `127.0.0.1` + 同源校验、`/api/parse-link` 域名白名单 + 内网 IP 阻断防 SSRF、64KB 体积上限、单 IP 90次/分防刷限流、全站安全响应头（`X-Frame-Options: DENY` / `nosniff`）。
 
 ---
 
