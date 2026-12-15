@@ -1,10 +1,10 @@
-import { Icons } from "../components/icons.js?v=6.0";
-import { getBrokerById } from "../data/brokers.data.js?v=6.0";
-import { getBankById } from "../data/banks.data.js?v=6.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=6.0";
-import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=6.0";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=6.0";
-import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=6.0";
+import { Icons } from "../components/icons.js?v=7.0";
+import { getBrokerById } from "../data/brokers.data.js?v=7.0";
+import { getBankById } from "../data/banks.data.js?v=7.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=7.0";
+import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=7.0";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=7.0";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=7.0";
 
 export function renderBrokerFeeResultBox(broker, market, hkAmt, usShares, usPrice) {
   const res = calculateBrokerEmbeddedFee(broker, market, hkAmt, usShares, usPrice);

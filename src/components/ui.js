@@ -1,6 +1,6 @@
-import { Icons } from "./icons.js?v=6.0";
-import { SITE_OWNER } from "../data/promos.config.js?v=6.0";
-import { syncDockGlider } from "./liquidMorph.js?v=6.0";
+import { Icons } from "./icons.js?v=7.0";
+import { SITE_OWNER } from "../data/promos.config.js?v=7.0";
+import { syncDockGlider } from "./liquidMorph.js?v=7.0";
 
 export const DOCK_TABS = [
   { id: "banks", hash: "#/banks", label: "港澳银行", title: "港澳银行", icon: Icons.bank },
@@ -137,28 +137,20 @@ export function openContactModal(platformLabel = "") {
   });
 }
 
-export function renderHeader(theme, pageTitle = "港澳银行") {
+export function renderHeader(theme) {
   return `
     <header class="lg-header" id="persistent-header">
       <div class="header-bar">
-        <div class="brand-cluster" id="replay-splash-trigger" title="点击重播 Hi, shorefast 流线启动动画" style="cursor:pointer;">
+        <div class="brand-cluster" data-nav="#/banks" style="cursor:pointer;">
           <div class="brand-orb">
-            <img class="theme-logo logo-for-dark" src="./public/logo-for-dark.png" alt="SF Logo" />
-            <img class="theme-logo logo-for-light" src="./public/logo-for-light.png" alt="SF Logo" />
+            <img class="theme-logo logo-for-dark" src="./public/logo-for-dark.png" alt="shorefast Logo" />
+            <img class="theme-logo logo-for-light" src="./public/logo-for-light.png" alt="shorefast Logo" />
           </div>
           <div class="brand-titles">
-            <h1 id="header-page-title">${pageTitle}</h1>
+            <h1 id="header-page-title" style="letter-spacing:-0.3px;">shorefast</h1>
           </div>
         </div>
         <div class="header-actions">
-          <button
-            class="lg-btn"
-            data-open-smart-ingest=""
-            title="输入小红书笔记或抖音视频链接，智能识别银行/证券信息并改进网站"
-            style="padding:5px 10px;font-size:11.5px;border-radius:999px;background:var(--za-green-soft);color:var(--za-green-dark);font-weight:700;border:1px solid rgba(0,196,125,0.28);"
-          >
-            ${Icons.sparkles} 链接识别
-          </button>
           <button class="icon-pill" id="header-contact-btn" title="联系站长 (微信/闲鱼)" aria-label="联系站长">
             ${Icons.message}
           </button>
@@ -171,9 +163,8 @@ export function renderHeader(theme, pageTitle = "港澳银行") {
   `;
 }
 
-export function updateHeaderTitle(title) {
-  const el = document.getElementById("header-page-title");
-  if (el) el.textContent = title;
+export function updateHeaderTitle() {
+  // 顶部栏始终固定展示 SF Logo + shorefast 品牌名
 }
 
 export function renderFloatingDock(activeTab, promoCount) {

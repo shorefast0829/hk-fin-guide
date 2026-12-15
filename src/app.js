@@ -1,8 +1,8 @@
-import { Icons } from "./components/icons.js?v=6.0";
-import { PROMO_LIST } from "./data/promos.config.js?v=6.0";
-import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=6.0";
-import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=6.0";
-import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=6.0";
+import { Icons } from "./components/icons.js?v=7.0";
+import { PROMO_LIST } from "./data/promos.config.js?v=7.0";
+import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=7.0";
+import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=7.0";
+import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=7.0";
 import {
   DOCK_TABS,
   renderHeader,
@@ -12,24 +12,25 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=6.0";
+} from "./components/ui.js?v=7.0";
 import {
   syncFilterLiquidGlider,
   syncSegmentedGlider,
   syncDockGlider,
   applyDirectionalSlide
-} from "./components/liquidMorph.js?v=6.0";
+} from "./components/liquidMorph.js?v=7.0";
 import {
   initSmartIngestStore,
   openSmartIngestModal,
-  deleteIngestionById
-} from "./components/smartIngest.js?v=6.0";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=6.0";
-import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=6.0";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=6.0";
-import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=6.0";
-import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=6.0";
-import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=6.0";
+  deleteIngestionById,
+  launchDoubaoWithLink
+} from "./components/smartIngest.js?v=7.0";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=7.0";
+import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=7.0";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=7.0";
+import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=7.0";
+import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=7.0";
+import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=7.0";
 
 const state = {
   theme: localStorage.getItem("hk_fin_theme_za") || "light",
@@ -53,10 +54,10 @@ const state = {
 
   // 出入金板块：出金 (跨境支付通) <-> 入金 (五大通道) 滑动面板状态
   ioTab: "outward",
-  selectedCnBank: "cn_boc",
+  selectedCnBank: "cn_icbc",
   remitHkdAmount: 10000,
-  fxMidRate: 0.8551,
-  fxRateSource: "实时中间价",
+  fxMidRate: 0.8541,
+  fxRateSource: "盘中秒级实时",
 
   checkedIds: JSON.parse(localStorage.getItem("hk_fin_checklist_v3") || "[]")
 };
@@ -70,43 +71,51 @@ function syncThemeFavicon(theme) {
   }
 }
 
-let splashTimer = null;
-function playShorefastSplash() {
-  const splash = document.getElementById("shorefast-splash");
-  if (!splash) return;
-  if (splashTimer) clearTimeout(splashTimer);
-
-  const inner = splash.querySelector(".sf-splash-inner");
-  if (inner) {
-    const clone = inner.cloneNode(true);
-    inner.replaceWith(clone);
-  }
-  splash.classList.remove("is-leaving");
-
-  splashTimer = setTimeout(() => {
-    splash.classList.add("is-leaving");
-  }, 2050);
-}
-
 /**
- * 双源高可用实时外汇同步引擎（主源 open.er-api.com + 备源 frankfurter.app）
+ * 多源秒级盘中实时外汇同步引擎：
+ * 1. 首选腾讯财经 1 秒级盘中实时 HKDCNY (qt.gtimg.cn/q=whHKDCNY，支持 CORS，精准对齐工商/中行跨境支付通实时盘口！)
+ * 2. 备源 Hexarate (hexarate.paikama.co)
+ * 3. 备源 open.er-api.com
  */
 async function fetchLiveHkdCnyRate(manualNotify = false) {
   const labelEl = document.getElementById("fx-source-label");
-  if (labelEl) labelEl.textContent = "同步中...";
+  if (labelEl) labelEl.textContent = "同步盘中汇率...";
 
   let mid = null;
+  let timeTag = "";
+
+  // 源 1：腾讯财经 1 秒级实时盘中 HKDCNY 外汇行情（CORS='*'）
   try {
-    const res = await fetch("https://open.er-api.com/v6/latest/HKD");
-    if (res.ok) {
-      const data = await res.json();
-      if (data?.rates?.CNY) mid = Number(data.rates.CNY.toFixed(4));
+    const res0 = await fetch(`https://qt.gtimg.cn/q=whHKDCNY&_=${Date.now()}`);
+    if (res0.ok) {
+      const txt = await res0.text();
+      const parts = txt.split("~");
+      const liveVal = Number(parts[3]);
+      if (liveVal > 0.5 && liveVal < 1.5) {
+        mid = Number(liveVal.toFixed(4));
+        const ts = parts[5] || "";
+        if (ts.length >= 14) {
+          timeTag = `${ts.slice(8, 10)}:${ts.slice(10, 12)}:${ts.slice(12, 14)}`;
+        }
+      }
     }
   } catch {}
 
+  // 源 2：Hexarate 实时汇率
   if (!mid) {
     try {
-      const res2 = await fetch("https://api.frankfurter.app/latest?from=HKD&to=CNY");
+      const res1 = await fetch("https://hexarate.paikama.co/api/rates/latest/HKD?target=CNY");
+      if (res1.ok) {
+        const d1 = await res1.json();
+        if (d1?.data?.mid) mid = Number(Number(d1.data.mid).toFixed(4));
+      }
+    } catch {}
+  }
+
+  // 源 3：open.er-api.com
+  if (!mid) {
+    try {
+      const res2 = await fetch("https://open.er-api.com/v6/latest/HKD");
       if (res2.ok) {
         const data2 = await res2.json();
         if (data2?.rates?.CNY) mid = Number(data2.rates.CNY.toFixed(4));
@@ -116,11 +125,11 @@ async function fetchLiveHkdCnyRate(manualNotify = false) {
 
   if (mid) {
     state.fxMidRate = mid;
-    state.fxRateSource = "实时";
-    if (labelEl) labelEl.textContent = `实时 ${mid.toFixed(4)}`;
+    state.fxRateSource = timeTag ? `盘中 ${timeTag}` : "实时";
+    if (labelEl) labelEl.textContent = `${state.fxRateSource} · ${mid.toFixed(4)}`;
     const board = document.getElementById("outward-live-board");
     if (board) board.outerHTML = renderOutwardCalcBoard(state);
-    if (manualNotify) showToast(`已同步最新汇率基准：1 HKD = ¥${mid.toFixed(4)}`);
+    if (manualNotify) showToast(`已同步最新盘中实时汇率：1 HKD = ¥${mid.toFixed(4)}${timeTag ? ` (${timeTag})` : ""}`);
   } else {
     state.fxRateSource = "参考基准汇率";
     if (labelEl) labelEl.textContent = `${state.fxRateSource} (${state.fxMidRate.toFixed(4)})`;
@@ -325,17 +334,6 @@ document.addEventListener("input", (e) => {
  * 全局点击事件委托（所有按钮切换均驱动真实像素滑块 + 横向轨道平推滑动！）
  */
 document.addEventListener("click", (e) => {
-  const splashOverlay = e.target.closest("#shorefast-splash");
-  if (splashOverlay) {
-    if (splashTimer) clearTimeout(splashTimer);
-    splashOverlay.classList.add("is-leaving");
-    return;
-  }
-  if (e.target.closest("#replay-splash-trigger")) {
-    playShorefastSplash();
-    return;
-  }
-
   const themeBtn = e.target.closest("#theme-toggle-btn");
   if (themeBtn) {
     state.theme = state.theme === "dark" ? "light" : "dark";
@@ -356,11 +354,18 @@ document.addEventListener("click", (e) => {
     return;
   }
 
+  if (e.target.closest("#remit-jump-doubao-btn")) {
+    const rawLink = document.getElementById("remit-quick-link-input")?.value.trim() || "";
+    launchDoubaoWithLink(rawLink);
+    return;
+  }
+
   const openIngestBtn = e.target.closest("[data-open-smart-ingest]");
   if (openIngestBtn) {
     e.stopPropagation();
     const preset = openIngestBtn.getAttribute("data-open-smart-ingest") || "";
-    openSmartIngestModal(preset, () => renderRouteView());
+    const quickLink = document.getElementById("remit-quick-link-input")?.value.trim() || "";
+    openSmartIngestModal(preset, () => renderRouteView(), quickLink);
     return;
   }
 
@@ -653,12 +658,14 @@ window.addEventListener("hashchange", () => {
   renderRouteView();
 });
 
-// 初始化启动
+// 初始化启动（零启动动画，直显 SF Logo + shorefast，自动每 60 秒静默同步秒级盘中汇率）
 syncThemeFavicon(state.theme);
 renderDesktopToolbar();
 renderRouteView();
-playShorefastSplash();
 fetchLiveHkdCnyRate(false);
+setInterval(() => {
+  if (parseRoute().view === "remit") fetchLiveHkdCnyRate(false);
+}, 60000);
 initSmartIngestStore(() => {
   const r = parseRoute();
   if (r.view === "bankDetail" || r.view === "brokerDetail") renderRouteView();

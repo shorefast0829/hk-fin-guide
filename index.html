@@ -6,11 +6,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#f4f5f7" />
-  <title>shorefast · 港澳银行 & 港美券商严选实操指南</title>
+  <title>shorefast · 港澳银行 & 港美券商实操指南</title>
   <link id="dynamic-favicon" rel="icon" type="image/png" href="./public/favicon-light.png" />
   <link rel="apple-touch-icon" href="./public/logo-for-light.png" />
   <script>
-    // 默认采用与参考视频一致的云白薄荷亮色主题 ("light"，白用黑 SF Logo)，同时兼容手动切换暗色 ("dark"，黑用白)
+    // 默认云白薄荷亮色主题 ("light"，白用黑 SF Logo)，支持手动切换暗夜薄荷 ("dark"，黑用白)
     (function () {
       try {
         var saved = localStorage.getItem("hk_fin_theme_za") || "light";
@@ -22,75 +22,16 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./src/styles/liquid-glass.css?v=6.0" />
+  <link rel="stylesheet" href="./src/styles/liquid-glass.css?v=7.0" />
 </head>
 <body>
-  <!-- Hi, shorefast 流线型字母开屏启动动画（云白薄荷 / 暗夜薄荷双主题自适应） -->
-  <div id="shorefast-splash" class="sf-splash" role="dialog" aria-label="Hi, shorefast 启动画面">
-    <div class="sf-splash-inner">
-      <div class="sf-splash-logo-orb">
-        <img class="theme-logo logo-for-dark" src="./public/logo-for-dark.png" alt="shorefast white logo" />
-        <img class="theme-logo logo-for-light" src="./public/logo-for-light.png" alt="shorefast black logo" />
-      </div>
-
-      <div class="sf-streamline-wrap">
-        <svg class="sf-streamline-svg" viewBox="0 0 460 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="sf-stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#00c47d" />
-              <stop offset="55%" stop-color="#14b8a6" />
-              <stop offset="100%" stop-color="#0ea5e9" />
-            </linearGradient>
-            <linearGradient id="sf-ribbon-grad" x1="0%" y1="50%" x2="100%" y2="50%">
-              <stop offset="0%" stop-color="#00c47d" stop-opacity="0" />
-              <stop offset="35%" stop-color="#00c47d" stop-opacity="0.95" />
-              <stop offset="80%" stop-color="#0ea5e9" stop-opacity="0.85" />
-              <stop offset="100%" stop-color="#00c47d" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-
-          <path
-            class="sf-aero-ribbon"
-            d="M 24 76 C 125 60, 290 86, 436 66"
-            stroke="url(#sf-ribbon-grad)"
-            stroke-width="2.6"
-            stroke-linecap="round"
-          />
-          <path
-            class="sf-aero-ribbon-sub"
-            d="M 58 83 C 165 71, 310 90, 412 75"
-            stroke="url(#sf-ribbon-grad)"
-            stroke-width="1.2"
-            stroke-linecap="round"
-          />
-
-          <g class="sf-letters-group" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-weight="800" font-style="italic" font-size="46">
-            <text x="38"  y="56" class="sf-letter" style="--i:0">H</text>
-            <text x="75"  y="56" class="sf-letter" style="--i:1">i</text>
-            <text x="91"  y="56" class="sf-letter" style="--i:2">,</text>
-            <text x="122" y="56" class="sf-letter" style="--i:3">s</text>
-            <text x="148" y="56" class="sf-letter" style="--i:4">h</text>
-            <text x="180" y="56" class="sf-letter" style="--i:5">o</text>
-            <text x="212" y="56" class="sf-letter" style="--i:6">r</text>
-            <text x="235" y="56" class="sf-letter" style="--i:7">e</text>
-            <text x="265" y="56" class="sf-letter" style="--i:8">f</text>
-            <text x="287" y="56" class="sf-letter" style="--i:9">a</text>
-            <text x="319" y="56" class="sf-letter" style="--i:10">s</text>
-            <text x="346" y="56" class="sf-letter" style="--i:11">t</text>
-          </g>
-        </svg>
-        <p class="sf-splash-sub">港澳银行 · 港美券商 · 实时汇率严选导航</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 极简纯净顶部薄荷微光环境层（1:1 复刻参考视频克制高级的浅云灰白底幕） -->
+  <!-- 极简纯净顶部薄荷微光环境层 -->
   <div class="ambient-top-glow" aria-hidden="true"></div>
 
   <!-- 桌面端视口辅助切换器（仅大屏显示） -->
   <div id="desktop-toolbar" class="desktop-toolbar"></div>
 
-  <!-- 移动端应用主壳体 -->
+  <!-- 移动端应用主壳体（零启动动画，打开直显 SF Logo 与 shorefast） -->
   <div id="phone-stage" class="phone-stage">
     <div id="app" class="app-shell"></div>
   </div>
@@ -99,6 +40,6 @@
   <div id="toast-root" class="toast-root"></div>
   <div id="modal-root"></div>
 
-  <script type="module" src="./src/app.js?v=6.0"></script>
+  <script type="module" src="./src/app.js?v=7.0"></script>
 </body>
 </html>

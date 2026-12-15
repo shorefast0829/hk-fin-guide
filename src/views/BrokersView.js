@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=6.0";
-import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=6.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=6.0";
-import { renderRealLogo } from "../components/ui.js?v=6.0";
+import { Icons } from "../components/icons.js?v=7.0";
+import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=7.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=7.0";
+import { renderRealLogo } from "../components/ui.js?v=7.0";
 
 export function renderBrokerCardsHtml(brokerCategory, brokerSearch) {
   const keyword = (brokerSearch || "").trim().toLowerCase();
@@ -54,22 +54,6 @@ export function renderBrokersView(state) {
           </button>
         </div>
       </section>
-
-      <!-- 小红书 / 抖音链接智能识别入口 -->
-      <div
-        class="lg-surface lg-interactive"
-        data-open-smart-ingest=""
-        style="padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(0,196,125,0.32);cursor:pointer;"
-      >
-        <div style="display:flex;align-items:center;gap:9px;min-width:0;">
-          <span style="color:var(--za-green-dark);display:flex;">${Icons.sparkles}</span>
-          <div style="min-width:0;">
-            <strong style="font-size:12.5px;display:block;">粘贴小红书笔记 / 抖音链接 · 智能识别券商最新动态</strong>
-            <span style="font-size:11px;color:var(--text-muted);">自动识别存量规则、线下开户变动、平台费与迎新福利</span>
-          </div>
-        </div>
-        <span class="tag-badge badge-emerald" style="flex-shrink:0;">立即识别 →</span>
-      </div>
 
       <div class="search-glass">
         ${Icons.search}

@@ -1,9 +1,10 @@
-import { Icons } from "./icons.js?v=6.0";
-import { BANKS_DATA } from "../data/banks.data.js?v=6.0";
-import { BROKERS_DATA } from "../data/brokers.data.js?v=6.0";
-import { showToast, copyText, renderRealLogo } from "./ui.js?v=6.0";
+import { Icons } from "./icons.js?v=7.0";
+import { BANKS_DATA } from "../data/banks.data.js?v=7.0";
+import { BROKERS_DATA } from "../data/brokers.data.js?v=7.0";
+import { showToast, copyText } from "./ui.js?v=7.0";
 
 const LOCAL_STORAGE_KEY = "hk_fin_smart_ingestions_v6";
+const DOUBAO_CHAT_URL = "https://www.doubao.com/chat/";
 
 /**
  * 17家港澳银行 + 11家香港券商多维别名与口语昵称识别词典
@@ -49,10 +50,6 @@ export function getIngestionsForTarget(targetType, targetId) {
   return runtimeIngestions.filter((x) => x.targetType === targetType && x.targetId === targetId);
 }
 
-export function getAllIngestions() {
-  return runtimeIngestions;
-}
-
 export async function initSmartIngestStore(onUpdated) {
   try {
     const localRaw = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "[]");
@@ -61,7 +58,6 @@ export async function initSmartIngestStore(onUpdated) {
     runtimeIngestions = [];
   }
 
-  // 尝试同步本地 Python 服务持久化的 custom_ingestions.json（兼顾静态 GitHub Pages 直接读取 JSON 文件）
   try {
     const res = await fetch("./api/ingestions", { cache: "no-store" });
     if (res.ok) {
@@ -81,7 +77,7 @@ export async function initSmartIngestStore(onUpdated) {
   } catch {}
 
   try {
-    const staticRes = await fetch("./src/data/custom_ingestions.json?v=6.0");
+    const staticRes = await fetch("./src/data/custom_ingestions.json?v=7.0");
     if (staticRes.ok) {
       const arr = await staticRes.json();
       if (Array.isArray(arr) && arr.length > 0) {
@@ -98,13 +94,30 @@ export async function initSmartIngestStore(onUpdated) {
 }
 
 /**
- * 核心自然语言要素提取器：从小红书/抖音标题、分享文案与补充字幕中自动拆解银行/券商开户要素
+ * 构建发给「豆包 AI」的一键结构化提取指令
+ */
+export function buildDoubaoPrompt(rawLink) {
+  const linkText = (rawLink || "").trim();
+  return [
+    "请帮我解析这条抖音/小红书链接里关于港澳银行或香港券商的最新开户、费用与实操信息，严格按以下 6 项简洁分条输出（不要废话，方便我直接导入网站）：",
+    "【机构名称】：",
+    "【开户方式变动】：",
+    "【核心优点】：",
+    "【避坑与缺点】：",
+    "【必备材料】：",
+    "【开户与激活步骤】：",
+    "",
+    linkText ? `链接/口令：\n${linkText}` : "（请把抖音或小红书分享链接粘贴在这里）"
+  ].join("\n");
+}
+
+/**
+ * 核心解析引擎：同时支持「豆包 AI 结构化输出」与「小红书/抖音自由文本」
  */
 export function analyzeFinancialContent(combinedText, sourceUrl = "", platform = "web") {
-  const clean = (combinedText || "").replace(/\s+/g, " ").trim();
+  const clean = (combinedText || "").replace(/\r/g, "").trim();
   const lower = clean.toLowerCase();
 
-  // 1. 匹配机构（按命中关键词权重排序）
   let bestMatch = null;
   let bestScore = 0;
   for (const ent of ENTITY_MATCHERS) {
@@ -120,23 +133,7 @@ export function analyzeFinancialContent(combinedText, sourceUrl = "", platform =
       bestMatch = ent;
     }
   }
-
-  if (!bestMatch) {
-    // 默认兜底给当前最热门的中银香港，用户可在下拉框一键切换任意银行或券商
-    bestMatch = ENTITY_MATCHERS[0];
-  }
-
-  // 2. 分句清洗（过滤分享口令尾巴如“复制打开抖音/小红书看看...”）
-  const rawSentences = (combinedText || "")
-    .split(/[\n\r。！？；!?;]+/)
-    .map((s) =>
-      s
-        .replace(/https?:\/\/[^\s]+/g, "")
-        .replace(/复制打开(?:抖音|小红书).*$/g, "")
-        .replace(/^\d+\.\d+\s+[A-Za-z0-9:/@]+\s*/g, "")
-        .trim()
-    )
-    .filter((s) => s.length >= 6 && s.length <= 220);
+  if (!bestMatch) bestMatch = ENTITY_MATCHERS[0];
 
   const pros = [];
   const cons = [];
@@ -144,29 +141,66 @@ export function analyzeFinancialContent(combinedText, sourceUrl = "", platform =
   const steps = [];
   let openModeHint = "";
 
-  for (const s of rawSentences) {
-    if (/(必须线下|仅限线下|线上已关|线上关闭|线上预审|线下激活|赴港激活|赴澳|内地见证|自助机)/.test(s) && !openModeHint) {
-      openModeHint = s;
+  // 优先解析豆包结构化分段（【核心优点】/【避坑与缺点】/【必备材料】/【开户与激活步骤】/【开户方式变动】）
+  const hasDoubaoSections = /【(?:核心优点|避坑与缺点|必备材料|开户与激活步骤|开户方式变动)】/.test(clean);
+  if (hasDoubaoSections) {
+    const lines = clean.split("\n").map((l) => l.trim()).filter(Boolean);
+    let curSec = "";
+    for (const line of lines) {
+      const secMatch = line.match(/^[-*•\d.\s]*【(机构名称|开户方式变动|核心优点|避坑与缺点|必备材料|开户与激活步骤)】[：:\s]*(.*)$/);
+      if (secMatch) {
+        curSec = secMatch[1];
+        const rest = secMatch[2].trim();
+        if (rest && rest !== "无" && rest !== "暂无") {
+          if (curSec === "开户方式变动") openModeHint = rest;
+          else if (curSec === "核心优点") pros.push(rest);
+          else if (curSec === "避坑与缺点") cons.push(rest);
+          else if (curSec === "必备材料") materials.push(rest);
+          else if (curSec === "开户与激活步骤") steps.push(rest);
+        }
+        continue;
+      }
+      const cleanedItem = line.replace(/^[-*•·\d、.)）]+\s*/, "").trim();
+      if (!cleanedItem || cleanedItem.length < 3 || cleanedItem === "无" || cleanedItem === "暂无") continue;
+      if (curSec === "开户方式变动" && !openModeHint) openModeHint = cleanedItem;
+      else if (curSec === "核心优点" && pros.length < 6) pros.push(cleanedItem);
+      else if (curSec === "避坑与缺点" && cons.length < 6) cons.push(cleanedItem);
+      else if (curSec === "必备材料" && materials.length < 6) materials.push(cleanedItem);
+      else if (curSec === "开户与激活步骤" && steps.length < 8) steps.push(cleanedItem);
     }
-    if (/(避坑|注意|缺点|被拒|管理费|月费|不退|不支持|不能|限额|门槛|卡住|扣费|冻结|暂停)/.test(s)) {
-      if (cons.length < 5) cons.push(s);
-      continue;
-    }
-    if (/(身份证|通行证|护照|小白条|出入境|12367|地址证明|账单|流水|存量证明|资产证明|漫游|nfc)/i.test(s)) {
-      if (materials.length < 4) materials.push(s);
-      continue;
-    }
-    if (/(第一步|第二步|第三步|步骤|流程|预约|打开app|点击|上传|激活|输入邀请码|客服)/i.test(s)) {
-      if (steps.length < 5) steps.push(s);
-      continue;
-    }
-    if (/(免管理费|0管理费|免手续费|回赠|返现|秒批|免费|高息|免佣|划算|优势|优点|好开|丝滑)/.test(s)) {
-      if (pros.length < 5) pros.push(s);
-      continue;
-    }
-    // 其余有效实操长句归入实操步骤/补充要点
-    if (steps.length < 4) {
-      steps.push(s);
+  } else {
+    const rawSentences = clean
+      .split(/[\n。！？；!?;]+/)
+      .map((s) =>
+        s
+          .replace(/https?:\/\/[^\s]+/g, "")
+          .replace(/复制打开(?:抖音|小红书).*$/g, "")
+          .replace(/^\d+\.\d+\s+[A-Za-z0-9:/@]+\s*/g, "")
+          .trim()
+      )
+      .filter((s) => s.length >= 6 && s.length <= 220);
+
+    for (const s of rawSentences) {
+      if (/(必须线下|仅限线下|线上已关|线上关闭|线上预审|线下激活|赴港激活|赴澳|内地见证|自助机)/.test(s) && !openModeHint) {
+        openModeHint = s;
+      }
+      if (/(避坑|注意|缺点|被拒|管理费|月费|不退|不支持|不能|限额|门槛|卡住|扣费|冻结|暂停)/.test(s)) {
+        if (cons.length < 5) cons.push(s);
+        continue;
+      }
+      if (/(身份证|通行证|护照|小白条|出入境|12367|地址证明|账单|流水|存量证明|资产证明|漫游|nfc)/i.test(s)) {
+        if (materials.length < 4) materials.push(s);
+        continue;
+      }
+      if (/(第一步|第二步|第三步|步骤|流程|预约|打开app|点击|上传|激活|输入邀请码|客服)/i.test(s)) {
+        if (steps.length < 5) steps.push(s);
+        continue;
+      }
+      if (/(免管理费|0管理费|免手续费|回赠|返现|秒批|免费|高息|免佣|划算|优势|优点|好开|丝滑)/.test(s)) {
+        if (pros.length < 5) pros.push(s);
+        continue;
+      }
+      if (steps.length < 4) steps.push(s);
     }
   }
 
@@ -174,12 +208,13 @@ export function analyzeFinancialContent(combinedText, sourceUrl = "", platform =
     steps.push(clean.slice(0, 180));
   }
 
-  const platformLabel =
-    platform === "xiaohongshu" || /xiaohongshu|xhslink|小红书/i.test(combinedText + sourceUrl)
-      ? "小红书实测笔记"
-      : platform === "douyin" || /douyin|抖音/i.test(combinedText + sourceUrl)
-      ? "抖音实操视频"
-      : "社媒链接实测";
+  const platformLabel = hasDoubaoSections
+    ? "豆包AI解析 · 社媒实测"
+    : platform === "xiaohongshu" || /xiaohongshu|xhslink|小红书/i.test(combinedText + sourceUrl)
+    ? "小红书实测笔记"
+    : platform === "douyin" || /douyin|抖音/i.test(combinedText + sourceUrl)
+    ? "抖音实操视频"
+    : "社媒链接实测";
 
   return {
     matchedEntity: bestMatch,
@@ -195,8 +230,39 @@ export function analyzeFinancialContent(combinedText, sourceUrl = "", platform =
 }
 
 /**
- * 在银行或券商详情页渲染「小红书 / 抖音智能识别动态改进」区块
+ * 出入金页面最底部的专属入口卡片（集成「豆包 AI 一键联动解析」+ 弹窗打开）
  */
+export function renderRemitBottomIngestCard() {
+  return `
+    <section class="lg-surface section-card" style="border:1px solid rgba(0,196,125,0.32);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+        <h3 class="section-title" style="margin:0;">${Icons.sparkles} 抖音 / 小红书链接识别 · 联动豆包改进网站</h3>
+        <span class="tag-badge badge-emerald">豆包 AI 联动</span>
+      </div>
+      <p style="margin:0 0 11px;font-size:12px;color:var(--text-secondary);line-height:1.52;">
+        由于抖音/小红书链接有平台登录保护，直接点<strong>「复制指令并去豆包解析」</strong>让豆包 3 秒读完视频/笔记，再把豆包结果粘贴回来，即可一键识别银行与券商并更新本站！
+      </p>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <input
+          type="text"
+          id="remit-quick-link-input"
+          placeholder="在此粘贴抖音分享链接或小红书笔记链接..."
+          style="width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--divider-color);padding:10px 12px;font-size:12.5px;background:var(--bg-primary);color:var(--text-primary);"
+        />
+        <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;">
+          <button class="lg-btn lg-btn-primary" id="remit-jump-doubao-btn" style="padding:10px;justify-content:center;font-size:12.5px;">
+            🤖 复制指令并去豆包解析 ${Icons.externalLink}
+          </button>
+          <button class="lg-btn" data-open-smart-ingest="" style="padding:10px;justify-content:center;font-size:12.5px;">
+            ${Icons.sparkles} 粘贴豆包结果写入
+          </button>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 export function renderIngestedUpdatesSection(targetType, targetId) {
   const list = getIngestionsForTarget(targetType, targetId);
   if (list.length === 0) return "";
@@ -208,7 +274,7 @@ export function renderIngestedUpdatesSection(targetType, targetId) {
           ${Icons.sparkles} 社媒实测动态补充 (${list.length}条)
         </h3>
         <button class="lg-btn" style="padding:5px 10px;font-size:11.5px;" data-open-smart-ingest="${targetType}:${targetId}">
-          + 继续导入链接
+          + 继续导入
         </button>
       </div>
 
@@ -241,7 +307,6 @@ export function renderIngestedUpdatesSection(targetType, targetId) {
                    </div>`
                 : ""
             }
-
             ${
               item.pros?.length
                 ? `<div style="font-size:12px;line-height:1.52;margin-bottom:5px;">
@@ -297,10 +362,16 @@ export async function deleteIngestionById(id, onUpdated) {
   if (onUpdated) onUpdated();
 }
 
+export function launchDoubaoWithLink(rawLink = "") {
+  const prompt = buildDoubaoPrompt(rawLink);
+  copyText(prompt, "已复制豆包专属提取指令！跳转豆包后直接粘贴发送即可");
+  window.open(DOUBAO_CHAT_URL, "_blank", "noopener,noreferrer");
+}
+
 /**
- * 打开「小红书 / 抖音链接智能识别并改进网站」交互弹窗
+ * 打开「豆包 AI 联动 · 小红书 / 抖音智能识别改进网站」弹窗
  */
-export function openSmartIngestModal(presetTarget = "", onAppliedCallback = null) {
+export function openSmartIngestModal(presetTarget = "", onAppliedCallback = null, presetLink = "") {
   const root = document.getElementById("modal-root");
   if (!root) return;
 
@@ -323,50 +394,55 @@ export function openSmartIngestModal(presetTarget = "", onAppliedCallback = null
     <div class="modal-overlay" id="smart-ingest-overlay">
       <div class="lg-surface modal-sheet" style="max-height:88vh;overflow-y:auto;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <span class="tag-badge badge-emerald">${Icons.sparkles} 小红书 / 抖音智能识别改进器</span>
+          <span class="tag-badge badge-emerald">${Icons.sparkles} 豆包 AI 联动 · 链接识别改进器</span>
           <button class="icon-pill" id="close-ingest-modal" aria-label="关闭" style="width:30px;height:30px;font-size:14px;">✕</button>
         </div>
 
-        <h3 style="margin:0 0 5px;font-size:17px;">粘贴笔记 / 视频链接 · 自动改进网站</h3>
+        <h3 style="margin:0 0 5px;font-size:17px;">小红书 / 抖音链接 → 豆包解析 → 一键改进网站</h3>
         <p style="margin:0 0 12px;font-size:12px;color:var(--text-secondary);line-height:1.5;">
-          支持直接粘贴<strong>小红书分享口令/链接</strong>或<strong>抖音分享口令/链接</strong>，自动识别对应的港澳银行或香港券商，提取开户变动、优点、避坑、材料与步骤并实时写入本站${
-            backendAvailable ? "（已连接本地 D 盘持久化引擎，自动同步离线版）" : ""
-          }。
+          第①步粘贴抖音/小红书链接点<strong>「跳转豆包解析」</strong>（自动复制结构化提取指令）；第②步把豆包回复粘贴到下方，点击识别即可一键写入对应银行或券商详情页！
         </p>
 
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
           <div>
             <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">
-              1. 粘贴小红书笔记链接 / 抖音视频分享口令
+              第 1 步：粘贴小红书笔记 / 抖音视频链接
             </label>
             <textarea
               id="ingest-link-input"
-              rows="3"
-              placeholder="例如：4.87 复制打开抖音看看【工银亚洲最新开户实测...】https://v.douyin.com/xxxx/ 或 http://xhslink.com/a/xxxx"
-              style="width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--divider-color);padding:10px 12px;font-size:12.5px;background:var(--bg-primary);color:var(--text-primary);font-family:inherit;resize:vertical;"
-            ></textarea>
+              rows="2"
+              placeholder="例如：https://v.douyin.com/xxxx/ 或 http://xhslink.com/a/xxxx"
+              style="width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--divider-color);padding:9px 12px;font-size:12.5px;background:var(--bg-primary);color:var(--text-primary);font-family:inherit;resize:vertical;"
+            >${(presetLink || "").replace(/</g, "&lt;")}</textarea>
+            <button
+              class="lg-btn"
+              id="modal-jump-doubao-btn"
+              style="width:100%;margin-top:6px;padding:9px;justify-content:center;font-size:12.5px;background:var(--za-green-soft);color:var(--za-green-dark);font-weight:700;border:1px solid rgba(0,196,125,0.32);"
+            >
+              🤖 一键复制提取指令 + 打开豆包解析该链接 ${Icons.externalLink}
+            </button>
           </div>
 
           <div>
             <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">
-              2. 补充正文 / 字幕 / 评论区实操要点（可选，识别更精准）
+              第 2 步：粘贴豆包解析结果（或笔记正文 / 字幕要点）
             </label>
             <textarea
               id="ingest-extra-input"
-              rows="3"
-              placeholder="若链接受平台登录墙保护，可顺手将笔记正文或视频核心字幕粘贴在此，系统将自动按优缺点/材料/步骤拆解..."
-              style="width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--divider-color);padding:10px 12px;font-size:12.5px;background:var(--bg-primary);color:var(--text-primary);font-family:inherit;resize:vertical;"
+              rows="4"
+              placeholder="在豆包发完链接后，一键复制豆包总结的【机构名称 / 核心优点 / 避坑与缺点 / 必备材料 / 开户步骤】粘贴在这里..."
+              style="width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--divider-color);padding:9px 12px;font-size:12.5px;background:var(--bg-primary);color:var(--text-primary);font-family:inherit;resize:vertical;"
             ></textarea>
           </div>
 
           <button class="lg-btn lg-btn-primary" id="run-smart-parse-btn" style="width:100%;padding:11px;justify-content:center;font-size:13.5px;">
-            ${Icons.sparkles} 立即智能识别银行/证券要素
+            ${Icons.sparkles} 智能识别并预览改进内容
           </button>
         </div>
 
         <div id="ingest-preview-stage" style="display:none;border-top:1px solid var(--divider-color);padding-top:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-            <strong style="font-size:13.5px;">🎯 识别结果预览（可修改确认）</strong>
+            <strong style="font-size:13.5px;">🎯 识别结果预览（可编辑）</strong>
             <span id="ingest-source-badge" class="tag-badge badge-indigo">识别成功</span>
           </div>
 
@@ -419,7 +495,7 @@ export function openSmartIngestModal(presetTarget = "", onAppliedCallback = null
   `;
 
   let parsedMetaUrl = "";
-  let parsedPlatformLabel = "社媒链接实测";
+  let parsedPlatformLabel = "豆包AI解析 · 社媒实测";
 
   const closeModal = () => {
     root.innerHTML = "";
@@ -429,44 +505,52 @@ export function openSmartIngestModal(presetTarget = "", onAppliedCallback = null
     if (e.target.id === "smart-ingest-overlay") closeModal();
   });
 
+  document.getElementById("modal-jump-doubao-btn")?.addEventListener("click", () => {
+    const rawInput = document.getElementById("ingest-link-input")?.value.trim() || "";
+    launchDoubaoWithLink(rawInput);
+  });
+
   document.getElementById("run-smart-parse-btn")?.addEventListener("click", async (e) => {
     const btn = e.currentTarget;
     const rawInput = document.getElementById("ingest-link-input")?.value.trim() || "";
     const extraText = document.getElementById("ingest-extra-input")?.value.trim() || "";
     if (!rawInput && !extraText) {
-      showToast("请先粘贴小红书/抖音分享链接或笔记内容！");
+      showToast("请先粘贴豆包解析结果或小红书/抖音链接！");
       return;
     }
 
     btn.disabled = true;
-    btn.innerHTML = "⏳ 正在解析链接并识别银行/券商...";
+    btn.innerHTML = "⏳ 正在智能识别银行/券商要素...";
 
-    let remoteTextParts = [rawInput, extraText];
+    let remoteTextParts = [extraText, rawInput];
     let resolvedUrl = (rawInput.match(/https?:\/\/[^\s<>\"'，。！？；）】\]]+/) || [""])[0];
     let platform = "web";
     let gatedHint = "";
 
-    try {
-      const res = await fetch("./api/parse-link", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rawInput, extraText })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data?.ok && data.meta) {
-          backendAvailable = true;
-          resolvedUrl = data.meta.resolvedUrl || data.meta.inputUrl || resolvedUrl;
-          platform = data.meta.platform || "web";
-          gatedHint = data.meta.gatedHint || "";
-          if (data.meta.title) remoteTextParts.push(data.meta.title);
-          if (data.meta.description) remoteTextParts.push(data.meta.description);
-          if (Array.isArray(data.meta.extraSnippets)) {
-            remoteTextParts.push(...data.meta.extraSnippets);
+    // 如果用户还没粘贴豆包结果、只贴了裸链接，尝试调用本地解析服务
+    if (!extraText && resolvedUrl) {
+      try {
+        const res = await fetch("./api/parse-link", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rawInput, extraText })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.ok && data.meta) {
+            backendAvailable = true;
+            resolvedUrl = data.meta.resolvedUrl || data.meta.inputUrl || resolvedUrl;
+            platform = data.meta.platform || "web";
+            gatedHint = data.meta.gatedHint || "";
+            if (data.meta.title) remoteTextParts.push(data.meta.title);
+            if (data.meta.description) remoteTextParts.push(data.meta.description);
+            if (Array.isArray(data.meta.extraSnippets)) remoteTextParts.push(...data.meta.extraSnippets);
           }
         }
+      } catch {
+        gatedHint = "该平台链接受登录保护，建议直接点击上方「🤖 打开豆包解析该链接」，把豆包总结粘贴进第2步输入框即可秒速识别！";
       }
-    } catch {}
+    }
 
     const analysis = analyzeFinancialContent(remoteTextParts.filter(Boolean).join("\n"), resolvedUrl, platform);
     parsedMetaUrl = analysis.sourceUrl;
@@ -477,14 +561,16 @@ export function openSmartIngestModal(presetTarget = "", onAppliedCallback = null
 
     const badgeEl = document.getElementById("ingest-source-badge");
     if (badgeEl) {
-      badgeEl.textContent = `${analysis.platformLabel}${analysis.confidenceMatched ? " · 已自动匹配机构" : " · 请确认机构"}`;
+      badgeEl.textContent = `${analysis.platformLabel}${analysis.confidenceMatched ? " · 已匹配机构" : " · 请确认机构"}`;
     }
 
     const gatedEl = document.getElementById("ingest-gated-tip");
     if (gatedEl) {
-      if (gatedHint) {
+      if (gatedHint || (!analysis.confidenceMatched && !extraText)) {
         gatedEl.style.display = "block";
-        gatedEl.textContent = `ℹ️ ${gatedHint}`;
+        gatedEl.textContent =
+          gatedHint ||
+          "提示：未能从裸链接中读到完整正文，推荐点上方「🤖 打开豆包解析该链接」让豆包读完后把结果粘入第2步框中再识别！";
       } else {
         gatedEl.style.display = "none";
       }
@@ -575,8 +661,8 @@ export function openSmartIngestModal(presetTarget = "", onAppliedCallback = null
     closeModal();
     showToast(
       savedToDisk
-        ? "✅ 已永久写入 D 盘数据库并同步更新离线版与详情页！"
-        : "✅ 已写入当前浏览器并实时改进对应详情页！"
+        ? "✅ 已永久写入 D 盘并同步更新离线版与详情页！"
+        : "✅ 已写入并实时改进对应详情页！"
     );
 
     const targetHash = targetType === "bank" ? `#/bank/${targetId}` : `#/broker/${targetId}`;

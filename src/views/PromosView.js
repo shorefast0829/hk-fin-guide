@@ -1,6 +1,6 @@
-import { Icons } from "../components/icons.js?v=6.0";
-import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js?v=6.0";
-import { renderRealLogo } from "../components/ui.js?v=6.0";
+import { Icons } from "../components/icons.js?v=7.0";
+import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js?v=7.0";
+import { renderRealLogo } from "../components/ui.js?v=7.0";
 
 export const PROMO_FILTERS = [
   { id: "all", label: `全部 (${PROMO_LIST.length})` },

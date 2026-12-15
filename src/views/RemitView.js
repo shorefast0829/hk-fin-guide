@@ -1,15 +1,16 @@
-import { Icons } from "../components/icons.js?v=6.0";
+import { Icons } from "../components/icons.js?v=7.0";
+import { renderRemitBottomIngestCard } from "../components/smartIngest.js?v=7.0";
 
 /**
- * 中国内地六大首批试点银行「跨境支付通」实时点差系数、办理要求与限额矩阵
- * 针对中国内地居民（凭内地二代身份证 + 一类储蓄卡即可在手机银行线上秒办）
+ * 中国内地六大首批试点银行「跨境支付通」实时点差系数（已对齐工商银行实测 10:09 真实盘中牌价）、办理要求与限额矩阵
+ * 基准采用腾讯财经 1 秒级盘中实时 HKDCNY 中间价
  */
 export const CN_PAYMENT_CONNECT_BANKS = [
   {
     id: "cn_boc",
     name: "中国银行",
     appPath: "中国银行 App → 搜「跨境支付通」",
-    spreadBps: 26, // 相比国际中间价典型单边点差约 26 基点 (0.26%)，外汇老牌最稳
+    spreadBps: 25,
     feePolicy: "推广期 ¥0 免手续费 · 免电报费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥50,000 (视一类卡等级)",
@@ -21,7 +22,7 @@ export const CN_PAYMENT_CONNECT_BANKS = [
     id: "cn_cmb",
     name: "招商银行",
     appPath: "招商银行 App → 搜「跨境支付通」",
-    spreadBps: 24, // 招行外汇点差常年极优（金葵花还有额外点差折扣）
+    spreadBps: 23,
     feePolicy: "推广期 ¥0 免手续费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥30,000 ~ ¥50,000",
@@ -33,19 +34,19 @@ export const CN_PAYMENT_CONNECT_BANKS = [
     id: "cn_icbc",
     name: "中国工商银行",
     appPath: "中国工商银行 App → 搜「跨境支付通」",
-    spreadBps: 28,
+    spreadBps: 26,
     feePolicy: "推广期 ¥0 免手续费 · 免中转费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥50,000",
     annualQuota: "占用个人年度 5 万美元便利化额度",
     serviceHours: "每日 07:00 – 23:00",
-    reqNote: "工行本人实名 Ⅰ 类储蓄卡；无需提交纸质证明，系统直连香港转数快 FPS 网络秒到账"
+    reqNote: "工行本人实名 Ⅰ 类储蓄卡；无需提交纸质证明，系统直连香港转数快 FPS 网络秒到账（参考汇率 15 分钟内提交有效）"
   },
   {
     id: "cn_abc",
     name: "中国农业银行",
     appPath: "中国农业银行 App → 搜「跨境支付通」",
-    spreadBps: 29,
+    spreadBps: 27,
     feePolicy: "推广期 ¥0 免手续费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥30,000 ~ ¥50,000",
@@ -57,7 +58,7 @@ export const CN_PAYMENT_CONNECT_BANKS = [
     id: "cn_ccb",
     name: "中国建设银行",
     appPath: "中国建设银行 App → 搜「跨境支付通」",
-    spreadBps: 28,
+    spreadBps: 26,
     feePolicy: "推广期 ¥0 免手续费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥50,000",
@@ -69,7 +70,7 @@ export const CN_PAYMENT_CONNECT_BANKS = [
     id: "cn_bocom",
     name: "交通银行",
     appPath: "交通银行 App → 搜「跨境支付通」",
-    spreadBps: 30,
+    spreadBps: 28,
     feePolicy: "推广期 ¥0 免手续费",
     singleLimit: "单笔最高 ¥10,000 (等值)",
     dailyLimit: "单日最高 ¥30,000 ~ ¥50,000",
@@ -241,7 +242,8 @@ export function computeCnBanksLiveQuotes(midHkdToCny, targetHkdAmount, selectedB
     return {
       ...bk,
       sellRate,
-      sellRate100: sellRate * 100, // 国内银行习惯展示每 100 港币兑多少人民币（如 85.75）
+      cnyToHkdRate: 1 / sellRate, // 与工行/中行跨境支付通 App 同口径：1 CNY = x.xxxxx HKD（如 1.16782）
+      sellRate100: sellRate * 100,
       costCny,
       idealCny,
       spreadCostCny,
@@ -299,8 +301,8 @@ export function renderOutwardCalcBoard(state) {
             <strong style="color:var(--text-primary);">¥ ${activeBank.costCny.toFixed(2)}</strong>
           </div>
           <div class="fx-stat-card">
-            <span>该行实时参考牌价 (100港币)</span>
-            <strong style="font-size:14px;">¥ ${activeBank.sellRate100.toFixed(2)} <span style="font-size:11px;font-weight:500;color:var(--text-muted);">(${activeBank.sellRate.toFixed(4)})</span></strong>
+            <span>银行参考汇率 (同App口径)</span>
+            <strong style="font-size:13.5px;">${activeBank.cnyToHkdRate.toFixed(5)} <span style="font-size:10.5px;font-weight:500;color:var(--text-muted);">(100港币≈¥${activeBank.sellRate100.toFixed(2)})</span></strong>
           </div>
           <div class="fx-stat-card">
             <span>对比国际中间价汇率损耗</span>
@@ -497,6 +499,9 @@ export function renderRemitView(state) {
           </div>
         </div>
       </div>
+
+      <!-- 粘贴抖音 / 小红书链接 · 联动豆包 AI 智能识别改进网站入口（固定位于出入金最底部） -->
+      ${renderRemitBottomIngestCard()}
     </main>
   `;
 }
