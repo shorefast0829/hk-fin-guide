@@ -1,6 +1,6 @@
-import { Icons } from "../components/icons.js?v=8.0";
-import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js?v=8.0";
-import { renderRealLogo } from "../components/ui.js?v=8.0";
+import { Icons } from "../components/icons.js?v=8.1";
+import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js?v=8.1";
+import { renderRealLogo } from "../components/ui.js?v=8.1";
 
 export const PROMO_FILTERS = [
   { id: "all", label: `全部 (${PROMO_LIST.length})` },
@@ -14,28 +14,23 @@ export const PROMO_FILTERS = [
 const POSTER_THEMES = {
   zabank: {
     cls: "za-poster-mint",
-    kicker: "香港第一持牌数字银行 · 邀请码 V8YS69",
-    bigHtml: `个人返利 <span class="za-poster-highlight">HK$560</span><br/>永久 0 管理费 · 自选靓号 Visa`
+    bigHtml: `个人返利 <span class="za-poster-highlight">HK$560</span>`
   },
   paobank: {
     cls: "za-poster-amber",
-    kicker: "中国平安集团旗下数字银行 · 邀请码 P4RISR",
-    bigHtml: `个人返利 <span class="za-poster-highlight">HK$277</span><br/>20万日转账限额 · 高息定存`
+    bigHtml: `个人返利 <span class="za-poster-highlight">HK$277</span>`
   },
   antbank_mo: {
     cls: "za-poster-blue",
-    kicker: "澳门持牌数字银行 · 邀请码 LP4EUJ6H",
-    bigHtml: `个人返利 <span class="za-poster-highlight">HK$400</span><br/>0管理费 · 内置港美股交易`
+    bigHtml: `个人返利 <span class="za-poster-highlight">HK$400</span>`
   },
   usmart: {
     cls: "za-poster-blue",
-    kicker: "先走邀请链接 + 再填邀请码 vfize",
-    bigHtml: `个人返利 <span class="za-poster-highlight">HK$350</span><br/>共享高达 HK$2,880* 精选股票礼`
+    bigHtml: `个人返利 <span class="za-poster-highlight">HK$350</span>`
   },
   fosun: {
     cls: "za-poster-amber",
-    kicker: "先走邀请链接 + 再填邀请码 QWGRDJ",
-    bigHtml: `个人返利 <span class="za-poster-highlight">HK$350</span><br/>港美股终生0佣 · 美债三费全免`
+    bigHtml: `个人返利 <span class="za-poster-highlight">HK$350</span>`
   }
 };
 
@@ -125,56 +120,51 @@ export function renderPromoCoupon(promo) {
 
   return `
     <article class="za-promo-banner-card">
-      <div class="za-promo-poster ${poster.cls}" data-nav="${detailHash}" style="cursor:pointer;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div class="za-promo-poster ${poster.cls}" data-nav="${detailHash}" style="cursor:pointer;padding:14px 16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
           <div style="display:flex;align-items:center;gap:9px;">
             ${renderRealLogo(promo.targetId, promo.platformName, promo.logoGradient, 34)}
-            <strong style="font-size:14.5px;">${promo.platformName}</strong>
+            <strong style="font-size:15px;">${promo.platformName}</strong>
           </div>
-          <span class="tag-badge" style="background:rgba(255,255,255,0.86);color:#111827;">
-            ${isLinkAndCode ? "🔗 先链接 + 🔑 再填码" : "🔑 专属邀请码"}
+          <span class="tag-badge" style="background:rgba(255,255,255,0.88);color:#111827;">
+            ${isLinkAndCode ? "🔗 邀请链接 + 邀请码" : "🔑 专属邀请码"}
           </span>
         </div>
-        <div class="za-poster-headline">${poster.bigHtml}</div>
-        <div style="font-size:11.5px;opacity:0.84;">${poster.kicker}</div>
+        <div class="za-poster-headline" style="margin:0;">${poster.bigHtml}</div>
       </div>
 
-      <div class="za-promo-body">
-        <div class="reward-formula">
-          <div class="reward-box">
-            <span>🎁 官方活动奖励 (系统发放)</span>
-            <strong style="color:var(--za-green-dark);font-size:11.5px;">${promo.officialReward}</strong>
-          </div>
-          <div class="reward-plus">+</div>
-          <div class="reward-box">
-            <span>💰 个人返利 (闲鱼 shorefast)</span>
-            <strong style="color:var(--accent-amber);font-size:13px;">${promo.ownerRebate}</strong>
-          </div>
-        </div>
-
-        <div style="padding:7px 10px;border-radius:10px;background:rgba(245,158,11,0.11);font-size:11.5px;font-weight:700;color:var(--text-primary);line-height:1.45;">
-          📌 ${promo.rebateNote || SITE_OWNER.rebateDisclaimer}（请先联系站长微信 <code>${SITE_OWNER.wechatId}</code> 再操作）
-        </div>
-
+      <div class="za-promo-body" style="gap:10px;">
         ${
           isLinkAndCode
             ? `
           <div class="invite-code-bar">
             <div class="code-meta">
-              <span>第一步：先使用此专属邀请链接打开注册</span>
+              <span>专属邀请链接（先使用链接注册）</span>
               <code style="font-size:12px;word-break:break-all;">${promo.inviteLink}</code>
             </div>
-            <button
-              class="lg-btn"
-              data-copy-code="${promo.inviteLink}"
-              data-platform="${promo.platformName}专属邀请链接"
-            >
-              ${Icons.copy} 复制链接
-            </button>
+            <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
+              <a
+                class="lg-btn lg-btn-primary"
+                style="padding:6px 10px;font-size:11.5px;justify-content:center;"
+                href="${promo.inviteLink}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                打开链接 ${Icons.externalLink}
+              </a>
+              <button
+                class="lg-btn"
+                style="padding:5px 10px;font-size:11.5px;justify-content:center;"
+                data-copy-code="${promo.inviteLink}"
+                data-platform="${promo.platformName}专属邀请链接"
+              >
+                ${Icons.copy} 复制链接
+              </button>
+            </div>
           </div>
           <div class="invite-code-bar">
             <div class="code-meta">
-              <span>第二步：再填入专属邀请码</span>
+              <span>专属邀请码（再填入邀请码）</span>
               <code>${promo.inviteCode}</code>
             </div>
             <button
@@ -189,7 +179,7 @@ export function renderPromoCoupon(promo) {
             : `
           <div class="invite-code-bar">
             <div class="code-meta">
-              <span>专属邀请码（先联系站长确认，开户时填入）</span>
+              <span>专属邀请码</span>
               <code>${promo.inviteCode}</code>
             </div>
             <button
@@ -198,54 +188,6 @@ export function renderPromoCoupon(promo) {
               data-platform="${promo.platformName}邀请码"
             >
               ${Icons.copy} 复制邀请码
-            </button>
-          </div>
-        `
-        }
-
-        <div class="spec-table">
-          <div class="spec-row">
-            <span class="spec-key">操作顺序</span>
-            <span class="spec-val">${promo.minDeposit}</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-key">结算方式</span>
-            <span class="spec-val">${promo.settlementTime}</span>
-          </div>
-        </div>
-
-        <p style="margin:0;font-size:11.5px;color:var(--text-muted);line-height:1.48;">
-          💡 ${promo.tips}
-        </p>
-
-        ${
-          isLinkAndCode
-            ? `
-          <div style="display:grid;grid-template-columns:1.05fr 1.3fr 0.75fr;gap:8px;">
-            <button class="lg-btn" data-contact-platform="${promo.platformName}">
-              ${Icons.message} 先联站长
-            </button>
-            <a
-              class="lg-btn lg-btn-primary"
-              style="justify-content:center;"
-              href="${promo.inviteLink}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              打开邀请链接 ${Icons.externalLink}
-            </a>
-            <button class="lg-btn" data-nav="${detailHash}" style="justify-content:center;">
-              攻略 ${Icons.chevronRight}
-            </button>
-          </div>
-        `
-            : `
-          <div style="display:grid;grid-template-columns:1.1fr 1.15fr;gap:8px;">
-            <button class="lg-btn" data-contact-platform="${promo.platformName}">
-              ${Icons.message} 先联系站长
-            </button>
-            <button class="lg-btn lg-btn-primary" data-nav="${detailHash}" style="justify-content:center;">
-              查看开户攻略 ${Icons.chevronRight}
             </button>
           </div>
         `

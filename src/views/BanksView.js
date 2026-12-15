@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=8.0";
-import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=8.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.0";
-import { renderRealLogo } from "../components/ui.js?v=8.0";
+import { Icons } from "../components/icons.js?v=8.1";
+import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=8.1";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.1";
+import { renderRealLogo } from "../components/ui.js?v=8.1";
 
 export function renderBankCardsHtml(bankCategory, bankSearch) {
   const keyword = (bankSearch || "").trim().toLowerCase();
@@ -136,10 +136,6 @@ function renderBankCard(bank) {
       `
           : ""
       }
-
-      <p style="margin:0;font-size:12.5px;color:var(--text-secondary);line-height:1.52;">
-        ${bank.summary}
-      </p>
 
       <div class="metrics-strip">
         <div class="metric-cell">

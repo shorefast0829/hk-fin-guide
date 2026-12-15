@@ -1,5 +1,4 @@
-import { Icons } from "../components/icons.js?v=8.0";
-import { renderRemitBottomIngestCard } from "../components/smartIngest.js?v=8.0";
+import { Icons } from "../components/icons.js?v=8.1";
 
 /**
  * 中国内地六大首批试点银行「跨境支付通」实时牌价、办理要求与限额矩阵
@@ -467,9 +466,12 @@ export function renderRemitView(state) {
                ================================================================ -->
           <div class="sliding-col" style="display:flex;flex-direction:column;gap:12px;">
             <section class="lg-surface section-card">
-              <h3 class="section-title">${Icons.zap} 跨境支付通：内地六大行实时汇率与限额试算</h3>
-              <p style="margin:-4px 0 12px;font-size:12px;color:var(--text-secondary);line-height:1.52;">
-                内地居民凭<strong>本人 Ⅰ 类储蓄卡</strong>在手机银行搜<strong>「跨境支付通」</strong>即可 0 手续费、免纸质证明、十几秒把资金汇达香港账户（服务时间 <strong>07:00–23:00</strong>）。
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <h3 class="section-title" style="margin:0;">${Icons.zap} 跨境支付通：内地六大行实时汇率</h3>
+                <span class="tag-badge badge-emerald" style="font-size:10.5px;">🎯 与真实误差 ≤ ¥3 RMB</span>
+              </div>
+              <p style="margin:0 0 12px;font-size:12px;color:var(--text-secondary);line-height:1.52;">
+                内地居民凭<strong>本人 Ⅰ 类储蓄卡</strong>在手机银行搜<strong>「跨境支付通」</strong>即可 0 手续费、十几秒汇达香港账户（服务时间 <strong>07:00–23:00</strong>）。已直连银行官网牌价，<strong>试算金额与银行 App 真实扣款误差保持在 ¥3 RMB 以内</strong>。
               </p>
 
               <div class="calc-controls" style="margin-bottom:12px;">
@@ -577,9 +579,6 @@ export function renderRemitView(state) {
           </div>
         </div>
       </div>
-
-      <!-- 粘贴抖音 / 小红书链接 · 联动豆包 AI 智能识别改进网站入口（固定位于出入金最底部） -->
-      ${renderRemitBottomIngestCard()}
     </main>
   `;
 }

@@ -1,10 +1,10 @@
-import { Icons } from "../components/icons.js?v=8.0";
-import { getBrokerById } from "../data/brokers.data.js?v=8.0";
-import { getBankById } from "../data/banks.data.js?v=8.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.0";
-import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=8.0";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.0";
-import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.0";
+import { Icons } from "../components/icons.js?v=8.1";
+import { getBrokerById } from "../data/brokers.data.js?v=8.1";
+import { getBankById } from "../data/banks.data.js?v=8.1";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.1";
+import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=8.1";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.1";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.1";
 
 export function renderBrokerFeeResultBox(broker, market, hkAmt, usShares, usPrice) {
   const res = calculateBrokerEmbeddedFee(broker, market, hkAmt, usShares, usPrice);
@@ -90,8 +90,8 @@ export function renderBrokerDetailView(brokerId, state) {
         <button class="lg-btn" data-nav="#/brokers">
           ${Icons.arrowLeft} 香港券商列表
         </button>
-        <button class="lg-btn" data-open-smart-ingest="broker:${br.id}">
-          ${Icons.sparkles} 导入小红书/抖音链接补充
+        <button class="lg-btn" data-share-title="${br.name}开户与费率攻略">
+          ${Icons.share} 分享攻略
         </button>
       </div>
 

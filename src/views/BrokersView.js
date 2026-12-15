@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=8.0";
-import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=8.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.0";
-import { renderRealLogo } from "../components/ui.js?v=8.0";
+import { Icons } from "../components/icons.js?v=8.1";
+import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=8.1";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.1";
+import { renderRealLogo } from "../components/ui.js?v=8.1";
 
 export function renderBrokerCardsHtml(brokerCategory, brokerSearch) {
   const keyword = (brokerSearch || "").trim().toLowerCase();
