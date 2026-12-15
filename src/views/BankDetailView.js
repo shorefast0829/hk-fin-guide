@@ -1,12 +1,12 @@
-import { Icons } from "../components/icons.js?v=8.7";
-import { getBankById } from "../data/banks.data.js?v=8.7";
-import { BROKERS_DATA } from "../data/brokers.data.js?v=8.7";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.7";
-import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=8.7";
-import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=8.7";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.7";
-import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.7";
-import { renderBankCardsSection } from "./CardsAndTiersView.js?v=8.7";
+import { Icons } from "../components/icons.js?v=8.8";
+import { getBankById } from "../data/banks.data.js?v=8.8";
+import { BROKERS_DATA } from "../data/brokers.data.js?v=8.8";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.8";
+import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=8.8";
+import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=8.8";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.8";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.8";
+import { renderBankCardsSection } from "./CardsAndTiersView.js?v=8.8";
 
 export function renderBankFeeResultBox(bankId, balanceHkd, spendHkd) {
   const res = calculateBankEmbeddedCost(bankId, balanceHkd, spendHkd);
@@ -128,25 +128,33 @@ function renderApplyChannelPane(channelData, checkedIds, channelKey) {
           : ""
       }
 
-      <!-- 3. 再给详细操作步骤 -->
-      <div style="margin-bottom:4px;">
-        <strong style="font-size:14px;display:flex;align-items:center;gap:6px;margin-bottom:10px;">
-          <span style="color:var(--za-green);display:flex;">${Icons.zap}</span> 第二步：按序执行开户步骤
-        </strong>
-        <div class="step-timeline">
-          ${steps
-            .map(
-              (st, idx) => `
-            <div class="timeline-card">
-              <div class="timeline-num">${idx + 1}</div>
-              <div class="timeline-body">
-                <strong>${st.title}</strong>
-                <p>${st.detail}</p>
+      <!-- 3. 再给详细操作步骤（默认折叠，一键展开不占屏） -->
+      <div class="collapsible-wrap" style="margin-bottom:4px;">
+        <button
+          type="button"
+          class="collapsible-toggle-btn"
+          data-toggle-collapse="1"
+          data-label-open="展开详细开户步骤（共 ${steps.length} 步） ⌄"
+          data-label-close="收起详细开户步骤 ⌃"
+        >
+          展开详细开户步骤（共 ${steps.length} 步） ⌄
+        </button>
+        <div class="collapsible-body">
+          <div class="step-timeline">
+            ${steps
+              .map(
+                (st, idx) => `
+              <div class="timeline-card">
+                <div class="timeline-num">${idx + 1}</div>
+                <div class="timeline-body">
+                  <strong>${st.title}</strong>
+                  <p>${st.detail}</p>
+                </div>
               </div>
-            </div>
-          `
-            )
-            .join("")}
+            `
+              )
+              .join("")}
+          </div>
         </div>
       </div>
     </div>

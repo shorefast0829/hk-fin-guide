@@ -1,9 +1,9 @@
-import { Icons } from "./components/icons.js?v=8.7";
-import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=8.7";
-import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=8.7";
-import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=8.7";
-import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=8.7";
-import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=8.7";
+import { Icons } from "./components/icons.js?v=8.8";
+import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=8.8";
+import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=8.8";
+import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=8.8";
+import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=8.8";
+import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=8.8";
 import {
   DOCK_TABS,
   renderHeader,
@@ -13,26 +13,26 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=8.7";
+} from "./components/ui.js?v=8.8";
 import {
   syncFilterLiquidGlider,
   syncSegmentedGlider,
   syncDockGlider,
   applyDirectionalSlide
-} from "./components/liquidMorph.js?v=8.7";
+} from "./components/liquidMorph.js?v=8.8";
 import {
   initSmartIngestStore,
   openSmartIngestModal,
   deleteIngestionById,
   launchDoubaoWithLink
-} from "./components/smartIngest.js?v=8.7";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.7";
-import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=8.7";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.7";
-import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=8.7";
-import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=8.7";
-import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=8.7";
-import { renderBankCardView, getBankCard } from "./views/CardsAndTiersView.js?v=8.7";
+} from "./components/smartIngest.js?v=8.8";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.8";
+import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=8.8";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.8";
+import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=8.8";
+import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=8.8";
+import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=8.8";
+import { renderBankCardView, getBankCard } from "./views/CardsAndTiersView.js?v=8.8";
 
 // 启动即激活防点击劫持（Anti-Clickjacking）
 enforceAntiFraming();
@@ -504,6 +504,20 @@ document.addEventListener("click", (e) => {
       navigator.share({ title, url }).catch(() => {});
     } else {
       copyText(`${title} 👉 ${url}`, "本页攻略链接已复制！");
+    }
+    return;
+  }
+
+  // 0. 通用移动端长说明「展开详情 / 收起详情」折叠开关
+  const colBtn = e.target.closest("[data-toggle-collapse]");
+  if (colBtn) {
+    e.stopPropagation();
+    const wrap = colBtn.closest(".collapsible-wrap");
+    if (wrap) {
+      const isOpen = wrap.classList.toggle("is-open");
+      colBtn.textContent = isOpen
+        ? colBtn.getAttribute("data-label-close") || "收起详情 ⌃"
+        : colBtn.getAttribute("data-label-open") || "展开详情 ⌄";
     }
     return;
   }

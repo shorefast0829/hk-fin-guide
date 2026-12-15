@@ -1,11 +1,11 @@
-import { Icons } from "../components/icons.js?v=8.7";
-import { getBrokerById } from "../data/brokers.data.js?v=8.7";
-import { getBankById } from "../data/banks.data.js?v=8.7";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.7";
-import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=8.7";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.7";
-import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.7";
-import { renderBrokerTiersSection } from "./CardsAndTiersView.js?v=8.7";
+import { Icons } from "../components/icons.js?v=8.8";
+import { getBrokerById } from "../data/brokers.data.js?v=8.8";
+import { getBankById } from "../data/banks.data.js?v=8.8";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.8";
+import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=8.8";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.8";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.8";
+import { renderBrokerTiersSection } from "./CardsAndTiersView.js?v=8.8";
 
 export function renderBrokerFeeResultBox(broker, market, hkAmt, usShares, usPrice) {
   const res = calculateBrokerEmbeddedFee(broker, market, hkAmt, usShares, usPrice);
@@ -296,20 +296,33 @@ export function renderBrokerDetailView(brokerId, state) {
         </div>
       </section>
 
-      <!-- 官方费率标准与开户合规说明 -->
+      <!-- 官方费率标准与开户合规说明（默认折叠，一键展开） -->
       <section class="lg-surface section-card">
         <h3 class="section-title">${Icons.fileText} 官方费率标准与开户合规说明</h3>
-        <div class="spec-table">
-          ${[...br.feeDetails, ...br.openConditions]
-            .map(
-              (row) => `
-            <div class="spec-row">
-              <span class="spec-key">${row.key}</span>
-              <span class="spec-val">${row.val}</span>
+        <div class="collapsible-wrap">
+          <button
+            type="button"
+            class="collapsible-toggle-btn"
+            data-toggle-collapse="1"
+            data-label-open="展开官方完整费率与开户合规条款 ⌄"
+            data-label-close="收起官方费率与合规条款 ⌃"
+          >
+            展开官方完整费率与开户合规条款 ⌄
+          </button>
+          <div class="collapsible-body">
+            <div class="spec-table">
+              ${[...br.feeDetails, ...br.openConditions]
+                .map(
+                  (row) => `
+                <div class="spec-row">
+                  <span class="spec-key">${row.key}</span>
+                  <span class="spec-val">${row.val}</span>
+                </div>
+              `
+                )
+                .join("")}
             </div>
-          `
-            )
-            .join("")}
+          </div>
         </div>
       </section>
 

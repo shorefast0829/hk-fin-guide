@@ -1,4 +1,4 @@
-import { Icons } from "../components/icons.js?v=8.7";
+import { Icons } from "../components/icons.js?v=8.8";
 
 /**
  * 中国内地六大首批试点银行「跨境支付通」实时牌价、办理要求与限额矩阵
@@ -615,22 +615,35 @@ function renderMainlandChannelCard(ch) {
         </div>
       </div>
 
-      <div style="padding:11px 12px;border-radius:14px;background:var(--bg-card-subtle);font-size:12px;line-height:1.55;color:var(--text-secondary);">
-        ${ch.guideSteps.map((s) => `<p style="margin:0 0 6px;">${s}</p>`).join("")}
-      </div>
+      <div class="collapsible-wrap">
+        <button
+          type="button"
+          class="collapsible-toggle-btn"
+          data-toggle-collapse="1"
+          data-label-open="展开实操步骤与优缺点对比 ⌄"
+          data-label-close="收起实操步骤 ⌃"
+        >
+          展开实操步骤与优缺点对比 ⌄
+        </button>
+        <div class="collapsible-body">
+          <div style="padding:11px 12px;border-radius:14px;background:var(--bg-card-subtle);font-size:12px;line-height:1.55;color:var(--text-secondary);margin-bottom:10px;">
+            ${ch.guideSteps.map((s) => `<p style="margin:0 0 6px;">${s}</p>`).join("")}
+          </div>
 
-      <div class="pros-cons-grid">
-        <div class="pros-box">
-          <strong>✅ 优点</strong>
-          <ul style="margin:0;padding-left:15px;">
-            ${ch.pros.map((p) => `<li style="margin-bottom:4px;">${p}</li>`).join("")}
-          </ul>
-        </div>
-        <div class="cons-box">
-          <strong>⚠️ 缺点与限制</strong>
-          <ul style="margin:0;padding-left:15px;">
-            ${ch.cons.map((c) => `<li style="margin-bottom:4px;">${c}</li>`).join("")}
-          </ul>
+          <div class="pros-cons-grid">
+            <div class="pros-box">
+              <strong>✅ 优点</strong>
+              <ul style="margin:0;padding-left:15px;">
+                ${ch.pros.map((p) => `<li style="margin-bottom:4px;">${p}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="cons-box">
+              <strong>⚠️ 缺点与限制</strong>
+              <ul style="margin:0;padding-left:15px;">
+                ${ch.cons.map((c) => `<li style="margin-bottom:4px;">${c}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </article>

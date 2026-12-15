@@ -87,6 +87,73 @@ export const BANK_CARDS_MAP = {
       officialUrl: "https://www.bochk.com/sc/home.html"
     },
     {
+      id: "bochk-unionpay-wealth",
+      name: "中银香港银联双币提款卡 (中银理财版)",
+      type: "借记卡",
+      network: "银联 UnionPay",
+      tier: "中银理财",
+      faceImage: "./public/cards/bochk-unionpay-wealth.jpg",
+      gradient: "linear-gradient(135deg,#7f1d1d,#b45309)",
+      tagline: "中银理财客户专属黑金提款卡，享理财专线与跨行费用优惠",
+      annualFee: "HK$0 免卡年费（中银理财账户日均总值 ≥HK$100 万免账户月费）",
+      mainlandEligible: "可以！内地居民开立或升级至中银香港「中银理财」层级后获发。",
+      applyReq: [
+        "年满 18 周岁，已开立或升级为中银香港「中银理财」综合理财客户",
+        "中银理财标准门槛为维持全面理财总值 ≥ HK$1,000,000"
+      ],
+      pros: [
+        "专属黑金卡面辨识度高，分行享中银理财独立贵宾专柜免排队",
+        "银联双币直连港元/人民币账户，跨境调拨与多项银行服务费享豁免优惠"
+      ],
+      cons: [
+        "中银理财全面理财总值不足 HK$100 万时可能收取账户月费（可降级为普通「自在理财」免月费）"
+      ],
+      fees: [
+        { key: "卡年费", val: "HK$0" },
+        { key: "账户管理费", val: "总值 ≥HK$100 万全免（不足按中银理财标准收取，可免费降级）" },
+        { key: "香港 JETCO 取现", val: "HK$0 免费" }
+      ],
+      rewards: [
+        { key: "贵宾礼遇", val: "中银理财专属客户经理、贵宾柜台与更优外汇/定存利率" }
+      ],
+      tips: "资金量达 100 万港币以上可享中银理财免排队服务；若后续资金转出，记得提前在 App 降级为普通户免月费。",
+      officialUrl: "https://www.bochk.com/sc/wealth.html"
+    },
+    {
+      id: "bochk-gba-credit",
+      name: "中银大湾区银联双币钻石信用卡",
+      type: "信用卡",
+      network: "银联 UnionPay",
+      tier: "钻石级",
+      faceImage: "./public/cards/bochk-gba-credit.jpg",
+      gradient: "linear-gradient(135deg,#991b1b,#1e293b)",
+      tagline: "免外币费 + 内地/大湾区消费高达 4% 现金回赠 + 云闪付立减",
+      annualFee: "首年免年费，次年 HK$1,800（通常可致电豁免）",
+      mainlandEligible: "香港居民年薪约 HK$15 万起；内地居民可配合中银香港定期存款资产证明尝试申请。",
+      applyReq: [
+        "年满 18 周岁，香港居民提供入息证明或中银香港资产证明",
+        "支持绑定 BoC Pay、云闪付、Apple Pay 及微信/支付宝消费"
+      ],
+      pros: [
+        "一卡双币（港元 + 人民币账户），内地及海外银联消费 0 外币交易手续费",
+        "通过手机支付（Apple Pay/云闪付/BoC Pay）在大湾区及内地消费常享高达 4% 现金回赠"
+      ],
+      cons: [
+        "4% 高回赠设季度或月度回赠上限（" + NOTE + "）",
+        "部分欧美网站不支持银联通道"
+      ],
+      fees: [
+        { key: "年费", val: "HK$1,800（首年免，次年可申请豁免）" },
+        { key: "外币交易手续费", val: "HK$0 全免（银联双币卡核心优势）" }
+      ],
+      rewards: [
+        { key: "手机支付 / 内地消费", val: "高达 4% 现金回赠（配合 BoC Pay / 云闪付活动）" },
+        { key: "大湾区交通", val: "支持港珠澳大桥、高铁及多地地铁拍卡过闸" }
+      ],
+      tips: "经常往返深圳与香港的跨境党必备银联神卡，免外币费直接刷人民币极省心。",
+      officialUrl: "https://www.bochk.com/sc/creditcard.html"
+    },
+    {
       id: "bochk-cheers-visa",
       name: "中银 Cheers Visa Infinite / Signature 信用卡",
       type: "信用卡",
@@ -169,6 +236,39 @@ export const BANK_CARDS_MAP = {
       ],
       tips: "赴港开完 HSBC One 后务必在 App 内把「蓝狮子」办下来，旅游取现和海外订阅堪称内地居民第一神卡。",
       officialUrl: "https://www.hsbc.com.hk/zh-cn/debit-cards/products/mastercard-debit-card/"
+    },
+    {
+      id: "hsbc-unionpay-redlion",
+      name: "汇丰银联双币提款卡 (红狮子 ATM 卡)",
+      type: "借记卡",
+      network: "银联 UnionPay",
+      tier: "汇丰 One 标配",
+      faceImage: "./public/cards/hsbc-unionpay-redlion.jpg",
+      gradient: "linear-gradient(135deg,#dc2626,#991b1b)",
+      tagline: "HSBC One 开户默认发卡！实体提款与内地银联 ATM 备用神器",
+      annualFee: "HK$0 永久免年费",
+      mainlandEligible: "可以！内地居民开立 HSBC One 账户后默认寄送或在港分行自助机当场领卡。",
+      applyReq: [
+        "年满 18 周岁，已开立香港汇丰 HSBC One 综合理财账户",
+        "开户成功自动配发，免申请费、免年费"
+      ],
+      pros: [
+        "开户自带实体卡，香港汇丰/恒生 ATM 免费存取港币现钞",
+        "关联港元与人民币账户，支持内地银联 POS 消费与 ATM 应急取现"
+      ],
+      cons: [
+        "不支持 Visa/Mastercard 海外消费及 0.4% 现金回赠（日常消费建议免费加办「蓝狮子」万事达扣账卡）"
+      ],
+      fees: [
+        { key: "年费", val: "HK$0 永久免费" },
+        { key: "香港汇丰/恒生 ATM 取现", val: "HK$0 免费" },
+        { key: "内地银联 ATM 取现", val: "约 HK$20~40 / 笔（" + NOTE + "）" }
+      ],
+      rewards: [
+        { key: "核心用途", val: "港币存取现钞、内地银联消费及搭配蓝狮子双卡互补" }
+      ],
+      tips: "红狮子负责存港币现金和柜台认证，蓝狮子负责全球消费、海淘和免费取现，两张一起留着最完美。",
+      officialUrl: "https://www.hsbc.com.hk/zh-cn/accounts/products/one/"
     },
     {
       id: "hsbc-red",
@@ -286,6 +386,73 @@ export const BANK_CARDS_MAP = {
       ],
       tips: "商旅党闭眼冲！用它买机票酒店既享 HK$2/里又自动激活免费旅游险与机场贵宾室。",
       officialUrl: "https://www.hsbc.com.hk/zh-cn/credit-cards/products/everymile/"
+    },
+    {
+      id: "hsbc-premier-mc",
+      name: "汇丰卓越理财 Mastercard 信用卡",
+      type: "信用卡",
+      network: "Mastercard",
+      tier: "卓越理财专属",
+      faceImage: "./public/cards/hsbc-premier-mc.jpg",
+      gradient: "linear-gradient(135deg,#18181b,#991b1b)",
+      tagline: "卓越理财客户永久免年费！享免费机场贵宾室与多国尊尚礼遇",
+      annualFee: "HK$0（汇丰卓越理财客户永久免年费）",
+      mainlandEligible: "可以！内地居民成为汇丰卓越理财客户（港陆一地达标即可全球卓越，香港门槛 HK$100 万 / 内地 50 万人民币）后即可由客户经理协助申请。",
+      applyReq: [
+        "须为香港汇丰「卓越理财 (Premier)」客户",
+        "内地居民若已在内地达标汇丰卓越理财（50 万人民币），可同步开通香港卓越理财并申请此卡"
+      ],
+      pros: [
+        "卓越理财客户永久免年费，极简黑红金属质感卡面档次极高",
+        "叠加最红自主奖赏享高额奖赏钱回赠，部分时段附赠免费机场贵宾室及高尔夫/礼宾服务"
+      ],
+      cons: [
+        "仅限汇丰卓越理财客户申请，普通 HSBC One 账户无法直接办理"
+      ],
+      fees: [
+        { key: "年费", val: "卓越理财客户 HK$0 永久豁免" },
+        { key: "外币交易手续费", val: "1.95%" }
+      ],
+      rewards: [
+        { key: "最红自主奖赏", val: "自选类别享高达 2.4% 奖赏钱回赠" },
+        { key: "商旅礼遇", val: "免费多程旅游保险与卓越理财专属机场/礼宾优惠" }
+      ],
+      tips: "内地 50 万人民币开卓越理财的玩法是高净值用户丝滑拿下香港汇丰信用卡的终极捷径。",
+      officialUrl: "https://www.hsbc.com.hk/zh-cn/credit-cards/products/premier-mastercard/"
+    },
+    {
+      id: "hsbc-pulse-unionpay",
+      name: "汇丰 Pulse 银联双币钻石信用卡",
+      type: "信用卡",
+      network: "银联 UnionPay",
+      tier: "银联钻石级",
+      faceImage: "./public/cards/hsbc-pulse-unionpay.jpg",
+      gradient: "linear-gradient(135deg,#0f172a,#dc2626)",
+      tagline: "内地刷港卡天花板！0外币费 + 内地微信/支付宝/云闪付高达 4.4% 回赠",
+      annualFee: "首两年免年费，其后 HK$1,800（通常可致电/App 豁免）",
+      mainlandEligible: "内地居民开立汇丰香港账户并存入一定资产（搬砖 ≥HK$10万~20万）后非常热门的首选港卡信用卡之一！",
+      applyReq: [
+        "年满 18 周岁，香港居民年薪要求 HK$120,000 或以上",
+        "内地居民在汇丰香港存足定期/活期资产后可通过 App 或分行递交申请"
+      ],
+      pros: [
+        "港币 + 人民币双币账户，在内地消费免收 1.95% 外币交易手续费！",
+        "叠加「最红自主奖赏」全选赏世界 + 二维码/Apple Pay 消费，内地与澳门消费高达 4.4% 奖赏钱回赠！",
+        "支持直接绑定内地微信支付、支付宝、云闪付日常扫码消费"
+      ],
+      cons: [
+        "仅支持银联网络，欧美海淘网站无法使用（需搭配 Red 卡或蓝狮子）"
+      ],
+      fees: [
+        { key: "年费", val: "HK$1,800（首两年免年费，次年可申请豁免）" },
+        { key: "外币/内地交易手续费", val: "HK$0 全免！" }
+      ],
+      rewards: [
+        { key: "内地及澳门消费", val: "叠加赏世界 + 移动支付高达 4.4% 奖赏钱回赠（约 HK$2.27/里）" },
+        { key: "本地及日常消费", val: "高达 2.4%（二维码/拍卡）" }
+      ],
+      tips: "常驻内地却手握香港汇丰账户的玩家必冲 Pulse！日常微信/支付宝消费直接倒赚高达 4.4% 回赠。",
+      officialUrl: "https://www.hsbc.com.hk/zh-cn/credit-cards/products/unionpay-dual-currency-diamond/"
     }
   ],
 
@@ -329,6 +496,39 @@ export const BANK_CARDS_MAP = {
         { key: "数字钱包", val: "无缝绑定 Apple Pay、Google Pay、支付宝、微信" }
       ],
       tips: "记得开户前先联系站长并填邀请码 V8YS69！实体 ZA Card 卡面没有卡号更防盗刷，完整卡号随时在 App 查看。",
+      officialUrl: "https://bank.za.group/hk/za-card"
+    },
+    {
+      id: "zabank-za-green",
+      name: "ZA Card 经典薄荷绿实体卡 (众安银行)",
+      type: "借记卡",
+      network: "Visa",
+      tier: "自定义靓号绿卡",
+      faceImage: "./public/cards/zabank-za-green.jpg",
+      gradient: "linear-gradient(135deg,#00c47d,#10b981)",
+      tagline: "众安标志性薄荷绿竖版无卡号设计！支持自选最后 6 位数字",
+      annualFee: "HK$0 永久免年费（实体卡制卡费 HK$35，常有免除活动）",
+      mainlandEligible: "可以！内地居民在港完成众安银行开户后可在 App 自由选择薄荷绿或经典黑卡面邮寄。",
+      applyReq: [
+        "年满 18 周岁，已通过 ZA Bank App 在港完成开户",
+        "与黑卡功能权益完全一致，可在 App 内自由挑选心仪卡面与 6 位自选尾号"
+      ],
+      pros: [
+        "标志性薄荷绿无卡号高颜值设计，防盗刷且极具辨识度",
+        "永久免年费，支持 Apple Pay / 微信 / 支付宝 / 全球 Visa 消费及「最劲抽」回赠"
+      ],
+      cons: [
+        "非港元外币消费收约 1.95% 外币手续费"
+      ],
+      fees: [
+        { key: "年费", val: "HK$0 永久免年费" },
+        { key: "外币交易手续费", val: "约 1.95%（港元消费 HK$0）" },
+        { key: "香港 JETCO ATM 取现", val: "HK$0 免费" }
+      ],
+      rewards: [
+        { key: "消费最劲抽", val: "单笔满 HK$10 即抽最高 200% 回赠" }
+      ],
+      tips: "黑卡低调商务、薄荷绿卡清新吸睛，两者权益一致，按自己审美在 ZA Bank App 里选就好！",
       officialUrl: "https://bank.za.group/hk/za-card"
     }
   ],
@@ -485,6 +685,40 @@ export const BANK_CARDS_MAP = {
       ],
       tips: "去日本、韩国、泰国、新加坡、台湾旅游购物时刷它，扣掉 1.95% 费率还能净赚 5%！",
       officialUrl: "https://www.hangseng.com/zh-cn/personal/cards/products/travel-plus/"
+    },
+    {
+      id: "hangseng-enjoy",
+      name: "恒生 enJoy 信用卡",
+      type: "信用卡",
+      network: "Visa",
+      tier: "白金卡 · 永久免年费",
+      faceImage: "./public/cards/hangseng-enjoy.jpg",
+      gradient: "linear-gradient(135deg,#047857,#0ea5e9)",
+      tagline: "永久免年费！香港超市/便利店/餐厅（惠康/7-11/美心）最高 2% 回赠",
+      annualFee: "HK$0 永久免年费",
+      mainlandEligible: "香港居民年薪 HK$15 万起（学生可申）；内地居民需持恒生香港户口配资产申请。",
+      applyReq: [
+        "年满 18 周岁，香港居民年薪要求 HK$150,000 或以上",
+        "香港全日制大专/大学生凭学生证可免入息证明申请"
+      ],
+      pros: [
+        "永久免年费，绑定 yuu 积分计划在惠康、7-Eleven、万宁、美心、KFC、必胜客、IKEA 等日常商户最高享 4X 积分（2% 回赠）",
+        "每月指定日子在惠康、万宁、7-Eleven 等直接享 92 折优惠！"
+      ],
+      cons: [
+        "非 yuu 合作商户一般消费仅 0.5% 回赠",
+        "偏重香港本地日常购物与餐饮，海外消费优势不大"
+      ],
+      fees: [
+        { key: "年费", val: "HK$0 永久免年费" },
+        { key: "外币交易手续费", val: "1.95%" }
+      ],
+      rewards: [
+        { key: "yuu 特约餐饮（美心/KFC等）", val: "4X 积分（2% 回赠）" },
+        { key: "yuu 特约零售（惠康/万宁/7-11）", val: "3X 积分（1.5% 回赠）+ 会员日 92 折" }
+      ],
+      tips: "经常去香港逛万宁、惠康、IKEA 或吃美心集团餐厅的话，这张永久免年费的 enJoy 卡必带！",
+      officialUrl: "https://www.hangseng.com/zh-cn/personal/cards/products/enjoy-card/"
     }
   ],
 
@@ -560,6 +794,38 @@ export const BANK_CARDS_MAP = {
       ],
       tips: "已有工银亚洲理财资产且常在大湾区两地通勤的用户值得搭配。",
       officialUrl: "https://www.icbcasia.com/"
+    },
+    {
+      id: "icbca-visa-plat",
+      name: "工银亚洲 Visa 白金信用卡",
+      type: "信用卡",
+      network: "Visa",
+      tier: "Visa 白金",
+      faceImage: "./public/cards/icbca-visa-plat.jpg",
+      gradient: "linear-gradient(135deg,#334155,#991b1b)",
+      tagline: "全球 Visa 消费通用 + 消费享现金回赠或积分换礼",
+      annualFee: "首 2 年免年费，其后 HK$1,500（通常签账达标可申请豁免）",
+      mainlandEligible: "香港居民提供入息证明；内地居民须持有工银亚洲理财账户并配资产证明向分行咨询申请。",
+      applyReq: [
+        "年满 18 周岁",
+        "提供香港入息证明或工银亚洲定期存款资产证明"
+      ],
+      pros: [
+        "补齐工银亚洲银联提款卡无法在欧美 Visa 网站支付的短板",
+        "支持 Apple Pay 及全球 Visa 线上/线下消费"
+      ],
+      cons: [
+        "外币交易收 1.95% 手续费，基础回赠约 0.5% 相对常规"
+      ],
+      fees: [
+        { key: "年费", val: "首 2 年免年费，其后 HK$1,500（可申请豁免）" },
+        { key: "外币交易手续费", val: "1.95%" }
+      ],
+      rewards: [
+        { key: "本地及海外消费", val: "享 0.5% 现金回赠或积分（" + NOTE + "）" }
+      ],
+      tips: "适合已有工银亚洲存款且需要一张 Visa 信用卡做海外网站消费补充的客户。",
+      officialUrl: "https://www.icbcasia.com/"
     }
   ],
 
@@ -632,6 +898,38 @@ export const BANK_CARDS_MAP = {
       ],
       tips: "适合已有建行亚洲资产且长期在香港消费的持卡人。",
       officialUrl: "https://www.asia.ccb.com/hongkong_sc/personal/credit_cards/"
+    },
+    {
+      id: "ccba-visa-plat",
+      name: "建行(亚洲) Visa 白金信用卡",
+      type: "信用卡",
+      network: "Visa",
+      tier: "Visa 白金",
+      faceImage: "./public/cards/ccba-visa-plat.jpg",
+      gradient: "linear-gradient(135deg,#1e3a8a,#475569)",
+      tagline: "建行亚洲经典 Visa 白金卡，支持全球消费与积分灵活兑换",
+      annualFee: "首年免年费，次年 HK$1,500（通常可致电豁免）",
+      mainlandEligible: "香港居民凭入息证明申请；内地居民一般需持建亚高资产结余走资产审批。",
+      applyReq: [
+        "年满 18 周岁，香港居民年薪约 HK$150,000+",
+        "或持有建行亚洲较高理财存款资产证明"
+      ],
+      pros: [
+        "全球 Visa 商户通用，建行体系网银与账单管理稳健清晰",
+        "积分可兑换现金回赠、购物礼券或航空里数"
+      ],
+      cons: [
+        "基础回赠率不如专门的网购/旅游高返现卡"
+      ],
+      fees: [
+        { key: "年费", val: "首年免年费，次年 HK$1,500（可申请豁免）" },
+        { key: "外币交易手续费", val: "1.95%" }
+      ],
+      rewards: [
+        { key: "消费积分", val: "每消费 HK$1 积 1 分（配合推广活动享多倍积分）" }
+      ],
+      tips: "建行老客户搭配建亚银联提款卡使用，可兼顾内地直联与海外 Visa 支付。",
+      officialUrl: "https://www.asia.ccb.com/hongkong_sc/personal/credit_cards/"
     }
   ],
 
@@ -671,6 +969,69 @@ export const BANK_CARDS_MAP = {
         { key: "核心定位", val: "大额炒股资金调度、eDDA 绑定与招行系用户首选港卡" }
       ],
       tips: "务必在永隆账户里留足 1 万港币以上（买点活期或定存都算总资产），即可永久免 HK$100 月费。",
+      officialUrl: "https://www.cmbwinglungbank.com/"
+    },
+    {
+      id: "cmbwl-visa-plat",
+      name: "招商永隆 Visa 白金信用卡",
+      type: "信用卡",
+      network: "Visa",
+      tier: "Visa 白金",
+      faceImage: "./public/cards/cmbwl-visa-plat.jpg",
+      gradient: "linear-gradient(135deg,#1e293b,#b91c1c)",
+      tagline: "招行系香港 Visa 白金卡，覆盖全球 Visa 消费与商户礼遇",
+      annualFee: "首 2 年免年费，其后 HK$1,200（可致电豁免）",
+      mainlandEligible: "香港居民凭入息证明申请；内地居民在招商永隆存有一定定期存款资产后可尝试在分行申请。",
+      applyReq: [
+        "年满 18 周岁，香港居民提供入息证明",
+        "或招商永隆香港户口定期存款资产证明"
+      ],
+      pros: [
+        "首 2 年免年费，支持全球 Visa 线上与线下消费",
+        "搭配招商永隆 App 统一管理还款，支持自动港元扣款"
+      ],
+      cons: [
+        "外币交易收 1.95% 手续费"
+      ],
+      fees: [
+        { key: "年费", val: "首 2 年免，其后 HK$1,200（可申请豁免）" },
+        { key: "外币交易手续费", val: "1.95%" }
+      ],
+      rewards: [
+        { key: "消费积分", val: "每消费 HK$1 积 1 分，指定推广期享多倍回赠（" + NOTE + "）" }
+      ],
+      tips: "在招商永隆有稳定存款的招行老粉，赴港激活账户时可顺便咨询客户经理办理。",
+      officialUrl: "https://www.cmbwinglungbank.com/"
+    },
+    {
+      id: "cmbwl-unionpay-plat",
+      name: "招商永隆银联双币白金信用卡",
+      type: "信用卡",
+      network: "银联 UnionPay",
+      tier: "银联双币白金",
+      faceImage: "./public/cards/cmbwl-unionpay-plat.jpg",
+      gradient: "linear-gradient(135deg,#991b1b,#d97706)",
+      tagline: "港币+人民币双账户结算，内地及海外银联消费免外币费",
+      annualFee: "首 2 年免年费，其后 HK$1,200（可申请豁免）",
+      mainlandEligible: "香港居民凭入息证明申请；内地居民可凭招商永隆资产证明咨询分行。",
+      applyReq: [
+        "年满 18 周岁，提供入息证明或招商永隆香港资产证明"
+      ],
+      pros: [
+        "一卡双币，内地消费自动以人民币结算，0 外币交易手续费",
+        "支持云闪付及大湾区高频消费场景"
+      ],
+      cons: [
+        "仅支持银联网络，非银联海外网站不适用"
+      ],
+      fees: [
+        { key: "年费", val: "首 2 年免，其后 HK$1,200（可申请豁免）" },
+        { key: "外币交易手续费", val: "银联通道豁免外币交易费" }
+      ],
+      rewards: [
+        { key: "两地消费", val: "香港及内地消费同享积分与银联白金礼遇（" + NOTE + "）" }
+      ],
+      tips: "常往返深港两地的招商永隆客户可用它做免外币费日常消费。",
       officialUrl: "https://www.cmbwinglungbank.com/"
     }
   ],
@@ -1019,6 +1380,39 @@ export const BANK_CARDS_MAP = {
       ],
       tips: "每月吃饭和网购刷满约 HK$3,600 就能稳拿满额 HK$200 现金回赠，性价比极高。",
       officialUrl: "https://www.cncbinternational.com/personal/credit-cards/motion/sc/index.html"
+    },
+    {
+      id: "cncbi-gba-credit",
+      name: "信银国际大湾区双币信用卡",
+      type: "信用卡",
+      network: "银联 UnionPay",
+      tier: "银联双币白金",
+      faceImage: "./public/cards/cncbi-gba-credit.jpg",
+      gradient: "linear-gradient(135deg,#9f1239,#b45309)",
+      tagline: "0外币费 + 内地微信/支付宝/云闪付消费高达 4% 现金回赠",
+      annualFee: "首年免年费，次年 HK$1,800（可致电豁免）",
+      mainlandEligible: "香港居民年薪 HK$96,000 起；内地居民可预约信银国际香港线下网点配合资产申请。",
+      applyReq: [
+        "年满 18 周岁，香港居民年薪要求 HK$96,000 或以上",
+        "支持绑定微信支付、支付宝与云闪付消费"
+      ],
+      pros: [
+        "一卡双币（港币 + 人民币），内地消费免收外币交易手续费",
+        "绑定微信/支付宝/云闪付在大湾区及内地消费享高达 4% 现金回赠"
+      ],
+      cons: [
+        "4% 高回赠设每月上限，且仅限银联网络"
+      ],
+      fees: [
+        { key: "年费", val: "HK$1,800（首年免，次年可申请豁免）" },
+        { key: "外币交易手续费", val: "HK$0 全免（人民币消费直扣人民币账户）" }
+      ],
+      rewards: [
+        { key: "内地/大湾区移动支付", val: "高达 4% 现金回赠（" + NOTE + "）" },
+        { key: "本地消费", val: "0.4% 基础回赠" }
+      ],
+      tips: "信银国际两张神卡搭配：本地网购吃饭刷 Motion（6%），回内地刷大湾区双币卡（4% 且免外币费）！",
+      officialUrl: "https://www.cncbinternational.com/personal/credit-cards/gba/sc/index.html"
     }
   ],
 
@@ -1132,6 +1526,71 @@ export const BANK_CARDS_MAP = {
       ],
       tips: "在香港看私家诊所、体检或吃大餐（单笔超 HK$300）时刷 Eminent 拿 5% 非常香。",
       officialUrl: "https://www.dbs.com.hk/personal-zh/credit-cards/credit-cards/eminent-card"
+    },
+    {
+      id: "dbs-live-fresh",
+      name: "星展 DBS Live Fresh 信用卡",
+      type: "信用卡",
+      network: "Visa",
+      tier: "白金卡 · 自选5%",
+      faceImage: "./public/cards/dbs-live-fresh.jpg",
+      gradient: "linear-gradient(135deg,#0ea5e9,#1e293b)",
+      tagline: "网购外币高达 6% + 每月自由切换 5% 自选类别现金回赠",
+      annualFee: "首年免年费，次年 HK$1,800（可通过 DBS digibot 一键豁免）",
+      mainlandEligible: "香港居民年薪 HK$15 万起（香港大学生可申）；内地用户需配星展资产通道。",
+      applyReq: [
+        "年满 18 周岁，香港居民年薪要求 HK$150,000 或以上",
+        "香港全日制大专/大学生亦可申请学生版"
+      ],
+      pros: [
+        "网上外币签账享高达 6% 现金回赠，网上指定自选类别（旅游/娱乐/时尚/超市等）享 5% 回赠",
+        "每月可在 DBS Card+ App 内免费切换一次 5% 自选类别，极度灵活"
+      ],
+      cons: [
+        "5%/6% 额外回赠设每月上限（约 HK$150/月），外币消费收 1.95% 手续费"
+      ],
+      fees: [
+        { key: "年费", val: "HK$1,800（首年免，次年 App 一键申请豁免）" },
+        { key: "外币交易手续费", val: "1.95%" }
+      ],
+      rewards: [
+        { key: "网上外币消费", val: "高达 6% 现金回赠（设月上限）" },
+        { key: "自选网上类别", val: "高达 5% 现金回赠（每月可在 App 切换类别）" }
+      ],
+      tips: "网购订机票酒店或买海外数码产品前，先在 DBS Card+ App 把自选类别切过去，立拿 5%~6%！",
+      officialUrl: "https://www.dbs.com.hk/personal-zh/credit-cards/credit-cards/live-fresh"
+    },
+    {
+      id: "dbs-compass-visa",
+      name: "星展 DBS COMPASS VISA 信用卡",
+      type: "信用卡",
+      network: "Visa",
+      tier: "超市日常神卡",
+      faceImage: "./public/cards/dbs-compass-visa.jpg",
+      gradient: "linear-gradient(135deg,#2563eb,#0f172a)",
+      tagline: "香港百佳超市/屈臣氏/淘宝神器！逢周三百佳消费最高 8% 回赠",
+      annualFee: "首年免年费，次年 HK$1,800（可通过 DBS digibot 一键豁免）",
+      mainlandEligible: "香港居民年薪 HK$15 万起；内地居民一般需配星展资产通道申请。",
+      applyReq: [
+        "年满 18 周岁，香港居民年薪要求 HK$150,000 或以上"
+      ],
+      pros: [
+        "全港超市消费经典神卡：逢周三在百佳/TASTE/FUSION 等消费享高达 8% COMPASS Dollar 回赠",
+        "淘宝/百佳/屈臣氏等常有独家立减及 1% 无上限回赠"
+      ],
+      cons: [
+        "一般非特约商户基础回赠仅 0.4%"
+      ],
+      fees: [
+        { key: "年费", val: "HK$1,800（首年免，次年 App 一键豁免）" },
+        { key: "外币交易手续费", val: "1.95%" }
+      ],
+      rewards: [
+        { key: "周三百佳超市", val: "单笔满额享高达 8% COMPASS Dollar 回赠" },
+        { key: "指定超市/大众商户", val: "1% COMPASS Dollar" }
+      ],
+      tips: "常在香港生活逛百佳超市的话，周三刷 COMPASS VISA 囤货非常省钱。",
+      officialUrl: "https://www.dbs.com.hk/personal-zh/credit-cards/credit-cards/compass-visa"
     }
   ],
 
@@ -1239,6 +1698,72 @@ export const BANK_CARDS_MAP = {
       ],
       tips: "只要每年住一次 4 晚五星酒店（如四季/安缦/丽思卡尔顿），省下的一晚房费就远超 HK$3,800 年费！",
       officialUrl: "https://www.citibank.com.hk/chinese/credit-cards/prestige-card/"
+    },
+    {
+      id: "citi-premiermiles",
+      name: "花旗 Citi PremierMiles 信用卡",
+      type: "信用卡",
+      network: "Visa",
+      tier: "Visa Signature 里数卡",
+      faceImage: "./public/cards/citi-premiermiles.jpg",
+      gradient: "linear-gradient(135deg,#0f172a,#0284c7)",
+      tagline: "积分永不过期 + 每年送 12 次环亚机场贵宾室 + 海外低至 HK$3/里",
+      annualFee: "首年免年费，次年 HK$1,800（通常可通过客服/App 申请豁免）",
+      mainlandEligible: "香港居民年薪 HK$36 万起；内地居民持花旗香港 Citigold 资产通常可协助申办。",
+      applyReq: [
+        "年满 18 周岁，香港居民年薪要求 HK$360,000 或以上",
+        "或持有花旗香港 Citigold 理财资产"
+      ],
+      pros: [
+        "每年送高达 12 次免费环亚机场贵宾室（需满足指定小额签账条件）+ 免费旅游保险",
+        "积分永久不过期，可兑换 12+ 家航司与酒店积分，海外签账低至 HK$3 = 1 里"
+      ],
+      cons: [
+        "本地一般签账为 HK$8 = 1 里，平时本地消费不如专门餐饮/网购卡",
+        "免费贵宾室需于使用后 30 天内累积本地/海外签账满 HK$5,000"
+      ],
+      fees: [
+        { key: "年费", val: "HK$1,800（首年免，次年可申请豁免）" },
+        { key: "外币交易手续费", val: "1.95%" }
+      ],
+      rewards: [
+        { key: "海外外币签账", val: "高达 HK$3 = 1 里（月签满 HK$20,000）；否则 HK$4 = 1 里" },
+        { key: "机场贵宾室", val: "每年多达 12 次免费环亚机场贵宾室" }
+      ],
+      tips: "不想交 Citi Prestige 3800 刚性年费但又想要大量免费机场贵宾室的商旅人士，PremierMiles 是绝佳平替。",
+      officialUrl: "https://www.citibank.com.hk/chinese/credit-cards/premiermiles-card/"
+    },
+    {
+      id: "citi-rewards-up",
+      name: "花旗 Citi Rewards 银联信用卡",
+      type: "信用卡",
+      network: "银联 UnionPay",
+      tier: "银联钻石 · 移动支付",
+      faceImage: "./public/cards/citi-rewards-up.jpg",
+      gradient: "linear-gradient(135deg,#0284c7,#0f172a)",
+      tagline: "Apple Pay / 云闪付手机支付高达 3X~5X 积分，0外币交易费",
+      annualFee: "首年免年费，次年 HK$1,800（通常可申请豁免）",
+      mainlandEligible: "香港居民年薪 HK$12 万起；内地居民持花旗香港 Citigold 资产可协助申办。",
+      applyReq: [
+        "年满 18 周岁，香港居民年薪要求 HK$120,000 或以上"
+      ],
+      pros: [
+        "通过 Apple Pay 等感應式手机支付消费享 3X 积分，积分永久不过期",
+        "银联通道免收外币交易手续费，适合内地与香港两地拍卡消费"
+      ],
+      cons: [
+        "积分兑换现金比例相对温和，需配合花旗推广活动放大收益"
+      ],
+      fees: [
+        { key: "年费", val: "HK$1,800（首年免，次年可申请豁免）" },
+        { key: "外币交易手续费", val: "HK$0（银联通道）" }
+      ],
+      rewards: [
+        { key: "手机感应支付 (Apple Pay等)", val: "高达 3X 积分（积分永不过期）" },
+        { key: "一般签账", val: "1X 积分" }
+      ],
+      tips: "适合已有花旗账户、习惯在内地与香港用 Apple Pay / 银联免外币费刷卡的用户。",
+      officialUrl: "https://www.citibank.com.hk/chinese/credit-cards/rewards-unionpay-card/"
     }
   ]
 };

@@ -1,8 +1,8 @@
-import { Icons } from "../components/icons.js?v=8.7";
-import { getBankById } from "../data/banks.data.js?v=8.7";
-import { BANK_CARDS_MAP } from "../data/bank_cards.data.js?v=8.7";
-import { BROKER_TIERS_MAP } from "../data/broker_tiers.data.js?v=8.7";
-import { renderRealLogo } from "../components/ui.js?v=8.7";
+import { Icons } from "../components/icons.js?v=8.8";
+import { getBankById } from "../data/banks.data.js?v=8.8";
+import { BANK_CARDS_MAP } from "../data/bank_cards.data.js?v=8.8";
+import { BROKER_TIERS_MAP } from "../data/broker_tiers.data.js?v=8.8";
+import { renderRealLogo } from "../components/ui.js?v=8.8";
 
 const esc = (s) =>
   String(s ?? "")
@@ -24,11 +24,12 @@ export function getBankCard(bankId, cardId) {
  */
 export function renderCardFace(card, extraClass = "") {
   const hasImg = Boolean(card.faceImage);
+  const imgSrc = hasImg ? `${card.faceImage}${card.faceImage.includes("?") ? "" : "?v=8.8"}` : "";
   return `
     <div class="card-face ${extraClass}" style="background:${esc(card.gradient || "linear-gradient(135deg,#334155,#0f172a)")};">
       ${
         hasImg
-          ? `<img class="card-face-img" src="${esc(card.faceImage)}" alt="" loading="lazy" />`
+          ? `<img class="card-face-img" src="${esc(imgSrc)}" alt="" loading="lazy" />`
           : `<div class="card-face-chip"></div>
              <div class="card-face-name">${esc(card.name)}</div>
              <div class="card-face-net">${esc(card.network)}</div>`
@@ -154,13 +155,23 @@ export function renderBankCardView(bankId, cardId) {
       </section>
 
       <section class="lg-surface section-card">
-        <h3 class="section-title">${Icons.coins} 三、年费与各项手续费</h3>
-        <div class="spec-table">${renderRows(card.fees)}</div>
-      </section>
-
-      <section class="lg-surface section-card">
-        <h3 class="section-title">${Icons.gift} 四、积分与消费回馈</h3>
-        <div class="spec-table">${renderRows(card.rewards)}</div>
+        <h3 class="section-title">${Icons.coins} 三、年费、手续费与消费回馈</h3>
+        <div class="collapsible-wrap">
+          <button
+            type="button"
+            class="collapsible-toggle-btn"
+            data-toggle-collapse="1"
+            data-label-open="展开详细年费、手续费与回馈细则 ⌄"
+            data-label-close="收起资费与回馈细则 ⌃"
+          >
+            展开详细年费、手续费与回馈细则 ⌄
+          </button>
+          <div class="collapsible-body">
+            <div class="spec-table">${renderRows(card.fees)}</div>
+            <div style="margin-top:12px;font-size:12.5px;font-weight:800;color:var(--text-primary);margin-bottom:6px;">🎁 积分与消费回馈</div>
+            <div class="spec-table">${renderRows(card.rewards)}</div>
+          </div>
+        </div>
         ${
           card.tips
             ? `<div style="margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--za-green-soft);font-size:12px;line-height:1.52;">💡 <strong>${esc(card.tips)}</strong></div>`
@@ -241,14 +252,26 @@ export function renderBrokerTiersSection(brokerId, shortName = "") {
               </div>
             </div>
 
-            <div class="spec-table" style="margin-top:10px;">${renderRows(t.extras)}</div>
-
-            <div class="pros-cons-grid" style="margin-top:10px;">
-              <div class="pros-box"><strong>✅ 优点</strong>
-                <ul style="margin:0;padding-left:15px;">${(t.pros || []).map((x) => `<li style="margin-bottom:4px;">${esc(x)}</li>`).join("")}</ul>
-              </div>
-              <div class="cons-box"><strong>⚠️ 缺点</strong>
-                <ul style="margin:0;padding-left:15px;">${(t.cons || []).map((x) => `<li style="margin-bottom:4px;">${esc(x)}</li>`).join("")}</ul>
+            <div class="collapsible-wrap">
+              <button
+                type="button"
+                class="collapsible-toggle-btn"
+                data-toggle-collapse="1"
+                data-label-open="展开详细规费、特点与优缺点 ⌄"
+                data-label-close="收起方案详情 ⌃"
+              >
+                展开详细规费、特点与优缺点 ⌄
+              </button>
+              <div class="collapsible-body">
+                <div class="spec-table">${renderRows(t.extras)}</div>
+                <div class="pros-cons-grid" style="margin-top:10px;">
+                  <div class="pros-box"><strong>✅ 优点</strong>
+                    <ul style="margin:0;padding-left:15px;">${(t.pros || []).map((x) => `<li style="margin-bottom:4px;">${esc(x)}</li>`).join("")}</ul>
+                  </div>
+                  <div class="cons-box"><strong>⚠️ 缺点</strong>
+                    <ul style="margin:0;padding-left:15px;">${(t.cons || []).map((x) => `<li style="margin-bottom:4px;">${esc(x)}</li>`).join("")}</ul>
+                  </div>
+                </div>
               </div>
             </div>
             ${t.tip ? `<div class="tier-tip">💡 ${esc(t.tip)}</div>` : ""}
