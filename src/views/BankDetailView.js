@@ -1,11 +1,12 @@
-import { Icons } from "../components/icons.js?v=8.2";
-import { getBankById } from "../data/banks.data.js?v=8.2";
-import { BROKERS_DATA } from "../data/brokers.data.js?v=8.2";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.2";
-import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=8.2";
-import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=8.2";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.2";
-import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.2";
+import { Icons } from "../components/icons.js?v=8.7";
+import { getBankById } from "../data/banks.data.js?v=8.7";
+import { BROKERS_DATA } from "../data/brokers.data.js?v=8.7";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.7";
+import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=8.7";
+import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=8.7";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.7";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.7";
+import { renderBankCardsSection } from "./CardsAndTiersView.js?v=8.7";
 
 export function renderBankFeeResultBox(bankId, balanceHkd, spendHkd) {
   const res = calculateBankEmbeddedCost(bankId, balanceHkd, spendHkd);
@@ -360,6 +361,8 @@ export function renderBankDetailView(bankId, state) {
       `
           : ""
       }
+
+      ${renderBankCardsSection(bank.id)}
 
       <!-- ====================================================================
            第三模块：本行内嵌持卡管理费 & 刷卡/跨境资费试算器

@@ -2122,3 +2122,69 @@ body {
   transform: scale(1.05);
   opacity: 0.66;
 }
+
+/* ================================================================
+   银行卡三级页面 · 卡面 / 卡列表 / 券商客户类型分栏 (v8.7)
+   ================================================================ */
+.card-face {
+  position: relative;
+  aspect-ratio: 1.586 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22), 0 2px 5px rgba(15, 23, 42, 0.12);
+  color: #fff;
+}
+.card-face-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-face-gloss {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.04) 38%, rgba(255,255,255,0) 60%);
+}
+.card-face-chip {
+  position: absolute; left: 9%; top: 30%; width: 15%; height: 19%; border-radius: 18%;
+  background: linear-gradient(135deg, #fde68a, #d4a23a); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+}
+.card-face-name {
+  position: absolute; left: 9%; bottom: 14%; right: 9%; font-weight: 800; font-size: 0.8em; line-height: 1.25;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+}
+.card-face-net {
+  position: absolute; right: 8%; top: 12%; font-weight: 800; font-size: 0.62em; letter-spacing: 0.5px; opacity: 0.92;
+}
+.card-face-lg { width: min(100%, 300px); margin: 0 auto; font-size: 17px; border-radius: 18px; }
+.card-face-sm { width: 104px; font-size: 9px; border-radius: 10px; }
+.card-face-xs { width: 46px; font-size: 4px; border-radius: 5px; box-shadow: 0 2px 6px rgba(15,23,42,0.2); }
+.card-face-xs .card-face-name, .card-face-xs .card-face-net, .card-face-xs .card-face-chip { display: none; }
+
+.bankcard-list { display: flex; flex-direction: column; gap: 10px; }
+.bankcard-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px;
+  background: var(--bg-card-subtle); cursor: pointer;
+}
+.bankcard-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.bankcard-title { font-size: 13.5px; font-weight: 800; line-height: 1.3; color: var(--text-primary); }
+.bankcard-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.bankcard-tags .tag-badge { font-size: 10px; padding: 1px 7px; }
+.bankcard-tagline { font-size: 11.5px; color: var(--text-secondary); line-height: 1.4; }
+.bankcard-fee { font-size: 11px; color: var(--za-green-dark); font-weight: 700; line-height: 1.35; }
+.bankcard-arrow { color: var(--text-muted); display: flex; flex-shrink: 0; }
+.bankcard-arrow svg { width: 18px; height: 18px; }
+
+.mini-cards-strip { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.mini-cards-label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.mini-cards-count { font-size: 11px; color: var(--za-green-dark); font-weight: 700; margin-left: auto; }
+
+.card-bullets { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.62; color: var(--text-primary); }
+.card-bullets li { margin-bottom: 5px; }
+
+.tier-card { padding: 14px; border-radius: 18px; background: var(--bg-card-subtle); border: 1px solid var(--card-border); }
+.tier-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.tier-head strong { font-size: 14px; line-height: 1.3; }
+.tier-who { margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+.tier-fee-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tier-fee-box { padding: 10px; border-radius: 14px; background: var(--bg-card); display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; }
+.tier-fee-box > div { display: flex; flex-direction: column; gap: 1px; }
+.tier-fee-box span { color: var(--text-muted); font-size: 10.5px; }
+.tier-fee-box strong { font-size: 12px; line-height: 1.35; word-break: break-word; }
+.tier-fee-title { font-weight: 800; font-size: 12.5px; color: var(--za-green-dark); }
+.tier-tip { margin-top: 10px; padding: 9px 11px; border-radius: 12px; background: var(--za-green-soft); font-size: 12px; line-height: 1.5; font-weight: 600; }

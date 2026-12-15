@@ -1,10 +1,11 @@
-import { Icons } from "../components/icons.js?v=8.6";
-import { getBrokerById } from "../data/brokers.data.js?v=8.6";
-import { getBankById } from "../data/banks.data.js?v=8.6";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.6";
-import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=8.6";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.6";
-import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.6";
+import { Icons } from "../components/icons.js?v=8.7";
+import { getBrokerById } from "../data/brokers.data.js?v=8.7";
+import { getBankById } from "../data/banks.data.js?v=8.7";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.7";
+import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=8.7";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.7";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.7";
+import { renderBrokerTiersSection } from "./CardsAndTiersView.js?v=8.7";
 
 export function renderBrokerFeeResultBox(broker, market, hkAmt, usShares, usPrice) {
   const res = calculateBrokerEmbeddedFee(broker, market, hkAmt, usShares, usPrice);
@@ -190,6 +191,8 @@ export function renderBrokerDetailView(brokerId, state) {
             .join("")}
         </div>
       </section>
+
+      ${renderBrokerTiersSection(br.id, br.shortName)}
 
       <!-- 内嵌单笔交易费率实时试算器（带真·横向双轨滑动切换） -->
       <section class="lg-surface section-card">

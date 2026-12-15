@@ -1,9 +1,9 @@
-import { Icons } from "./components/icons.js?v=8.6";
-import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=8.6";
-import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=8.6";
-import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=8.6";
-import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=8.6";
-import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=8.6";
+import { Icons } from "./components/icons.js?v=8.7";
+import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=8.7";
+import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=8.7";
+import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=8.7";
+import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=8.7";
+import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=8.7";
 import {
   DOCK_TABS,
   renderHeader,
@@ -13,25 +13,26 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=8.6";
+} from "./components/ui.js?v=8.7";
 import {
   syncFilterLiquidGlider,
   syncSegmentedGlider,
   syncDockGlider,
   applyDirectionalSlide
-} from "./components/liquidMorph.js?v=8.6";
+} from "./components/liquidMorph.js?v=8.7";
 import {
   initSmartIngestStore,
   openSmartIngestModal,
   deleteIngestionById,
   launchDoubaoWithLink
-} from "./components/smartIngest.js?v=8.6";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.6";
-import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=8.6";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.6";
-import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=8.6";
-import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=8.6";
-import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=8.6";
+} from "./components/smartIngest.js?v=8.7";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.7";
+import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=8.7";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.7";
+import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=8.7";
+import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=8.7";
+import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=8.7";
+import { renderBankCardView, getBankCard } from "./views/CardsAndTiersView.js?v=8.7";
 
 // 启动即激活防点击劫持（Anti-Clickjacking）
 enforceAntiFraming();
@@ -210,6 +211,9 @@ function parseRoute() {
   const clean = raw.replace(/^#\/?/, "");
   const parts = clean.split("/");
 
+  if (parts[0] === "bank" && parts[1] && parts[2] === "card" && parts[3]) {
+    return { view: "bankCard", bankId: parts[1], cardId: parts[3], dockTab: "banks" };
+  }
   if (parts[0] === "bank" && parts[1]) {
     return { view: "bankDetail", id: parts[1], dockTab: "banks" };
   }
@@ -302,6 +306,12 @@ function renderRouteView() {
 
   let html = "";
   switch (route.view) {
+    case "bankCard": {
+      const card = getBankCard(route.bankId, route.cardId);
+      updateHeaderTitle(card ? card.name : "银行卡详情");
+      html = renderBankCardView(route.bankId, route.cardId);
+      break;
+    }
     case "bankDetail": {
       const bk = getBankById(route.id);
       updateHeaderTitle(bk ? bk.shortName : "银行详情");

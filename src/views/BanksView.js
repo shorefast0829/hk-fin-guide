@@ -1,7 +1,8 @@
-import { Icons } from "../components/icons.js?v=8.2";
-import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=8.2";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.2";
-import { renderRealLogo } from "../components/ui.js?v=8.2";
+import { Icons } from "../components/icons.js?v=8.7";
+import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=8.7";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.7";
+import { renderRealLogo } from "../components/ui.js?v=8.7";
+import { renderMiniCardsStrip } from "./CardsAndTiersView.js?v=8.7";
 
 export function renderBankCardsHtml(bankCategory, bankSearch) {
   const keyword = (bankSearch || "").trim().toLowerCase();
@@ -112,7 +113,7 @@ function renderBankCard(bank) {
   return `
     <article class="lg-surface lg-interactive entity-card has-promo-banner" data-nav="#/bank/${bank.id}">
       <div class="entity-banner-backdrop" aria-hidden="true">
-        <img class="entity-banner-img" src="./public/banners/${bank.id}.jpg?v=8.5" alt="" loading="lazy" />
+        <img class="entity-banner-img" src="./public/banners/${bank.id}.jpg?v=8.7" alt="" loading="lazy" />
       </div>
       <div class="entity-card-top">
         <div class="entity-identity">
@@ -150,6 +151,8 @@ function renderBankCard(bank) {
           <strong>${bank.minBalanceShort}</strong>
         </div>
       </div>
+
+      ${renderMiniCardsStrip(bank.id)}
 
       <div class="card-footer-bar">
         ${

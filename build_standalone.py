@@ -40,10 +40,13 @@ def main():
         "src/data/promos.config.js",
         "src/data/banks.data.js",
         "src/data/bank_guides.data.js",
+        "src/data/bank_cards.data.js",
         "src/data/brokers.data.js",
+        "src/data/broker_tiers.data.js",
         "src/data/practical.extras.js",
         "src/components/ui.js",
         "src/components/smartIngest.js",
+        "src/views/CardsAndTiersView.js",
         "src/views/BanksView.js",
         "src/views/BankDetailView.js",
         "src/views/BrokersView.js",
@@ -67,9 +70,16 @@ def main():
         with open(jpg_file, "rb") as bf:
             banners_map[bid] = "data:image/jpeg;base64," + base64.b64encode(bf.read()).decode("ascii")
 
+    cards_map = {}
+    for jpg_file in glob.glob(os.path.join(ROOT, "public", "cards", "*.jpg")):
+        cid = os.path.splitext(os.path.basename(jpg_file))[0]
+        with open(jpg_file, "rb") as cf:
+            cards_map[cid] = "data:image/jpeg;base64," + base64.b64encode(cf.read()).decode("ascii")
+
     import json
     bundle_parts.append(f"const __INLINE_LOGOS__ = {json.dumps(logos_map)};\n")
     bundle_parts.append(f"const __INLINE_BANNERS__ = {json.dumps(banners_map)};\n")
+    bundle_parts.append(f"const __INLINE_CARDS__ = {json.dumps(cards_map)};\n")
 
     for mod in module_order:
         with open(os.path.join(ROOT, mod), "r", encoding="utf-8") as f:
@@ -94,6 +104,8 @@ def main():
         bundled_js = bundled_js.replace(f"./public/logos/{lid}.png", b64_uri)
     for bid, b64_uri in banners_map.items():
         bundled_js = bundled_js.replace(f"./public/banners/{bid}.jpg", b64_uri)
+    for cid, b64_uri in cards_map.items():
+        bundled_js = bundled_js.replace(f"./public/cards/{cid}.jpg", b64_uri)
 
     for target, b64 in [
         ("./public/logo-for-dark.png", logo_dark_b64),

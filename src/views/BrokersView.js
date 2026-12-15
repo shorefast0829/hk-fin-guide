@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=8.6";
-import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=8.6";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.6";
-import { renderRealLogo } from "../components/ui.js?v=8.6";
+import { Icons } from "../components/icons.js?v=8.7";
+import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=8.7";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.7";
+import { renderRealLogo } from "../components/ui.js?v=8.7";
 
 export function renderBrokerCardsHtml(brokerCategory, brokerSearch) {
   const keyword = (brokerSearch || "").trim().toLowerCase();
@@ -92,7 +92,7 @@ function renderBrokerCard(br) {
   return `
     <article class="lg-surface lg-interactive entity-card has-promo-banner" data-nav="#/broker/${br.id}">
       <div class="entity-banner-backdrop" aria-hidden="true">
-        <img class="entity-banner-img" src="./public/banners/${br.id}.jpg?v=8.6" alt="" loading="lazy" />
+        <img class="entity-banner-img" src="./public/banners/${br.id}.jpg?v=8.7" alt="" loading="lazy" />
       </div>
       <div class="entity-card-top">
         <div class="entity-identity">
