@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=8.1";
-import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=8.1";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.1";
-import { renderRealLogo } from "../components/ui.js?v=8.1";
+import { Icons } from "../components/icons.js?v=8.2";
+import { BROKERS_DATA, BROKER_CATEGORIES } from "../data/brokers.data.js?v=8.2";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.2";
+import { renderRealLogo } from "../components/ui.js?v=8.2";
 
 export function renderBrokerCardsHtml(brokerCategory, brokerSearch) {
   const keyword = (brokerSearch || "").trim().toLowerCase();
@@ -90,7 +90,10 @@ function renderBrokerCard(br) {
   const isZeroHk = br.hkCommShort.includes("0");
 
   return `
-    <article class="lg-surface lg-interactive entity-card" data-nav="#/broker/${br.id}">
+    <article class="lg-surface lg-interactive entity-card has-promo-banner" data-nav="#/broker/${br.id}">
+      <div class="entity-banner-backdrop" aria-hidden="true">
+        <img class="entity-banner-img" src="./public/banners/${br.id}.jpg" alt="" loading="lazy" />
+      </div>
       <div class="entity-card-top">
         <div class="entity-identity">
           ${renderRealLogo(br.id, br.name, br.logoGradient, 44)}

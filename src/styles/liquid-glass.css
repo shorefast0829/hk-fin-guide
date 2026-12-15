@@ -1919,3 +1919,61 @@ body {
     transform: translateY(0);
   }
 }
+
+/* ================================================================
+   外部银行 & 券商卡片 · 官网宣传图上半部分半透明渐变融合层 (v8.2)
+   ================================================================ */
+.entity-card.has-promo-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.entity-card.has-promo-banner > :not(.entity-banner-backdrop) {
+  position: relative;
+  z-index: 1;
+}
+
+.entity-banner-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 122px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.56) 52%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.56) 52%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.entity-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  opacity: 0.28;
+  filter: saturate(1.12);
+  transform: scale(1.03);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  display: block;
+}
+
+[data-theme="dark"] .entity-banner-img {
+  opacity: 0.32;
+}
+
+.entity-card.has-promo-banner:hover .entity-banner-img {
+  transform: scale(1.07);
+  opacity: 0.35;
+}

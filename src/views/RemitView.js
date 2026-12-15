@@ -1,4 +1,4 @@
-import { Icons } from "../components/icons.js?v=8.1";
+import { Icons } from "../components/icons.js?v=8.2";
 
 /**
  * 中国内地六大首批试点银行「跨境支付通」实时牌价、办理要求与限额矩阵

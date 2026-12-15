@@ -54,15 +54,22 @@ def main():
     ]
 
     bundle_parts = ["(function() {\n'use strict';\n"]
-    # 构建 34 个真实官方品牌 Logo 的 Base64 字典以支持动态路径 `./public/logos/${id}.png`
+    # 构建 34 个真实官方品牌 Logo + 28 张官网宣传图的 Base64 字典以支持离线零依赖运行
     logos_map = {}
     for png_file in glob.glob(os.path.join(ROOT, "public", "logos", "*.png")):
         lid = os.path.splitext(os.path.basename(png_file))[0]
         with open(png_file, "rb") as lf:
             logos_map[lid] = "data:image/png;base64," + base64.b64encode(lf.read()).decode("ascii")
 
+    banners_map = {}
+    for jpg_file in glob.glob(os.path.join(ROOT, "public", "banners", "*.jpg")):
+        bid = os.path.splitext(os.path.basename(jpg_file))[0]
+        with open(jpg_file, "rb") as bf:
+            banners_map[bid] = "data:image/jpeg;base64," + base64.b64encode(bf.read()).decode("ascii")
+
     import json
     bundle_parts.append(f"const __INLINE_LOGOS__ = {json.dumps(logos_map)};\n")
+    bundle_parts.append(f"const __INLINE_BANNERS__ = {json.dumps(banners_map)};\n")
 
     for mod in module_order:
         with open(os.path.join(ROOT, mod), "r", encoding="utf-8") as f:
@@ -72,14 +79,21 @@ def main():
     bundle_parts.append("\n})();")
     bundled_js = "".join(bundle_parts)
 
-    # 将动态模板 `./public/logos/${xxx}.png` 替换为内联 Base64 查找
+    # 将动态模板 `./public/logos/${xxx}.png` 与 `./public/banners/${xxx}.jpg` 替换为内联 Base64 查找
     bundled_js = re.sub(
         r'\./public/logos/\$\{([^}]+)\}\.png',
         r'${__INLINE_LOGOS__[\1] || ""}',
         bundled_js
     )
+    bundled_js = re.sub(
+        r'\./public/banners/\$\{([^}]+)\}\.jpg',
+        r'${__INLINE_BANNERS__[\1] || ""}',
+        bundled_js
+    )
     for lid, b64_uri in logos_map.items():
         bundled_js = bundled_js.replace(f"./public/logos/{lid}.png", b64_uri)
+    for bid, b64_uri in banners_map.items():
+        bundled_js = bundled_js.replace(f"./public/banners/{bid}.jpg", b64_uri)
 
     for target, b64 in [
         ("./public/logo-for-dark.png", logo_dark_b64),
