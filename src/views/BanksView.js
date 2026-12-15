@@ -112,7 +112,7 @@ function renderBankCard(bank) {
   return `
     <article class="lg-surface lg-interactive entity-card has-promo-banner" data-nav="#/bank/${bank.id}">
       <div class="entity-banner-backdrop" aria-hidden="true">
-        <img class="entity-banner-img" src="./public/banners/${bank.id}.jpg?v=8.3" alt="" loading="lazy" />
+        <img class="entity-banner-img" src="./public/banners/${bank.id}.jpg?v=8.4" alt="" loading="lazy" />
       </div>
       <div class="entity-card-top">
         <div class="entity-identity">
