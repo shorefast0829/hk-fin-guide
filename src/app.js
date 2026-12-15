@@ -26,9 +26,9 @@ import {
   deleteIngestionById,
   launchDoubaoWithLink
 } from "./components/smartIngest.js?v=8.2";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.2";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.3";
 import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=8.2";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.2";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.3";
 import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=8.2";
 import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=8.2";
 import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=8.2";

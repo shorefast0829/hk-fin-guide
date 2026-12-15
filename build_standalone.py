@@ -86,7 +86,7 @@ def main():
         bundled_js
     )
     bundled_js = re.sub(
-        r'\./public/banners/\$\{([^}]+)\}\.jpg',
+        r'\./public/banners/\$\{([^}]+)\}\.jpg(?:\?[^"\']*)?',
         r'${__INLINE_BANNERS__[\1] || ""}',
         bundled_js
     )
