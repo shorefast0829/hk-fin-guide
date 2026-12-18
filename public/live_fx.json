@@ -1,32 +1,32 @@
 {
   "ok": true,
-  "midRate": 0.8557,
-  "time": "00:18:35",
+  "midRate": 0.8561,
+  "time": "09:57:43",
   "officialBanks": {
     "cn_boc": {
-      "sellRate": 0.8579,
+      "sellRate": 0.8584,
       "source": "中行官网牌价",
-      "time": "00:15:15"
+      "time": "09:55:18"
     },
     "cn_cmb": {
-      "sellRate": 0.85771,
+      "sellRate": 0.85836,
       "source": "招行官网牌价",
-      "time": "00:19:09"
+      "time": "09:58:08"
     },
     "cn_ccb": {
-      "sellRate": 0.858,
+      "sellRate": 0.8583,
       "source": "建行官网牌价",
-      "time": "00:18:35"
+      "time": "09:57:43"
     },
     "cn_icbc": {
-      "sellRate": 0.85787,
+      "sellRate": 0.85835,
       "source": "四大行官方均价锚定",
-      "time": "00:18:35"
+      "time": "09:57:43"
     },
     "cn_bocom": {
-      "sellRate": 0.85797,
+      "sellRate": 0.85845,
       "source": "四大行官方均价锚定",
-      "time": "00:18:35"
+      "time": "09:57:43"
     }
   },
   "officialCount": 5
