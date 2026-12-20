@@ -29,6 +29,7 @@ os.environ["TMP"] = CACHE_TEMP
 os.environ["PYTHONPYCACHEPREFIX"] = os.path.join(ROOT, ".cache", "pycache")
 
 INGEST_JSON_PATH = os.path.join(ROOT, "src", "data", "custom_ingestions.json")
+FAQ_JSON_PATH = os.path.join(ROOT, "src", "data", "faq_items.json")
 ALLOWED_PARSE_HOSTS = (
     "douyin.com",
     "iesdouyin.com",
@@ -267,6 +268,23 @@ def save_ingestions(items: list):
             pass
 
 
+def load_faq_items() -> list:
+    if not os.path.exists(FAQ_JSON_PATH):
+        return []
+    try:
+        with open(FAQ_JSON_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def save_faq_items(items: list):
+    os.makedirs(os.path.dirname(FAQ_JSON_PATH), exist_ok=True)
+    with open(FAQ_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(items[:300], f, ensure_ascii=False, indent=2)
+
+
 class SmartPortalHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
@@ -306,6 +324,9 @@ class SmartPortalHandler(http.server.SimpleHTTPRequestHandler):
         if parsed.path == "/api/ingestions":
             self._send_json({"ok": True, "backend": True, "items": load_ingestions()})
             return
+        if parsed.path == "/api/faq":
+            self._send_json({"ok": True, "backend": True, "items": load_faq_items()})
+            return
         super().do_GET()
 
     def do_POST(self):
@@ -336,6 +357,52 @@ class SmartPortalHandler(http.server.SimpleHTTPRequestHandler):
             url = extract_first_url(raw_input)
             meta = fetch_public_share_metadata(url)
             self._send_json({"ok": True, "backend": True, "meta": meta, "rawInput": raw_input, "extraText": extra_text})
+            return
+
+        if parsed.path == "/api/faq":
+            action = str(payload.get("action", "")).strip()
+            items = load_faq_items()
+            if action == "ask":
+                item = payload.get("item")
+                if not isinstance(item, dict) or not str(item.get("question", "")).strip():
+                    self._send_json({"ok": False, "error": "问题内容不能为空"}, status=400)
+                    return
+                clean = {
+                    "id": str(item.get("id", f"faq-{int(time.time()*1000)}"))[:40],
+                    "category": str(item.get("category", "bank"))[:16],
+                    "author": str(item.get("author", "匿名访客"))[:24],
+                    "question": str(item.get("question", ""))[:320],
+                    "createdAt": str(item.get("createdAt", time.strftime("%Y-%m-%d")))[:12],
+                    "answers": []
+                }
+                items.insert(0, clean)
+                save_faq_items(items)
+                self._send_json({"ok": True, "items": items})
+                return
+            if action == "answer":
+                faq_id = str(payload.get("faqId", "")).strip()
+                ans = payload.get("answer")
+                if not faq_id or not isinstance(ans, dict) or not str(ans.get("text", "")).strip():
+                    self._send_json({"ok": False, "error": "回答内容不能为空"}, status=400)
+                    return
+                clean_ans = {
+                    "id": str(ans.get("id", f"ans-{int(time.time()*1000)}"))[:40],
+                    "author": str(ans.get("author", "热心网友"))[:24],
+                    "text": str(ans.get("text", ""))[:600],
+                    "createdAt": str(ans.get("createdAt", time.strftime("%Y-%m-%d")))[:12]
+                }
+                found = False
+                for it in items:
+                    if str(it.get("id")) == faq_id:
+                        it.setdefault("answers", []).append(clean_ans)
+                        found = True
+                        break
+                if not found:
+                    items.insert(0, {"id": faq_id, "category": "bank", "author": "访客", "question": "用户提问", "createdAt": time.strftime("%Y-%m-%d"), "answers": [clean_ans]})
+                save_faq_items(items)
+                self._send_json({"ok": True, "items": items})
+                return
+            self._send_json({"ok": False, "error": "未知 FAQ 操作"}, status=400)
             return
 
         # 写入/删除本地文件严格限本机 127.0.0.1 发起，彻底杜绝局域网他人篡改！

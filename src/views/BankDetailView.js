@@ -1,12 +1,12 @@
-import { Icons } from "../components/icons.js?v=8.8";
-import { getBankById } from "../data/banks.data.js?v=8.8";
-import { BROKERS_DATA } from "../data/brokers.data.js?v=8.8";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.8";
-import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=8.8";
-import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=8.8";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.8";
-import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.8";
-import { renderBankCardsSection } from "./CardsAndTiersView.js?v=8.8";
+import { Icons } from "../components/icons.js?v=8.9";
+import { getBankById } from "../data/banks.data.js?v=8.9";
+import { BROKERS_DATA } from "../data/brokers.data.js?v=8.9";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.9";
+import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=8.9";
+import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=8.9";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.9";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.9";
+import { renderBankCardsSection } from "./CardsAndTiersView.js?v=8.9";
 
 export function renderBankFeeResultBox(bankId, balanceHkd, spendHkd) {
   const res = calculateBankEmbeddedCost(bankId, balanceHkd, spendHkd);
@@ -64,46 +64,82 @@ function renderApplyChannelPane(channelData, checkedIds, channelKey) {
   const done = mats.filter((m) => checkedIds.includes(m.id)).length;
   const pct = mats.length > 0 ? Math.round((done / mats.length) * 100) : 0;
   const pdf = channelData.pdfGuide || null;
+  const video = channelData.videoGuide || null;
   const steps = channelData.steps || [];
 
   return `
     <div class="apply-channel-pane" data-channel-pane="${channelKey}">
-      <!-- 1. 先给必备材料清单 -->
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-        <strong style="font-size:14px;display:flex;align-items:center;gap:6px;">
-          <span style="color:var(--za-green);display:flex;">${Icons.shield}</span> 第一步：核对必备材料
-        </strong>
-        <span class="tag-badge ${done === mats.length ? "badge-emerald" : "badge-indigo"}" data-pane-badge="${channelKey}">
-          已备齐 ${done}/${mats.length} (${pct}%)
-        </span>
+      <!-- 1. 必备材料清单（默认折叠，节省首屏空间） -->
+      <div class="collapsible-wrap" style="margin-bottom:12px;">
+        <button
+          type="button"
+          class="collapsible-toggle-btn"
+          data-toggle-collapse="1"
+          data-label-open="核对必备材料（共 ${mats.length} 项 · 已备齐 ${done}/${mats.length}） ⌄"
+          data-label-close="收起必备材料清单 ⌃"
+        >
+          核对必备材料（共 ${mats.length} 项 · 已备齐 ${done}/${mats.length}） ⌄
+        </button>
+        <div class="collapsible-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:13.5px;display:flex;align-items:center;gap:6px;">
+              <span style="color:var(--za-green);display:flex;">${Icons.shield}</span> 第一步：核对必备材料
+            </strong>
+            <span class="tag-badge ${done === mats.length ? "badge-emerald" : "badge-indigo"}" data-pane-badge="${channelKey}">
+              已备齐 ${done}/${mats.length} (${pct}%)
+            </span>
+          </div>
+
+          <div style="height:5px;border-radius:999px;background:var(--divider-color);overflow:hidden;margin-bottom:10px;">
+            <div data-pane-bar="${channelKey}" style="width:${pct}%;height:100%;border-radius:999px;background:var(--za-green);transition:width 0.3s ease;"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;" data-chk-total="${mats.length}" data-chk-pane="${channelKey}">
+            ${mats
+              .map((item) => {
+                const isChecked = checkedIds.includes(item.id);
+                return `
+                  <div class="checklist-item ${isChecked ? "checked" : ""}" data-toggle-check="${item.id}">
+                    <div class="check-circle">${Icons.check}</div>
+                    <div class="adv-text">
+                      <strong style="${isChecked ? "text-decoration:line-through;opacity:0.72;" : ""}">${item.title}</strong>
+                      <p>${item.desc}</p>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
       </div>
 
-      <div style="height:5px;border-radius:999px;background:var(--divider-color);overflow:hidden;margin-bottom:10px;">
-        <div data-pane-bar="${channelKey}" style="width:${pct}%;height:100%;border-radius:999px;background:var(--za-green);transition:width 0.3s ease;"></div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;" data-chk-total="${mats.length}" data-chk-pane="${channelKey}">
-        ${mats
-          .map((item) => {
-            const isChecked = checkedIds.includes(item.id);
-            return `
-              <div class="checklist-item ${isChecked ? "checked" : ""}" data-toggle-check="${item.id}">
-                <div class="check-circle">${Icons.check}</div>
-                <div class="adv-text">
-                  <strong style="${isChecked ? "text-decoration:line-through;opacity:0.72;" : ""}">${item.title}</strong>
-                  <p>${item.desc}</p>
-                </div>
-              </div>
-            `;
-          })
-          .join("")}
-      </div>
-
-      <!-- 2. PDF 逐屏实拍图文文件打开入口（绝不在网页直接铺图片，点开 PDF 才能看见实拍图！） -->
+      <!-- 2. 视频教程或 PDF 逐屏实拍图文文件入口 -->
       ${
-        pdf
+        video
           ? `
-        <div class="pdf-entry-card" style="margin-bottom:16px;">
+        <div class="pdf-entry-card" style="margin-bottom:12px;">
+          <div style="display:flex;align-items:flex-start;gap:11px;margin-bottom:10px;">
+            <div class="pdf-icon-badge">🎬</div>
+            <div style="min-width:0;flex:1;">
+              <span class="tag-badge badge-emerald" style="margin-bottom:4px;">🎬 实拍开户演示视频</span>
+              <strong style="display:block;font-size:14px;line-height:1.35;">${video.title}</strong>
+              <p style="margin:3px 0 0;font-size:11.5px;color:var(--text-secondary);line-height:1.45;">
+                ${video.desc}
+              </p>
+            </div>
+          </div>
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            style="width:100%;border-radius:14px;background:#000;max-height:460px;display:block;"
+            src="${video.url}"
+          ></video>
+        </div>
+      `
+          : pdf
+          ? `
+        <div class="pdf-entry-card" style="margin-bottom:12px;">
           <div style="display:flex;align-items:flex-start;gap:11px;margin-bottom:10px;">
             <div class="pdf-icon-badge">${Icons.fileText}</div>
             <div style="min-width:0;flex:1;">
@@ -285,19 +321,32 @@ export function renderBankDetailView(bankId, state) {
         guide
           ? `
         <section class="lg-surface section-card">
-          <h3 class="section-title">${Icons.sparkles} 一、${bank.shortName}优点与缺点实测对比</h3>
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            <div class="pros-box" style="padding:13px 14px;">
-              <strong style="font-size:13.5px;margin-bottom:6px;">✅ 核心优点与独特优势</strong>
-              <ul style="margin:0;padding-left:17px;display:flex;flex-direction:column;gap:5px;font-size:12.5px;">
-                ${guide.pros.map((p) => `<li>${p}</li>`).join("")}
-              </ul>
-            </div>
-            <div class="cons-box" style="padding:13px 14px;">
-              <strong style="font-size:13.5px;margin-bottom:6px;">⚠️ 真实缺点与避坑硬伤</strong>
-              <ul style="margin:0;padding-left:17px;display:flex;flex-direction:column;gap:5px;font-size:12.5px;">
-                ${guide.cons.map((c) => `<li>${c}</li>`).join("")}
-              </ul>
+          <h3 class="section-title" style="margin-bottom:6px;">${Icons.sparkles} 一、${bank.shortName}优点与缺点实测对比</h3>
+          <div class="collapsible-wrap">
+            <button
+              type="button"
+              class="collapsible-toggle-btn"
+              data-toggle-collapse="1"
+              data-label-open="展开优点（${guide.pros.length}项）与缺点避坑（${guide.cons.length}项） ⌄"
+              data-label-close="收起优点与缺点 ⌃"
+            >
+              展开优点（${guide.pros.length}项）与缺点避坑（${guide.cons.length}项） ⌄
+            </button>
+            <div class="collapsible-body">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="pros-box" style="padding:13px 14px;">
+                  <strong style="font-size:13.5px;margin-bottom:6px;">✅ 核心优点与独特优势</strong>
+                  <ul style="margin:0;padding-left:17px;display:flex;flex-direction:column;gap:5px;font-size:12.5px;">
+                    ${guide.pros.map((p) => `<li>${p}</li>`).join("")}
+                  </ul>
+                </div>
+                <div class="cons-box" style="padding:13px 14px;">
+                  <strong style="font-size:13.5px;margin-bottom:6px;">⚠️ 真实缺点与避坑硬伤</strong>
+                  <ul style="margin:0;padding-left:17px;display:flex;flex-direction:column;gap:5px;font-size:12.5px;">
+                    ${guide.cons.map((c) => `<li>${c}</li>`).join("")}
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </section>

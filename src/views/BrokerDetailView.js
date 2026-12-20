@@ -1,11 +1,11 @@
-import { Icons } from "../components/icons.js?v=8.8";
-import { getBrokerById } from "../data/brokers.data.js?v=8.8";
-import { getBankById } from "../data/banks.data.js?v=8.8";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.8";
-import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=8.8";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.8";
-import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.8";
-import { renderBrokerTiersSection } from "./CardsAndTiersView.js?v=8.8";
+import { Icons } from "../components/icons.js?v=8.9";
+import { getBrokerById } from "../data/brokers.data.js?v=8.9";
+import { getBankById } from "../data/banks.data.js?v=8.9";
+import { getPromoByTarget } from "../data/promos.config.js?v=8.9";
+import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=8.9";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.9";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.9";
+import { renderBrokerTiersSection } from "./CardsAndTiersView.js?v=8.9";
 
 export function renderBrokerFeeResultBox(broker, market, hkAmt, usShares, usPrice) {
   const res = calculateBrokerEmbeddedFee(broker, market, hkAmt, usShares, usPrice);
@@ -131,64 +131,90 @@ export function renderBrokerDetailView(brokerId, state) {
         </div>
       </section>
 
-      <!-- 核心优势亮点 -->
+      <!-- 核心优势亮点（默认折叠） -->
       <section class="lg-surface section-card">
-        <h3 class="section-title">${Icons.sparkles} 一、核心优势与平台特点</h3>
-        <ul class="advantage-list">
-          ${br.advantages
-            .map(
-              (adv) => `
-            <li class="advantage-item">
-              <div class="adv-icon">${Icons.check}</div>
-              <div class="adv-text">
-                <strong>${adv.title}</strong>
-                <p>${adv.desc}</p>
-              </div>
-            </li>
-          `
-            )
-            .join("")}
-        </ul>
+        <h3 class="section-title" style="margin-bottom:6px;">${Icons.sparkles} 一、核心优势与平台特点</h3>
+        <div class="collapsible-wrap">
+          <button
+            type="button"
+            class="collapsible-toggle-btn"
+            data-toggle-collapse="1"
+            data-label-open="展开核心优势与特点（共 ${br.advantages.length} 项） ⌄"
+            data-label-close="收起核心优势与特点 ⌃"
+          >
+            展开核心优势与特点（共 ${br.advantages.length} 项） ⌄
+          </button>
+          <div class="collapsible-body">
+            <ul class="advantage-list">
+              ${br.advantages
+                .map(
+                  (adv) => `
+                <li class="advantage-item">
+                  <div class="adv-icon">${Icons.check}</div>
+                  <div class="adv-text">
+                    <strong>${adv.title}</strong>
+                    <p>${adv.desc}</p>
+                  </div>
+                </li>
+              `
+                )
+                .join("")}
+            </ul>
+          </div>
+        </div>
       </section>
 
       ${renderIngestedUpdatesSection("broker", br.id)}
 
-      <!-- 专属开户准备材料清单 -->
+      <!-- 专属开户准备材料清单（默认折叠，节省首屏空间） -->
       <section class="lg-surface section-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <h3 class="section-title" style="margin:0;">${Icons.shield} 二、${br.shortName}必备材料自查</h3>
-          <span class="tag-badge ${doneCount === matList.length ? "badge-emerald" : "badge-indigo"}" data-pane-badge="broker">
-            已备齐 ${doneCount}/${matList.length} (${pct}%)
-          </span>
-        </div>
+        <h3 class="section-title" style="margin-bottom:6px;">${Icons.shield} 二、${br.shortName}必备材料自查</h3>
+        <div class="collapsible-wrap">
+          <button
+            type="button"
+            class="collapsible-toggle-btn"
+            data-toggle-collapse="1"
+            data-label-open="核对必备材料（共 ${matList.length} 项 · 已备齐 ${doneCount}/${matList.length}） ⌄"
+            data-label-close="收起必备材料清单 ⌃"
+          >
+            核对必备材料（共 ${matList.length} 项 · 已备齐 ${doneCount}/${matList.length}） ⌄
+          </button>
+          <div class="collapsible-body">
+            <div style="display:flex;align-items:center;justify-content:flex-end;margin-bottom:8px;">
+              <span class="tag-badge ${doneCount === matList.length ? "badge-emerald" : "badge-indigo"}" data-pane-badge="broker">
+                已备齐 ${doneCount}/${matList.length} (${pct}%)
+              </span>
+            </div>
 
-        ${
-          practical.xhsTip
-            ? `<div style="padding:10px 12px;border-radius:14px;background:var(--za-green-soft);font-size:12px;line-height:1.52;color:var(--text-primary);margin-bottom:11px;">
-                💡 <strong>${practical.xhsTip}</strong>
-               </div>`
-            : ""
-        }
+            ${
+              practical.xhsTip
+                ? `<div style="padding:10px 12px;border-radius:14px;background:var(--za-green-soft);font-size:12px;line-height:1.52;color:var(--text-primary);margin-bottom:11px;">
+                    💡 <strong>${practical.xhsTip}</strong>
+                   </div>`
+                : ""
+            }
 
-        <div style="height:5px;border-radius:999px;background:var(--divider-color);overflow:hidden;margin-bottom:11px;">
-          <div data-pane-bar="broker" style="width:${pct}%;height:100%;border-radius:999px;background:var(--za-green);transition:width 0.3s ease;"></div>
-        </div>
+            <div style="height:5px;border-radius:999px;background:var(--divider-color);overflow:hidden;margin-bottom:11px;">
+              <div data-pane-bar="broker" style="width:${pct}%;height:100%;border-radius:999px;background:var(--za-green);transition:width 0.3s ease;"></div>
+            </div>
 
-        <div style="display:flex;flex-direction:column;gap:8px;" data-chk-total="${matList.length}" data-chk-pane="broker">
-          ${matList
-            .map((item) => {
-              const isChecked = checkedIds.includes(item.id);
-              return `
-                <div class="checklist-item ${isChecked ? "checked" : ""}" data-toggle-check="${item.id}">
-                  <div class="check-circle">${Icons.check}</div>
-                  <div class="adv-text">
-                    <strong style="${isChecked ? "text-decoration:line-through;opacity:0.72;" : ""}">${item.title}</strong>
-                    <p>${item.desc}</p>
-                  </div>
-                </div>
-              `;
-            })
-            .join("")}
+            <div style="display:flex;flex-direction:column;gap:8px;" data-chk-total="${matList.length}" data-chk-pane="broker">
+              ${matList
+                .map((item) => {
+                  const isChecked = checkedIds.includes(item.id);
+                  return `
+                    <div class="checklist-item ${isChecked ? "checked" : ""}" data-toggle-check="${item.id}">
+                      <div class="check-circle">${Icons.check}</div>
+                      <div class="adv-text">
+                        <strong style="${isChecked ? "text-decoration:line-through;opacity:0.72;" : ""}">${item.title}</strong>
+                        <p>${item.desc}</p>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
         </div>
       </section>
 

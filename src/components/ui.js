@@ -1,11 +1,11 @@
-import { Icons } from "./icons.js?v=8.8";
-import { SITE_OWNER } from "../data/promos.config.js?v=8.8";
-import { syncDockGlider } from "./liquidMorph.js?v=8.8";
+import { Icons } from "./icons.js?v=8.9";
+import { SITE_OWNER } from "../data/promos.config.js?v=8.9";
+import { syncDockGlider } from "./liquidMorph.js?v=8.9";
 
 export const DOCK_TABS = [
   { id: "banks", hash: "#/banks", label: "港澳银行", title: "港澳银行", icon: Icons.bank },
   { id: "brokers", hash: "#/brokers", label: "香港券商", title: "香港券商", icon: Icons.broker },
-  { id: "promos", hash: "#/promos", label: "优惠", title: "优惠", icon: Icons.gift, badgeKey: true },
+  { id: "promos", hash: "#/promos", label: "开户福利", title: "开户福利", icon: Icons.gift, badgeKey: true },
   { id: "remit", hash: "#/remit", label: "出入金", title: "出入金", icon: Icons.exchange }
 ];
 
@@ -64,7 +64,7 @@ export function openContactModal(platformLabel = "") {
 
   const subHint = platformLabel
     ? `你正在咨询【${platformLabel}】专属开户返利（操作前请务必先联系站长确认！）`
-    : "当前已开通众安(560港币)、平安(277港币)、澳门蚂蚁(400港币)、盈立(350港币)、复星(350港币)专属返利";
+    : "当前已开通众安(最高555)、平安(255)、盈立(350)、复星(350)、腾达(400)、澳门蚂蚁(400)专属返利";
 
   root.innerHTML = `
     <div class="modal-overlay" id="contact-modal-overlay">
@@ -151,6 +151,9 @@ export function renderHeader(theme) {
           </div>
         </div>
         <div class="header-actions">
+          <button class="lg-btn" id="header-faq-btn" data-nav="#/faq" style="padding:6px 11px;font-size:12px;border-radius:999px;font-weight:700;" title="常见问题与互动问答" aria-label="常见问题">
+            ❓ 问答
+          </button>
           <button class="icon-pill" id="header-contact-btn" title="联系站长 (微信/闲鱼)" aria-label="联系站长">
             ${Icons.message}
           </button>

@@ -22,7 +22,7 @@ export function escapeHtml(value) {
 export function sanitizeSafeUrl(rawUrl) {
   const s = String(rawUrl || "").trim();
   if (!s) return "";
-  if (s.startsWith("./public/pdfs/") && !s.includes("..")) return s;
+  if ((s.startsWith("./public/pdfs/") || s.startsWith("./public/videos/")) && !s.includes("..")) return s;
   try {
     const u = new URL(s);
     if (u.protocol === "https:" || u.protocol === "http:") {
@@ -57,7 +57,7 @@ function fnv1aHex(str) {
 }
 
 // 锁定核心返利与联系方式的预期指纹（修改 promos.config.js 后由站长同步更新）
-const EXPECTED_CORE_SIG = "477c0f3d";
+const EXPECTED_CORE_SIG = "d3aa97d7";
 
 export function computePromoCoreSignature(owner, promoList) {
   const canonical = [

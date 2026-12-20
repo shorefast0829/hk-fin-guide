@@ -1,9 +1,9 @@
-import { Icons } from "./components/icons.js?v=8.8";
-import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=8.8";
-import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=8.8";
-import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=8.8";
-import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=8.8";
-import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=8.8";
+import { Icons } from "./components/icons.js?v=8.9";
+import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=8.9";
+import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=8.9";
+import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=8.9";
+import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=8.9";
+import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=8.9";
 import {
   DOCK_TABS,
   renderHeader,
@@ -13,26 +13,27 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=8.8";
+} from "./components/ui.js?v=8.9";
 import {
   syncFilterLiquidGlider,
   syncSegmentedGlider,
   syncDockGlider,
   applyDirectionalSlide
-} from "./components/liquidMorph.js?v=8.8";
+} from "./components/liquidMorph.js?v=8.9";
 import {
   initSmartIngestStore,
   openSmartIngestModal,
   deleteIngestionById,
   launchDoubaoWithLink
-} from "./components/smartIngest.js?v=8.8";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.8";
-import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=8.8";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.8";
-import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=8.8";
-import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=8.8";
-import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=8.8";
-import { renderBankCardView, getBankCard } from "./views/CardsAndTiersView.js?v=8.8";
+} from "./components/smartIngest.js?v=8.9";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.9";
+import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=8.9";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.9";
+import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=8.9";
+import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=8.9";
+import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=8.9";
+import { renderBankCardView, getBankCard } from "./views/CardsAndTiersView.js?v=8.9";
+import { renderFaqView, renderFaqItemsList, DEFAULT_FAQ_ITEMS, FAQ_CATEGORIES } from "./views/FaqView.js?v=8.9";
 
 // 启动即激活防点击劫持（Anti-Clickjacking）
 enforceAntiFraming();
@@ -65,6 +66,12 @@ const state = {
   fxRateSource: "银行官网牌价",
   officialBankRates: {},
   manualFxOverride: "",
+
+  // 常见问题互动问答状态
+  faqCategory: "all",
+  faqSearch: "",
+  faqStorageMode: "local",
+  faqItems: JSON.parse(localStorage.getItem("hk_fin_faq_v1") || "null") || DEFAULT_FAQ_ITEMS,
 
   checkedIds: JSON.parse(localStorage.getItem("hk_fin_checklist_v3") || "[]")
 };
@@ -226,6 +233,9 @@ function parseRoute() {
   if (parts[0] === "promos") {
     return { view: "promos", dockTab: "promos" };
   }
+  if (parts[0] === "faq") {
+    return { view: "faq", dockTab: "banks" };
+  }
   if (parts[0] === "remit" || parts[0] === "tools") {
     return { view: "remit", dockTab: "remit" };
   }
@@ -277,9 +287,28 @@ function ensurePersistentShell(activeDockTab) {
   return document.getElementById("view-stage");
 }
 
+function syncSlidingTrackHeights() {
+  const specs = [
+    { trackId: "bank-apply-track", colIdx: state.bankApplyTab === "offline" ? 1 : 0 },
+    { trackId: "io-main-track", colIdx: state.ioTab === "inward" ? 1 : 0 },
+    { trackId: "broker-calc-track", colIdx: state.brokerCalcMarket === "us" ? 1 : 0 }
+  ];
+  specs.forEach(({ trackId, colIdx }) => {
+    const track = document.getElementById(trackId);
+    if (!track) return;
+    const viewport = track.parentElement;
+    const cols = track.querySelectorAll(":scope > .sliding-col");
+    const activeCol = cols[colIdx];
+    if (viewport && activeCol) {
+      const h = activeCol.scrollHeight;
+      if (h > 0) viewport.style.height = `${h}px`;
+    }
+  });
+}
+
 function syncAllGliders(animate = false) {
   syncDockGlider(animate);
-  ["bank-filter-bar", "broker-filter-bar", "promo-filter-bar"].forEach((id) => {
+  ["bank-filter-bar", "broker-filter-bar", "promo-filter-bar", "faq-filter-bar"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) syncFilterLiquidGlider(el, animate);
   });
@@ -287,6 +316,7 @@ function syncAllGliders(animate = false) {
     const el = document.getElementById(id);
     if (el) syncSegmentedGlider(el, animate);
   });
+  syncSlidingTrackHeights();
 }
 
 function renderRouteView() {
@@ -329,8 +359,12 @@ function renderRouteView() {
       break;
     }
     case "promos":
-      updateHeaderTitle("优惠");
+      updateHeaderTitle("开户福利");
       html = renderPromosView(state);
+      break;
+    case "faq":
+      updateHeaderTitle("常见问题");
+      html = renderFaqView(state);
       break;
     case "remit":
       updateHeaderTitle("出入金");
@@ -518,6 +552,30 @@ document.addEventListener("click", (e) => {
       colBtn.textContent = isOpen
         ? colBtn.getAttribute("data-label-close") || "收起详情 ⌃"
         : colBtn.getAttribute("data-label-open") || "展开详情 ⌄";
+      requestAnimationFrame(() => syncSlidingTrackHeights());
+      setTimeout(() => syncSlidingTrackHeights(), 180);
+    }
+    return;
+  }
+
+  // 0.5 常见问题分类筛选
+  const faqCatBtn = e.target.closest("[data-faq-cat]");
+  if (faqCatBtn) {
+    const nextCat = faqCatBtn.getAttribute("data-faq-cat");
+    if (state.faqCategory !== nextCat) {
+      const prevIdx = FAQ_CATEGORIES.findIndex((c) => c.id === state.faqCategory);
+      const nextIdx = FAQ_CATEGORIES.findIndex((c) => c.id === nextCat);
+      state.faqCategory = nextCat;
+      const bar = document.getElementById("faq-filter-bar");
+      bar?.querySelectorAll(".filter-chip").forEach((c) => {
+        c.classList.toggle("active", c.getAttribute("data-faq-cat") === nextCat);
+      });
+      syncFilterLiquidGlider(bar, true);
+      const box = document.getElementById("faq-list-container");
+      if (box) {
+        box.innerHTML = renderFaqItemsList(state.faqItems, state.faqCategory, state.faqSearch);
+        applyDirectionalSlide(box, nextIdx >= prevIdx ? 1 : -1);
+      }
     }
     return;
   }
@@ -536,6 +594,7 @@ document.addEventListener("click", (e) => {
       const track = document.getElementById("bank-apply-track");
       if (track) {
         track.style.transform = `translate3d(${nextTab === "offline" ? "-50%" : "0%"}, 0, 0)`;
+        requestAnimationFrame(() => syncSlidingTrackHeights());
       }
     }
     return;
@@ -555,6 +614,7 @@ document.addEventListener("click", (e) => {
       const track = document.getElementById("io-main-track");
       if (track) {
         track.style.transform = `translate3d(${nextTab === "inward" ? "-50%" : "0%"}, 0, 0)`;
+        requestAnimationFrame(() => syncSlidingTrackHeights());
       }
     }
     return;
@@ -793,3 +853,108 @@ initSmartIngestStore(() => {
   const r = parseRoute();
   if (r.view === "bankDetail" || r.view === "brokerDetail") renderRouteView();
 });
+
+// FAQ 问答搜索、提问、回复与后端共享库同步
+async function initFaqStore() {
+  try {
+    const res = await fetch("./api/faq?_=" + Date.now(), { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.ok && Array.isArray(data.items) && data.items.length > 0) {
+        state.faqItems = data.items;
+        state.faqStorageMode = "server";
+        if (parseRoute().view === "faq") renderRouteView();
+      }
+    }
+  } catch {}
+}
+
+function saveFaqLocal() {
+  localStorage.setItem("hk_fin_faq_v1", JSON.stringify(state.faqItems));
+}
+
+document.addEventListener("input", (e) => {
+  if (e.target && e.target.id === "faq-search-input") {
+    state.faqSearch = e.target.value;
+    const box = document.getElementById("faq-list-container");
+    if (box) box.innerHTML = renderFaqItemsList(state.faqItems, state.faqCategory, state.faqSearch);
+  }
+});
+
+document.addEventListener("submit", async (e) => {
+  const askForm = e.target.closest("#faq-ask-form");
+  if (askForm) {
+    e.preventDefault();
+    const fd = new FormData(askForm);
+    const question = String(fd.get("question") || "").trim();
+    const author = String(fd.get("author") || "").trim() || "匿名访客";
+    const category = String(fd.get("category") || "bank");
+    if (!question) return;
+    const today = new Date().toISOString().slice(0, 10);
+    const newItem = { id: `faq-${Date.now()}`, category, author, question, createdAt: today, answers: [] };
+    try {
+      const res = await fetch("./api/faq", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "ask", item: newItem })
+      });
+      if (res.ok) {
+        const d = await res.json();
+        if (d?.ok && Array.isArray(d.items)) {
+          state.faqItems = d.items;
+          state.faqStorageMode = "server";
+        } else {
+          state.faqItems = [newItem, ...state.faqItems];
+        }
+      } else {
+        state.faqItems = [newItem, ...state.faqItems];
+      }
+    } catch {
+      state.faqItems = [newItem, ...state.faqItems];
+    }
+    saveFaqLocal();
+    askForm.reset();
+    showToast("问题已发布！欢迎大家一起来解答");
+    renderRouteView();
+    return;
+  }
+
+  const ansForm = e.target.closest(".faq-answer-form");
+  if (ansForm) {
+    e.preventDefault();
+    const faqId = ansForm.getAttribute("data-faq-id");
+    const fd = new FormData(ansForm);
+    const text = String(fd.get("text") || "").trim();
+    const author = String(fd.get("author") || "").trim() || "热心网友";
+    if (!faqId || !text) return;
+    const today = new Date().toISOString().slice(0, 10);
+    const newAns = { id: `ans-${Date.now()}`, author, text, createdAt: today };
+    let updatedRemote = false;
+    try {
+      const res = await fetch("./api/faq", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "answer", faqId, answer: newAns })
+      });
+      if (res.ok) {
+        const d = await res.json();
+        if (d?.ok && Array.isArray(d.items)) {
+          state.faqItems = d.items;
+          state.faqStorageMode = "server";
+          updatedRemote = true;
+        }
+      }
+    } catch {}
+    if (!updatedRemote) {
+      state.faqItems = state.faqItems.map((it) =>
+        it.id === faqId ? { ...it, answers: [...(it.answers || []), newAns] } : it
+      );
+    }
+    saveFaqLocal();
+    showToast("回答已提交，感谢分享！");
+    const box = document.getElementById("faq-list-container");
+    if (box) box.innerHTML = renderFaqItemsList(state.faqItems, state.faqCategory, state.faqSearch);
+  }
+});
+
+initFaqStore();

@@ -52,6 +52,7 @@ def main():
         "src/views/BrokersView.js",
         "src/views/BrokerDetailView.js",
         "src/views/PromosView.js",
+        "src/views/FaqView.js",
         "src/views/RemitView.js",
         "src/app.js",
     ]
