@@ -1,5 +1,6 @@
 import { Icons } from "./icons.js?v=9.2";
 import { SITE_OWNER } from "../data/promos.config.js?v=9.2";
+import { SUPPORTED_LANGS, getCurrentLang, getLangMeta } from "./i18n.js?v=9.4";
 import { syncDockGlider } from "./liquidMorph.js?v=9.2";
 
 export const DOCK_TABS = [
@@ -152,6 +153,21 @@ export function renderHeader(theme) {
           </div>
         </div>
         <div class="header-actions">
+          <div class="lang-switcher" id="lang-switcher" data-no-i18n="1">
+            <button class="icon-pill lang-pill" id="lang-toggle-btn" title="切换语言 / Language" aria-label="切换语言" aria-haspopup="true" aria-expanded="false">
+              <span id="lang-toggle-short">${getLangMeta().short}</span>
+            </button>
+            <div class="lang-dropdown" id="lang-dropdown" role="menu">
+              ${SUPPORTED_LANGS.map(
+                (l) => `
+                <button class="lang-menu-item ${getCurrentLang() === l.id ? "active" : ""}" data-lang-id="${l.id}" role="menuitem">
+                  <span class="lang-item-short">${l.short}</span>
+                  <span class="lang-item-label">${l.label}</span>
+                  <span class="lang-item-check">✓</span>
+                </button>`
+              ).join("")}
+            </div>
+          </div>
           <button class="icon-pill" id="header-contact-btn" title="联系站长 (微信/闲鱼)" aria-label="联系站长">
             ${Icons.message}
           </button>

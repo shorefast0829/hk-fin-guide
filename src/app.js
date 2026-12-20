@@ -1,4 +1,5 @@
 import { Icons } from "./components/icons.js?v=9.2";
+import { initI18nObserver, applyLanguage, getLangMeta } from "./components/i18n.js?v=9.4";
 import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=9.2";
 import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=9.2";
 import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=9.2";
@@ -13,7 +14,7 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=9.2";
+} from "./components/ui.js?v=9.3";
 import {
   syncFilterLiquidGlider,
   syncSegmentedGlider,
@@ -470,6 +471,57 @@ document.addEventListener("input", (e) => {
  * 全局点击事件委托（所有按钮切换均驱动真实像素滑块 + 横向轨道平推滑动！）
  */
 document.addEventListener("click", (e) => {
+  // 语言切换下拉菜单展开 / 选择 / 点外部收起
+  const langBtn = e.target.closest("#lang-toggle-btn");
+  if (langBtn) {
+    const switcher = document.getElementById("lang-switcher");
+    if (switcher) {
+      const open = switcher.classList.toggle("open");
+      langBtn.setAttribute("aria-expanded", String(open));
+    }
+    return;
+  }
+  const langItem = e.target.closest(".lang-menu-item");
+  if (langItem) {
+    const langId = langItem.getAttribute("data-lang-id");
+    const switcher = document.getElementById("lang-switcher");
+    if (switcher) switcher.classList.remove("open");
+    document.getElementById("lang-toggle-btn")?.setAttribute("aria-expanded", "false");
+    if (langId) {
+      applyLanguage(langId, true);
+      const meta = getLangMeta(langId);
+      requestAnimationFrame(() => {
+        syncDockGlider(false);
+        const f1 = document.getElementById("bank-cat-bar");
+        const f2 = document.getElementById("broker-cat-bar");
+        const f3 = document.getElementById("promo-filter-bar");
+        const f4 = document.getElementById("faq-cat-bar");
+        const s1 = document.getElementById("bank-apply-seg");
+        const s2 = document.getElementById("broker-market-seg");
+        const s3 = document.getElementById("io-main-seg");
+        if (f1) syncFilterLiquidGlider(f1);
+        if (f2) syncFilterLiquidGlider(f2);
+        if (f3) syncFilterLiquidGlider(f3);
+        if (f4) syncFilterLiquidGlider(f4);
+        if (s1) syncSegmentedGlider(s1);
+        if (s2) syncSegmentedGlider(s2);
+        if (s3) syncSegmentedGlider(s3);
+      });
+      showToast(
+        langId === "en"
+          ? "Language switched to English"
+          : langId === "zh-HK"
+            ? "已切換為繁體中文（香港）"
+            : "已切换为简体中文"
+      );
+    }
+    return;
+  }
+  if (!e.target.closest("#lang-switcher")) {
+    document.getElementById("lang-switcher")?.classList.remove("open");
+    document.getElementById("lang-toggle-btn")?.setAttribute("aria-expanded", "false");
+  }
+
   const themeBtn = e.target.closest("#theme-toggle-btn");
   if (themeBtn) {
     state.theme = state.theme === "dark" ? "light" : "dark";
@@ -966,3 +1018,4 @@ document.addEventListener("submit", async (e) => {
 });
 
 initFaqStore();
+initI18nObserver();
