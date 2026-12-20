@@ -1,8 +1,8 @@
-import { Icons } from "./icons.js?v=9.0";
-import { BANKS_DATA } from "../data/banks.data.js?v=9.0";
-import { BROKERS_DATA } from "../data/brokers.data.js?v=9.0";
-import { showToast, copyText } from "./ui.js?v=9.0";
-import { escapeHtml, sanitizeSafeUrl } from "./securityGuard.js?v=9.0";
+import { Icons } from "./icons.js?v=9.1";
+import { BANKS_DATA } from "../data/banks.data.js?v=9.1";
+import { BROKERS_DATA } from "../data/brokers.data.js?v=9.1";
+import { showToast, copyText } from "./ui.js?v=9.1";
+import { escapeHtml, sanitizeSafeUrl } from "./securityGuard.js?v=9.1";
 
 const LOCAL_STORAGE_KEY = "hk_fin_smart_ingestions_v6";
 const DOUBAO_CHAT_URL = "https://www.doubao.com/chat/";

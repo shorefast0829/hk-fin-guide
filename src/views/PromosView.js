@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=9.0";
-import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js?v=9.0";
-import { renderRealLogo } from "../components/ui.js?v=9.0";
-import { escapeHtml, sanitizeSafeUrl } from "../components/securityGuard.js?v=9.0";
+import { Icons } from "../components/icons.js?v=9.1";
+import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js?v=9.1";
+import { renderRealLogo } from "../components/ui.js?v=9.1";
+import { escapeHtml, sanitizeSafeUrl } from "../components/securityGuard.js?v=9.1";
 
 export const PROMO_FILTERS = [
   { id: "all", label: `全部 (${PROMO_LIST.length})` },
@@ -107,7 +107,7 @@ export function renderPromosView(state) {
 }
 
 export function renderPromoCoupon(promo) {
-  const detailHash = promo.targetType === "bank" ? `#/bank/${promo.targetId}` : `#/broker/${promo.targetId}`;
+  const promoDetailHash = `#/promo/${promo.targetId}`;
   const isLinkAndCode = promo.inviteMode === "link_and_code";
   const isContactOwner = promo.inviteMode === "contact_owner";
   const poster = POSTER_THEMES[promo.targetId] || POSTER_THEMES.zabank;
@@ -115,7 +115,7 @@ export function renderPromoCoupon(promo) {
 
   return `
     <article class="za-promo-banner-card">
-      <div class="za-promo-poster ${poster.cls}" data-nav="${detailHash}" style="cursor:pointer;padding:14px 16px;">
+      <div class="za-promo-poster ${poster.cls}" data-nav="${promoDetailHash}" style="cursor:pointer;padding:14px 16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
           <div style="display:flex;align-items:center;gap:9px;">
             ${renderRealLogo(promo.targetId, promo.platformName, promo.logoGradient, 34)}
@@ -205,63 +205,187 @@ export function renderPromoCoupon(promo) {
         `
         }
 
-        <!-- 点击展开三大部分：个人返利 / 系统返利 / 注意事项 -->
-        <div class="collapsible-wrap" style="margin-top:2px;">
-          <button
-            type="button"
-            class="collapsible-toggle-btn"
-            data-toggle-collapse="1"
-            data-label-open="展开福利详情（个人返利 / 系统返利 / 注意事项） ⌄"
-            data-label-close="收起福利详情 ⌃"
-          >
-            展开福利详情（个人返利 / 系统返利 / 注意事项） ⌄
-          </button>
-          <div class="collapsible-body">
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <!-- 板块 1：个人返利 -->
-              <div style="padding:12px;border-radius:14px;background:rgba(0,196,125,0.08);border:1px solid rgba(0,196,125,0.22);">
-                <strong style="display:block;font-size:13.5px;color:var(--za-green-dark);margin-bottom:6px;">💰 一、个人返利（${escapeHtml(promo.ownerRebate)}）</strong>
-                ${(promo.personalTasks || [])
-                  .map(
-                    (task) => `
-                  <div style="margin-bottom:10px;padding:9px 10px;border-radius:11px;background:var(--bg-card);">
-                    <strong style="font-size:12.5px;display:block;margin-bottom:3px;color:var(--text-primary);">${escapeHtml(task.title)}</strong>
-                    <p style="margin:0;font-size:12px;line-height:1.5;color:var(--text-secondary);">${escapeHtml(task.summary)}</p>
-                    ${
-                      task.bullets && task.bullets.length
-                        ? `<ul style="margin:6px 0 0;padding-left:16px;font-size:11.8px;line-height:1.5;color:var(--text-primary);display:flex;flex-direction:column;gap:4px;">
-                            ${task.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
-                           </ul>`
-                        : ""
-                    }
-                    ${renderImgGallery(task.images)}
-                  </div>
-                `
-                  )
-                  .join("")}
-              </div>
-
-              <!-- 板块 2：系统返利 -->
-              <div style="padding:12px;border-radius:14px;background:rgba(59,130,246,0.07);border:1px solid rgba(59,130,246,0.2);">
-                <strong style="display:block;font-size:13.5px;color:#1d4ed8;margin-bottom:6px;">🎁 二、系统返利（官方活动发放）</strong>
-                <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.52;color:var(--text-primary);display:flex;flex-direction:column;gap:4px;">
-                  ${(promo.systemRewardsText || []).map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
-                </ul>
-                ${renderImgGallery(promo.systemRewardImages)}
-              </div>
-
-              <!-- 板块 3：注意事项 -->
-              <div style="padding:12px;border-radius:14px;background:rgba(244,63,94,0.07);border:1px solid rgba(244,63,94,0.22);">
-                <strong style="display:block;font-size:13.5px;color:#e11d48;margin-bottom:6px;">⚠️ 三、注意事项（防丢单必看）</strong>
-                <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.52;color:var(--text-primary);display:flex;flex-direction:column;gap:4px;">
-                  ${(promo.noticeBullets || []).map((n) => `<li>${escapeHtml(n)}</li>`).join("")}
-                </ul>
-                ${renderImgGallery(promo.noticeImages)}
-              </div>
-            </div>
-          </div>
-        </div>
+        <button
+          type="button"
+          class="lg-btn lg-btn-primary"
+          data-nav="${promoDetailHash}"
+          style="width:100%;justify-content:center;padding:11px 14px;font-size:13.5px;"
+        >
+          查看福利详情（个人返利 / 系统返利 / 注意事项） ${Icons.chevronRight}
+        </button>
       </div>
     </article>
+  `;
+}
+
+/**
+ * 独立二级页面：开户福利详情页 (#/promo/:targetId)
+ * 清晰展示三大板块：个人返利 / 系统返利 / 注意事项
+ */
+export function renderPromoDetailView(targetId) {
+  const promo = PROMO_LIST.find((p) => p.targetId === targetId);
+  if (!promo) {
+    return `
+      <main class="page-container">
+        <div class="detail-nav-bar">
+          <button class="lg-btn" data-nav="#/promos">${Icons.arrowLeft} 返回开户福利</button>
+        </div>
+        <section class="lg-surface section-card" style="text-align:center;">
+          <h3>未找到该平台福利信息</h3>
+        </section>
+      </main>
+    `;
+  }
+
+  const isLinkAndCode = promo.inviteMode === "link_and_code";
+  const isContactOwner = promo.inviteMode === "contact_owner";
+  const poster = POSTER_THEMES[promo.targetId] || POSTER_THEMES.zabank;
+  const safeLink = sanitizeSafeUrl(promo.inviteLink);
+
+  return `
+    <main class="page-container">
+      <div class="detail-nav-bar">
+        <button class="lg-btn" data-nav="#/promos">
+          ${Icons.arrowLeft} 返回开户福利
+        </button>
+        <button class="lg-btn" data-share-title="${escapeHtml(promo.platformName)}开户福利">
+          ${Icons.share} 分享
+        </button>
+      </div>
+
+      <!-- 福利头卡与邀请链接/邀请码 -->
+      <article class="za-promo-banner-card">
+        <div class="za-promo-poster ${poster.cls}" style="padding:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              ${renderRealLogo(promo.targetId, promo.platformName, promo.logoGradient, 38)}
+              <strong style="font-size:16.5px;">${escapeHtml(promo.platformName)}</strong>
+            </div>
+            <span class="tag-badge" style="background:rgba(255,255,255,0.9);color:#111827;">
+              ${isContactOwner ? "💬 联系站长领码" : isLinkAndCode ? "🔗 先链接 + 🔑 再填码" : "🔑 专属邀请码"}
+            </span>
+          </div>
+          <div class="za-poster-headline" style="margin:0;">${poster.bigHtml}</div>
+        </div>
+
+        <div class="za-promo-body" style="gap:10px;">
+          ${
+            isContactOwner
+              ? `
+            <div class="invite-code-bar">
+              <div class="code-meta">
+                <span>众安邀请码（特殊说明）</span>
+                <code style="font-size:12.5px;">联系站长获取，添加时备注众安任务几</code>
+              </div>
+              <button
+                class="lg-btn lg-btn-primary"
+                data-copy-code="${escapeHtml(SITE_OWNER.wechatId)}"
+                data-platform="站长微信号（请备注众安任务几）"
+              >
+                ${Icons.copy} 复制微信
+              </button>
+            </div>
+          `
+              : isLinkAndCode
+              ? `
+            <div class="invite-code-bar">
+              <div class="code-meta">
+                <span>① 先使用专属邀请链接注册</span>
+                <code style="font-size:11.5px;word-break:break-all;">${escapeHtml(safeLink)}</code>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
+                <a
+                  class="lg-btn lg-btn-primary"
+                  style="padding:6px 10px;font-size:11.5px;justify-content:center;"
+                  href="${escapeHtml(safeLink)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  打开链接 ${Icons.externalLink}
+                </a>
+                <button
+                  class="lg-btn"
+                  style="padding:5px 10px;font-size:11.5px;justify-content:center;"
+                  data-copy-code="${escapeHtml(safeLink)}"
+                  data-platform="${escapeHtml(promo.platformName)}专属邀请链接"
+                >
+                  ${Icons.copy} 复制链接
+                </button>
+              </div>
+            </div>
+            <div class="invite-code-bar">
+              <div class="code-meta">
+                <span>② 再填入专属邀请码</span>
+                <code>${escapeHtml(promo.inviteCode)}</code>
+              </div>
+              <button
+                class="lg-btn lg-btn-primary"
+                data-copy-code="${escapeHtml(promo.inviteCode)}"
+                data-platform="${escapeHtml(promo.platformName)}邀请码"
+              >
+                ${Icons.copy} 复制邀请码
+              </button>
+            </div>
+          `
+              : `
+            <div class="invite-code-bar">
+              <div class="code-meta">
+                <span>专属邀请码（记得用复制粘贴）</span>
+                <code>${escapeHtml(promo.inviteCode)}</code>
+              </div>
+              <button
+                class="lg-btn lg-btn-primary"
+                data-copy-code="${escapeHtml(promo.inviteCode)}"
+                data-platform="${escapeHtml(promo.platformName)}邀请码"
+              >
+                ${Icons.copy} 复制邀请码
+              </button>
+            </div>
+          `
+          }
+        </div>
+      </article>
+
+      <!-- 板块一：个人返利 -->
+      <section class="lg-surface section-card" style="background:rgba(0,196,125,0.06);border:1px solid rgba(0,196,125,0.22);">
+        <h3 class="section-title" style="color:var(--za-green-dark);margin-bottom:10px;">💰 一、个人返利（${escapeHtml(promo.ownerRebate)}）</h3>
+        ${(promo.personalTasks || [])
+          .map(
+            (task) => `
+          <div style="margin-bottom:10px;padding:11px 12px;border-radius:14px;background:var(--bg-card);">
+            <strong style="font-size:13.5px;display:block;margin-bottom:4px;color:var(--text-primary);">${escapeHtml(task.title)}</strong>
+            <p style="margin:0;font-size:12.5px;line-height:1.52;color:var(--text-secondary);">${escapeHtml(task.summary)}</p>
+            ${
+              task.bullets && task.bullets.length
+                ? `<ul style="margin:6px 0 0;padding-left:16px;font-size:12px;line-height:1.55;color:var(--text-primary);display:flex;flex-direction:column;gap:4px;">
+                    ${task.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+                   </ul>`
+                : ""
+            }
+            ${renderImgGallery(task.images)}
+          </div>
+        `
+          )
+          .join("")}
+      </section>
+
+      <!-- 板块二：系统返利 -->
+      <section class="lg-surface section-card" style="background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.2);">
+        <h3 class="section-title" style="color:#1d4ed8;margin-bottom:8px;">🎁 二、系统返利（官方活动发放）</h3>
+        <ul style="margin:0;padding-left:16px;font-size:12.5px;line-height:1.55;color:var(--text-primary);display:flex;flex-direction:column;gap:5px;">
+          ${(promo.systemRewardsText || []).map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+        </ul>
+        ${renderImgGallery(promo.systemRewardImages)}
+      </section>
+
+      <!-- 板块三：注意事项 -->
+      <section class="lg-surface section-card" style="background:rgba(244,63,94,0.06);border:1px solid rgba(244,63,94,0.22);">
+        <h3 class="section-title" style="color:#e11d48;margin-bottom:8px;">⚠️ 三、注意事项（防丢单必看）</h3>
+        <ul style="margin:0;padding-left:16px;font-size:12.5px;line-height:1.55;color:var(--text-primary);display:flex;flex-direction:column;gap:5px;">
+          ${(promo.noticeBullets || []).map((n) => `<li>${escapeHtml(n)}</li>`).join("")}
+        </ul>
+        ${renderImgGallery(promo.noticeImages)}
+      </section>
+    </main>
   `;
 }

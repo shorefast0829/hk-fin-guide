@@ -1,8 +1,8 @@
-import { Icons } from "../components/icons.js?v=9.0";
-import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=9.0";
-import { getPromoByTarget } from "../data/promos.config.js?v=9.0";
-import { renderRealLogo } from "../components/ui.js?v=9.0";
-import { renderMiniCardsStrip } from "./CardsAndTiersView.js?v=9.0";
+import { Icons } from "../components/icons.js?v=9.1";
+import { BANKS_DATA, BANK_CATEGORIES } from "../data/banks.data.js?v=9.1";
+import { getPromoByTarget } from "../data/promos.config.js?v=9.1";
+import { renderRealLogo } from "../components/ui.js?v=9.1";
+import { renderMiniCardsStrip } from "./CardsAndTiersView.js?v=9.1";
 
 export function renderBankCardsHtml(bankCategory, bankSearch) {
   const keyword = (bankSearch || "").trim().toLowerCase();
@@ -113,7 +113,7 @@ function renderBankCard(bank) {
   return `
     <article class="lg-surface lg-interactive entity-card has-promo-banner" data-nav="#/bank/${bank.id}">
       <div class="entity-banner-backdrop" aria-hidden="true">
-        <img class="entity-banner-img" src="./public/banners/${bank.id}.jpg?v=9.0" alt="" loading="lazy" />
+        <img class="entity-banner-img" src="./public/banners/${bank.id}.jpg?v=9.1" alt="" loading="lazy" />
       </div>
       <div class="entity-card-top">
         <div class="entity-identity">
