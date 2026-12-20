@@ -1,6 +1,6 @@
 import { Icons } from "./icons.js?v=9.2";
 import { SITE_OWNER } from "../data/promos.config.js?v=9.2";
-import { SUPPORTED_LANGS, getCurrentLang, getLangMeta } from "./i18n.js?v=9.4";
+import { SUPPORTED_LANGS, getCurrentLang, getLangMeta } from "./i18n.js?v=9.6";
 import { syncDockGlider } from "./liquidMorph.js?v=9.2";
 
 export const DOCK_TABS = [

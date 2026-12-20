@@ -1,5 +1,5 @@
 import { Icons } from "./components/icons.js?v=9.2";
-import { initI18nObserver, applyLanguage, getLangMeta } from "./components/i18n.js?v=9.4";
+import { initI18nObserver, applyLanguage, getLangMeta } from "./components/i18n.js?v=9.6";
 import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=9.2";
 import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=9.2";
 import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=9.2";
@@ -14,7 +14,7 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=9.3";
+} from "./components/ui.js?v=9.6";
 import {
   syncFilterLiquidGlider,
   syncSegmentedGlider,
