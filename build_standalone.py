@@ -109,6 +109,8 @@ def main():
         bundled_js = bundled_js.replace(f"./public/cards/{cid}.jpg", b64_uri)
 
     for target, b64 in [
+        ("./public/logo-for-dark.png?v=9.2", logo_dark_b64),
+        ("./public/logo-for-light.png?v=9.2", logo_light_b64),
         ("./public/logo-for-dark.png", logo_dark_b64),
         ("./public/logo-for-light.png", logo_light_b64),
         ("./public/favicon-dark.png", fav_dark_b64),

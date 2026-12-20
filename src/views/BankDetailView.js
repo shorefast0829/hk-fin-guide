@@ -1,12 +1,12 @@
-import { Icons } from "../components/icons.js?v=9.1";
-import { getBankById } from "../data/banks.data.js?v=9.1";
-import { BROKERS_DATA } from "../data/brokers.data.js?v=9.1";
-import { getPromoByTarget } from "../data/promos.config.js?v=9.1";
-import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=9.1";
-import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=9.1";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=9.1";
-import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=9.1";
-import { renderBankCardsSection } from "./CardsAndTiersView.js?v=9.1";
+import { Icons } from "../components/icons.js?v=9.2";
+import { getBankById } from "../data/banks.data.js?v=9.2";
+import { BROKERS_DATA } from "../data/brokers.data.js?v=9.2";
+import { getPromoByTarget } from "../data/promos.config.js?v=9.2";
+import { BANK_GUIDES_MAP } from "../data/bank_guides.data.js?v=9.2";
+import { calculateBankEmbeddedCost } from "../data/practical.extras.js?v=9.2";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=9.2";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=9.2";
+import { renderBankCardsSection } from "./CardsAndTiersView.js?v=9.2";
 
 export function renderBankFeeResultBox(bankId, balanceHkd, spendHkd) {
   const res = calculateBankEmbeddedCost(bankId, balanceHkd, spendHkd);

@@ -1,12 +1,13 @@
-import { Icons } from "./icons.js?v=9.1";
-import { SITE_OWNER } from "../data/promos.config.js?v=9.1";
-import { syncDockGlider } from "./liquidMorph.js?v=9.1";
+import { Icons } from "./icons.js?v=9.2";
+import { SITE_OWNER } from "../data/promos.config.js?v=9.2";
+import { syncDockGlider } from "./liquidMorph.js?v=9.2";
 
 export const DOCK_TABS = [
   { id: "banks", hash: "#/banks", label: "港澳银行", title: "港澳银行", icon: Icons.bank },
   { id: "brokers", hash: "#/brokers", label: "香港券商", title: "香港券商", icon: Icons.broker },
   { id: "promos", hash: "#/promos", label: "开户福利", title: "开户福利", icon: Icons.gift, badgeKey: true },
-  { id: "remit", hash: "#/remit", label: "出入金", title: "出入金", icon: Icons.exchange }
+  { id: "remit", hash: "#/remit", label: "出入金", title: "出入金", icon: Icons.exchange },
+  { id: "faq", hash: "#/faq", label: "常见问题", title: "常见问题", icon: Icons.helpCircle }
 ];
 
 /**
@@ -143,17 +144,14 @@ export function renderHeader(theme) {
       <div class="header-bar">
         <div class="brand-cluster" data-nav="#/banks" style="cursor:pointer;">
           <div class="brand-orb">
-            <img class="theme-logo logo-for-dark" src="./public/logo-for-dark.png" alt="shorefast Logo" />
-            <img class="theme-logo logo-for-light" src="./public/logo-for-light.png" alt="shorefast Logo" />
+            <img class="theme-logo logo-for-dark" src="./public/logo-for-dark.png?v=9.2" alt="shorefast Logo" />
+            <img class="theme-logo logo-for-light" src="./public/logo-for-light.png?v=9.2" alt="shorefast Logo" />
           </div>
           <div class="brand-titles">
             <h1 id="header-page-title" style="letter-spacing:-0.3px;">shorefast</h1>
           </div>
         </div>
         <div class="header-actions">
-          <button class="lg-btn" id="header-faq-btn" data-nav="#/faq" style="padding:6px 11px;font-size:12px;border-radius:999px;font-weight:700;" title="常见问题与互动问答" aria-label="常见问题">
-            ❓ 问答
-          </button>
           <button class="icon-pill" id="header-contact-btn" title="联系站长 (微信/闲鱼)" aria-label="联系站长">
             ${Icons.message}
           </button>

@@ -1,8 +1,8 @@
-import { Icons } from "../components/icons.js?v=9.1";
-import { getBankById } from "../data/banks.data.js?v=9.1";
-import { BANK_CARDS_MAP } from "../data/bank_cards.data.js?v=9.1";
-import { BROKER_TIERS_MAP } from "../data/broker_tiers.data.js?v=9.1";
-import { renderRealLogo } from "../components/ui.js?v=9.1";
+import { Icons } from "../components/icons.js?v=9.2";
+import { getBankById } from "../data/banks.data.js?v=9.2";
+import { BANK_CARDS_MAP } from "../data/bank_cards.data.js?v=9.2";
+import { BROKER_TIERS_MAP } from "../data/broker_tiers.data.js?v=9.2";
+import { renderRealLogo } from "../components/ui.js?v=9.2";
 
 const esc = (s) =>
   String(s ?? "")
@@ -24,7 +24,7 @@ export function getBankCard(bankId, cardId) {
  */
 export function renderCardFace(card, extraClass = "") {
   const hasImg = Boolean(card.faceImage);
-  const imgSrc = hasImg ? `${card.faceImage}${card.faceImage.includes("?") ? "" : "?v=9.1"}` : "";
+  const imgSrc = hasImg ? `${card.faceImage}${card.faceImage.includes("?") ? "" : "?v=9.2"}` : "";
   return `
     <div class="card-face ${extraClass}" style="background:${esc(card.gradient || "linear-gradient(135deg,#334155,#0f172a)")};">
       ${
