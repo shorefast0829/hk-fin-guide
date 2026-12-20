@@ -1,5 +1,5 @@
-import { Icons } from "../components/icons.js?v=8.9";
-import { escapeHtml } from "../components/securityGuard.js?v=8.9";
+import { Icons } from "../components/icons.js?v=9.0";
+import { escapeHtml } from "../components/securityGuard.js?v=9.0";
 
 export const FAQ_CATEGORIES = [
   { id: "all", label: "全部" },

@@ -1,9 +1,9 @@
-import { Icons } from "./components/icons.js?v=8.9";
-import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=8.9";
-import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=8.9";
-import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=8.9";
-import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=8.9";
-import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=8.9";
+import { Icons } from "./components/icons.js?v=9.0";
+import { enforceAntiFraming, verifyCorePromoIntegrity } from "./components/securityGuard.js?v=9.0";
+import { SITE_OWNER, PROMO_LIST } from "./data/promos.config.js?v=9.0";
+import { getBankById, BANK_CATEGORIES } from "./data/banks.data.js?v=9.0";
+import { BANK_GUIDES_MAP } from "./data/bank_guides.data.js?v=9.0";
+import { getBrokerById, BROKER_CATEGORIES } from "./data/brokers.data.js?v=9.0";
 import {
   DOCK_TABS,
   renderHeader,
@@ -13,27 +13,27 @@ import {
   copyText,
   openContactModal,
   showToast
-} from "./components/ui.js?v=8.9";
+} from "./components/ui.js?v=9.0";
 import {
   syncFilterLiquidGlider,
   syncSegmentedGlider,
   syncDockGlider,
   applyDirectionalSlide
-} from "./components/liquidMorph.js?v=8.9";
+} from "./components/liquidMorph.js?v=9.0";
 import {
   initSmartIngestStore,
   openSmartIngestModal,
   deleteIngestionById,
   launchDoubaoWithLink
-} from "./components/smartIngest.js?v=8.9";
-import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=8.9";
-import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=8.9";
-import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=8.9";
-import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=8.9";
-import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=8.9";
-import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=8.9";
-import { renderBankCardView, getBankCard } from "./views/CardsAndTiersView.js?v=8.9";
-import { renderFaqView, renderFaqItemsList, DEFAULT_FAQ_ITEMS, FAQ_CATEGORIES } from "./views/FaqView.js?v=8.9";
+} from "./components/smartIngest.js?v=9.0";
+import { renderBanksView, renderBankCardsHtml } from "./views/BanksView.js?v=9.0";
+import { renderBankDetailView, renderBankFeeResultBox } from "./views/BankDetailView.js?v=9.0";
+import { renderBrokersView, renderBrokerCardsHtml } from "./views/BrokersView.js?v=9.0";
+import { renderBrokerDetailView, renderBrokerFeeResultBox } from "./views/BrokerDetailView.js?v=9.0";
+import { renderPromosView, renderPromoCoupon, PROMO_FILTERS } from "./views/PromosView.js?v=9.0";
+import { renderRemitView, renderOutwardCalcBoard } from "./views/RemitView.js?v=9.0";
+import { renderBankCardView, getBankCard } from "./views/CardsAndTiersView.js?v=9.0";
+import { renderFaqView, renderFaqItemsList, DEFAULT_FAQ_ITEMS, FAQ_CATEGORIES } from "./views/FaqView.js?v=9.0";
 
 // 启动即激活防点击劫持（Anti-Clickjacking）
 enforceAntiFraming();
@@ -306,8 +306,8 @@ function syncSlidingTrackHeights() {
   });
 }
 
-function syncAllGliders(animate = false) {
-  syncDockGlider(animate);
+function syncAllGliders(animate = false, includeDock = true) {
+  if (includeDock) syncDockGlider(animate);
   ["bank-filter-bar", "broker-filter-bar", "promo-filter-bar", "faq-filter-bar"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) syncFilterLiquidGlider(el, animate);
@@ -380,7 +380,8 @@ function renderRouteView() {
   stage.innerHTML = html;
   const pageContainer = stage.querySelector(".page-container");
   applyDirectionalSlide(pageContainer, slideDir);
-  requestAnimationFrame(() => syncAllGliders(false));
+  // 注意：不要传 includeDock=true 且 animate=false，否则会打断底部 Dock 滑块正在进行的平滑滑动动画！
+  requestAnimationFrame(() => syncAllGliders(false, false));
 }
 
 window.addEventListener("resize", () => {

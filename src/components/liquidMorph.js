@@ -1,30 +1,32 @@
 /**
- * 真·物理像素级滑动控制器 (True Pixel-Measured Sliding Glider Engine)
- * 驱动：
- * 1. 横向滚动分类栏 (.filter-pills -> .filter-liquid-indicator)
- * 2. 分段切换胶囊 (.lg-segmented -> .lg-seg-glider)
- * 3. 底部悬浮导航栏 (.lg-dock -> .dock-liquid-glider)
- * 4. 列表与主页面左右方向感知滑屏过渡 (applyDirectionalSlide)
+ * 真·物理像素级滑动控制器 (True Pixel-Measured Sliding Glider Engine v9.0)
+ * 修复：避免路由切换首帧误用 transition:none 打断正在进行的平滑滑动动画
  */
 
 function driveGliderToTarget(glider, targetBtn, animate = true) {
   if (!glider || !targetBtn) return;
   const x = targetBtn.offsetLeft;
   const w = targetBtn.offsetWidth;
+  if (w <= 0) return;
 
-  if (!animate) {
+  const isFirstMount = glider.dataset.gliderReady !== "1";
+  const shouldAnimate = animate && !isFirstMount;
+
+  if (!shouldAnimate) {
     glider.style.transition = "none";
   } else {
-    glider.style.transition = "";
+    glider.style.transition =
+      "transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), width 0.44s cubic-bezier(0.22, 1, 0.36, 1)";
   }
 
   glider.style.width = `${w}px`;
   glider.style.transform = `translate3d(${x}px, 0, 0)`;
   glider.style.opacity = "1";
 
-  if (!animate) {
+  if (!shouldAnimate) {
     void glider.offsetWidth;
     glider.style.transition = "";
+    glider.dataset.gliderReady = "1";
   }
 }
 

@@ -1,6 +1,6 @@
-import { Icons } from "./icons.js?v=8.9";
-import { SITE_OWNER } from "../data/promos.config.js?v=8.9";
-import { syncDockGlider } from "./liquidMorph.js?v=8.9";
+import { Icons } from "./icons.js?v=9.0";
+import { SITE_OWNER } from "../data/promos.config.js?v=9.0";
+import { syncDockGlider } from "./liquidMorph.js?v=9.0";
 
 export const DOCK_TABS = [
   { id: "banks", hash: "#/banks", label: "港澳银行", title: "港澳银行", icon: Icons.bank },

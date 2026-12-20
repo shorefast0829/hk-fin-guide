@@ -1,11 +1,11 @@
-import { Icons } from "../components/icons.js?v=8.9";
-import { getBrokerById } from "../data/brokers.data.js?v=8.9";
-import { getBankById } from "../data/banks.data.js?v=8.9";
-import { getPromoByTarget } from "../data/promos.config.js?v=8.9";
-import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=8.9";
-import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=8.9";
-import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=8.9";
-import { renderBrokerTiersSection } from "./CardsAndTiersView.js?v=8.9";
+import { Icons } from "../components/icons.js?v=9.0";
+import { getBrokerById } from "../data/brokers.data.js?v=9.0";
+import { getBankById } from "../data/banks.data.js?v=9.0";
+import { getPromoByTarget } from "../data/promos.config.js?v=9.0";
+import { BROKER_PRACTICAL_MAP, calculateBrokerEmbeddedFee } from "../data/practical.extras.js?v=9.0";
+import { renderDetailPromoBanner, renderRealLogo } from "../components/ui.js?v=9.0";
+import { renderIngestedUpdatesSection } from "../components/smartIngest.js?v=9.0";
+import { renderBrokerTiersSection } from "./CardsAndTiersView.js?v=9.0";
 
 export function renderBrokerFeeResultBox(broker, market, hkAmt, usShares, usPrice) {
   const res = calculateBrokerEmbeddedFee(broker, market, hkAmt, usShares, usPrice);

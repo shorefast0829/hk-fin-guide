@@ -1,7 +1,7 @@
-import { Icons } from "../components/icons.js?v=8.9";
-import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js?v=8.9";
-import { renderRealLogo } from "../components/ui.js?v=8.9";
-import { escapeHtml, sanitizeSafeUrl } from "../components/securityGuard.js?v=8.9";
+import { Icons } from "../components/icons.js?v=9.0";
+import { PROMO_LIST, SITE_OWNER } from "../data/promos.config.js?v=9.0";
+import { renderRealLogo } from "../components/ui.js?v=9.0";
+import { escapeHtml, sanitizeSafeUrl } from "../components/securityGuard.js?v=9.0";
 
 export const PROMO_FILTERS = [
   { id: "all", label: `全部 (${PROMO_LIST.length})` },
