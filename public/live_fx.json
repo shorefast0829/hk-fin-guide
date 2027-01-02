@@ -6,12 +6,12 @@
     "cn_boc": {
       "sellRate": 0.8518,
       "source": "中行官网牌价",
-      "time": "00:00:05"
+      "time": "10:30:00"
     },
     "cn_cmb": {
       "sellRate": 0.8517,
       "source": "招行官网牌价",
-      "time": "03:31:52"
+      "time": "11:07:44"
     },
     "cn_ccb": {
       "sellRate": 0.8523,
